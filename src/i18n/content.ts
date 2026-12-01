@@ -1003,12 +1003,12 @@ export const content = {
         { href: '/work/', label: 'Open work' },
       ],
       baseline: 'Fixed price · deliverables named up front · built and run by the founder',
-      business: 'Sizlon Inc. (주식회사 시즐론) · CEO Kwangyeon Lee · Biz. Reg. 420-86-03864 · Tel: +82-2-702-5795 · 302, 189-7 Wonhyo-ro, Yongsan-gu, Seoul, Republic of Korea · hello@sizlon.io',
+      business: 'Sizlon Inc. (주식회사 시즐론) · CEO Kwangyeon (Manny) Lee · Biz. Reg. 420-86-03864 · Tel: +82-2-702-5795 · 302, 189-7 Wonhyo-ro, Yongsan-gu, Seoul, Republic of Korea · hello@sizlon.io',
     },
     legalNav: { Terms: 'Terms', Privacy: 'Privacy', Licenses: 'Licenses' },
     // ── 증거 글 공통 문구 (/en/notes/*, 2026-09-06) ─────────────────────
     notes: {
-      byline: 'Kwangyeon Lee, Sizlon',
+      byline: 'Kwangyeon (Manny) Lee, Sizlon',
       tailLine: 'Want this run on your corpus? Email',
     },
     notesIndex: {
@@ -1035,7 +1035,7 @@ export const content = {
       description: 'Web scraping, PDF/HWP table extraction and Elasticsearch/RAG tuning, measured.',
       eyebrow: 'Sizlon · Seoul, Korea',
       h1: 'Web data pipelines, document parsing and search tuning — built, measured and run in production',
-      lede: 'I collect data from websites and documents, turn it into clean, structured output, and make it searchable. Twenty years as a software engineer; I ran ingestion and search for a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
+      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. I collect data from websites and documents, turn it into clean, structured output, and make it searchable. Twenty years as a software engineer; I ran ingestion and search for a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
       upworkLabel: 'Hire me on Upwork',
       workLinkLabel: 'See selected work',
       doH: 'What I do',
