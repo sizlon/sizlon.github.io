@@ -1028,29 +1028,57 @@ export const content = {
       contact: 'Contact us',
       miriboaNote: 'Looking for the Miriboa bid service? It lives at',
     },
+    // 2026-12-01 개편: Upwork 클라이언트용. 한국어 한정 → 웹 수집·문서 파싱·검색 튜닝·PHP 웹 앱으로 범위를 넓히고
+    // 한국어는 특기로 뒤에. 메인 버튼 = Upwork(site.upworkUrl). 작업 사례 이미지 3장(public/work/, Upwork 포트폴리오와 같은 그림).
     page: {
-      title: 'Korean search, RAG retrieval & data extraction',
-      description: 'Korean search, RAG retrieval and HWP/PDF extraction, by an engineer who ran it.',
-      eyebrow: 'Sizlon · Seoul',
-      h1: 'Korean search, RAG retrieval & data extraction — from someone who ran it in production',
-      lede: proof.en + '.',
+      title: 'Web data pipelines, document parsing and search tuning',
+      description: 'Web scraping, PDF/HWP table extraction and Elasticsearch/RAG tuning, measured.',
+      eyebrow: 'Sizlon · Seoul, Korea',
+      h1: 'Web data pipelines, document parsing and search tuning — built, measured and run in production',
+      lede: 'I collect data from websites and documents, turn it into clean, structured output, and make it searchable. Twenty years as a software engineer; I ran ingestion and search for a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
+      upworkLabel: 'Hire me on Upwork',
+      workLinkLabel: 'See selected work',
+      doH: 'What I do',
       blocks: [
         {
-          h: 'Korean web, HWP & PDF extraction',
-          p: 'Korean public-sector data lives in HWP attachments and PDF tables that generic tooling drops silently. I extract them with tables intact, deliver CSV/JSON/API on a fixed schema, and run the source on a self-healing crawler that recovers when a page changes instead of quietly stopping. API first when one exists. Measured table preservation: 99.4% on 500 attachments from one day of 나라장터 notices (2026-09-08; preferred format, parse errors excluded).',
+          h: 'Web scraping & data pipelines',
+          p: 'Public records, market data, news, listings — from any source, in any language. API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping. Deduplication, schema normalization and validation before delivery, as CSV, JSON, a database or an API. One-off backfills or scheduled daily runs.',
         },
         {
-          // 대상은 한국 시장에 들어온 해외 서비스·글로벌 SaaS 의 한국어 검색(2026-09-07, 개선 작업 F). 수치는 토크나이저 노트에서.
-          h: 'Korean search relevance for Elasticsearch/OpenSearch',
-          p: 'For global SaaS and overseas services entering the Korean market: Nori and other CJK tokenizers, user dictionaries, synonym sets, analyzer design for Elasticsearch and OpenSearch. Most "our RAG answers are off" problems are retrieval problems, and most Korean retrieval problems start at the tokenizer. On 183,240 public-tender titles, a corpus-built user dictionary took P@10 from 0.906 to 0.986 — details in the note below.',
+          h: 'Document parsing (PDF, HWP, Office)',
+          p: 'Tables are where documents keep the numbers that matter, and where generic extractors fail silently. I parse 10 file types (PDF, HWP, DOCX, XLSX, PPTX and more) with tables kept intact. Measured: 99.4% of tables preserved on 500 attachments from one day of Korean government tender notices.',
         },
         {
-          h: 'Hybrid retrieval',
-          p: 'BM25 + kNN, fused and evaluated against a frozen golden set of failing queries — before/after measured, not asserted.',
+          h: 'Search & RAG retrieval tuning (Elasticsearch / OpenSearch)',
+          p: 'When a RAG system gives wrong answers, the cause is usually retrieval, not the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again — before and after, on the same queries. Korean is a specialty: on 183,240 tender titles, a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
+        },
+        {
+          h: 'PHP & JavaScript web applications',
+          p: 'Admin panels, internal tools and data dashboards, plus maintenance and security review of legacy PHP code. At Korea Newswire I built the full admin application for managing and using the collected news data (PHP, Phalcon, Foundation). MySQL, PostgreSQL and MS SQL Server.',
         },
       ],
+      // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
+      workH: 'Selected work',
+      work: [
+        { img: '/work/procurement-feed.webp', alt: 'Public procurement data feed overview', h: 'Public procurement data feed', p: 'Daily feed of tender notices, bid results and their HWP/PDF attachments, from a public API plus a self-healing crawler, running daily since September 2026.' },
+        { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,000-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
+        { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
+      ],
+      howH: 'How I work',
+      how: [
+        ['Fixed price, milestones named up front.', 'You know what you get and when.'],
+        ['Written-first communication.', 'Clear written updates at each milestone, with sample output you can check yourself. Calls when you need them.'],
+        ['Time zone: Seoul (UTC+9).', 'Overnight progress for US clients; same-morning overlap with Europe and Australia.'],
+        ['Measured, not claimed.', 'Every number comes with how it was measured.'],
+        ['NDA on request.', 'You own the code and data delivered.'],
+      ],
       backgroundH: 'Background',
-      background: 'Twenty years as a software engineer. At Korea Newswire (2013–2025, principal engineer) I designed and ran the Elasticsearch architecture behind a media-monitoring service: index and component templates, a custom tokenizer, Nori and Mecab customisation, user-dictionary maintenance from new-term extraction, monthly index rollover with snapshot policies, and DB-to-index consistency checks. The ingestion side was a crawling platform generating per-source instances for about 7,000 news sources, ~200K new articles a day, on Python, scrapy and playwright, run on-prem, on Docker Compose and on Kubernetes.',
+      backgroundIntro: 'Twenty years building web systems, most of them around data and search.',
+      background: [
+        { h: 'Korea Newswire, principal engineer (2013–2025).', p: 'Designed and ran the Elasticsearch stack behind a media-monitoring service: index and component templates, a custom tokenizer, an automatic user-dictionary updater driven by new-term extraction, monthly indices with automated snapshots, and DB-to-index sync checks. Built the crawling platform that generates per-source crawlers for about 7,000 news outlets — roughly 200,000 articles a day extracted, cleaned, stored and indexed automatically, monitored in Grafana, with a dictionary-based sentiment-analysis step in the pipeline. Built the web search and admin application for journalists, media and news (PHP, Python, Nginx, MariaDB, Elasticsearch query DSL with aggregations). Designed a new cloud SaaS: PostgreSQL schema, Kubernetes microservices, GitLab CI/CD.' },
+        { h: 'Wikinet, development team lead (2011–2013).', p: 'Developed and maintained LinkNow, a Korean professional social network similar to LinkedIn: social graph, matching, push notifications and search (PHP, Sphinx). Integrated Facebook, Twitter, Google Maps, SlideShare and other APIs; improved speed and search indexing.' },
+        { h: 'Earlier (2001–2006).', p: 'Web hosting and infrastructure: managed about 300 servers in a data center and built the hosting company’s ERP and a multi-domain webmail service.' },
+      ],
       caseH: 'Case studies',
       caseHref: '/en/notes/',
       // 영문 노트 목록(/en/notes/*). 비어 있으면 En.astro 가 절을 렌더하지 않는다.
@@ -1060,8 +1088,8 @@ export const content = {
       ],
       miriboaLine: 'Miriboa — a bid-document verification service I build and run: requirement extraction and matching over Korean and U.S. federal tenders, with a published benchmark.',
       miriboaHref: 'https://miriboa.sizlon.io/en/',
-      upworkLabel: 'Upwork profile',
-      contactLine: 'Email hello@sizlon.io or use the Korean site’s contact form — English is fine.',
+      contactH: 'Start a project',
+      contactLine: 'The fastest way to start is a message on Upwork. Send the source or a sample document, and I’ll reply with what’s feasible and a fixed-price quote.',
     },
   },
 } as const;

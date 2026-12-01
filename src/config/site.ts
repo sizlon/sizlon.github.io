@@ -36,8 +36,8 @@ export const site = devRemap({
   // 평일 09–18 응대, 히어로·/contact 최상단, tel: 링크·JSON-LD telephone 허용.
   contactPhone: '02-702-5795',
   contactPhoneIntl: '+82-2-702-5795',
-  // Upwork 프로필. 비어 있으면 /en/ 에서 그 링크를 숨긴다.
-  upworkUrl: '',
+  // Upwork 프로필. /en/ 의 메인 버튼(2026-12-01). 비어 있으면 이메일 버튼으로 대신한다.
+  upworkUrl: 'https://www.upwork.com/freelancers/~0195130fe220d70625',
   // 문의 폼 엔드포인트 — sizlon-platform site-backend `/api/contact`.
   contactFormEndpoint: 'https://svc.sizlon.io/api/contact',
   // Cloudflare Turnstile site key (public).
