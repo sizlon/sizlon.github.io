@@ -18,7 +18,7 @@ Service pages, URLs and prices are unchanged from v4. **2026-09-29 owner decisio
 
 **2026-12-07 owner decision (positioning shift):** the frame is now *keeping aging production systems
 alive* — PHP maintenance first — labelled 'PHP 유지보수' (takeover & fixes, upgrades, version-locked security,
-monthly care; only upgrades/security carry prices, the rest is quoted; first full-width card, first nav
+monthly care, and step-by-step modernization (jQuery screen cleanup, gradual restructuring); since the same day's 4th pass the price table is six packages — diagnosis 22만 (includes takeover doc, credited), upgrade for light sites 44만/88만, upgrade for custom code 80만~, screen-code cleanup 150만~, restructuring quoted, monthly care 월 30만/60만 (fixes go here or are quoted per job); the version-locked security tiers lost their prices when the Kmong listings were removed (quoted after diagnosis); first full-width card, first nav
 item, first footer service), then automation/data-collection recovery (`/services/data/`), then Korean search
 (`/services/search/`). The home page adds a "이런 상황이라면" list (`home.situations`) and its hero CTA is a
 free diagnosis on the contact form with topic `other`. The engine card left the home page and the

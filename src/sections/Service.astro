@@ -380,6 +380,8 @@ const serviceSchema = {
   .price-table caption { text-align: left; color: var(--color-slate); padding-bottom: 0.5rem; }
   .price-table th, .price-table td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline); white-space: nowrap; background: var(--color-mist); }
   .price-table tr > :last-child { border-right: 0; }
+  /* 12-07: 설명이 긴 '포함' 열(php 가격표)은 줄바꿈 허용 — 나머지 열은 nowrap 그대로 */
+  #price .price-table td:last-child { white-space: normal; min-width: 18rem; }
   .price-table tbody tr:last-child > * { border-bottom: 0; }
   .price-table thead th { font-weight: 600; color: var(--color-slate); background: color-mix(in srgb, var(--color-ink) 5%, var(--color-mist)); }
   .price-table td { font-family: var(--font-mono); }
