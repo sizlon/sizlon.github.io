@@ -164,7 +164,7 @@ export const content = {
     // 09-14 오너: 엔진 이름 '문서 검증 엔진' → '요구사항 대조 엔진'('문서검증'은 시장에서 진위·위변조 판별(eKYC) 뜻, '검증'은 확정 권한처럼 읽힘).
     nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '데이터 피드', search: '검색 품질 진단', php: '구버전 PHP 보안 점검', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
     // 헤더 전용 짧은 라벨(2026-09-11) — 6항목이 821px 에서 안 접히게. 푸터·노트·만든 것들은 nav 의 긴 말을 쓴다.
-    navShort: { rtm: '요구사항 반영 검토', search: '검색 진단', about: '회사' } as Partial<Record<string, string>>,
+    navShort: { rtm: '요구사항 반영 검토', search: '검색 진단', php: '구버전 PHP', about: '회사' } as Partial<Record<string, string>>,
     footer: {
       // v4(2026-09-11): 차별 한 줄은 '잰다' — 경쟁 30곳 중 잣대와 함께 수치를 공개한 곳이 없었다. '결정론'은 판정 안쪽 얘기라 전면에서 뺌.
       tagline: 'Measured, not claimed.',
@@ -190,67 +190,65 @@ export const content = {
       // v5(2026-09-14, docs/plans/sizlon-site-restructure-plan-v5-draft.md, 오너 승인 h1 1번·헤더 A안): 소프트웨어 회사 — 만든 시스템 셋과 그 쓰임새.
       // 서비스 페이지 URL·h1·가격은 v4 그대로. 수치는 proof·/engine/ 에 잣대와 함께 이미 실린 것만.
       // 10-08 오너: 홈을 한국어 검색·RAG 품질 진단 하나로 모은다(title·description·h1). 데이터 파이프라인·엔진 칸은 그대로 아래에.
-      title: '시즐론 | 한국어 검색·RAG 품질 진단',
-      description: '사내 검색·RAG가 엉뚱한 문서를 가져올 때, Elasticsearch·OpenSearch 한국어 검색을 고치고 전후를 숫자로 보여 드립니다.',
-      // 09-14 오너: 옛 h1("읽고·모으고·찾게 만드는")이 모호 → 동사를 시스템 셋과 1:1 로. 쉼표마다 한 줄(h1Lines 로 렌더).
-      // 10-07 오너: 세 줄을 각각 끝나는 문장으로. 셋째 줄은 '요구사항 대조 엔진' 대신 '문서를 시스템으로 체크'.
-      h1: '검색 시스템을 고칩니다. 데이터를 수집하고 정제합니다. 문서를 시스템으로 체크합니다.',
-      h1Lines: ['검색 시스템을 고칩니다.', '데이터를 수집하고 정제합니다.', '문서를 시스템으로 체크합니다.'],
-      // 10-08 오너: 히어로를 한 문장(두 줄)으로 — 위 h1·h1Lines(10-07)는 되돌릴 때를 위해 남기고 렌더하지 않는다.
-      heroLines: ['한국어 검색이 틀리는 이유를', '숫자로 찾아 고칩니다.'],
-      heroLede: '사내 검색이나 RAG 챗봇이 엉뚱한 문서를 가져온다면, Elasticsearch·OpenSearch의 형태소·사전·동의어·랭킹을 진단하고 고친 뒤 정답률이 얼마나 올랐는지 재서 보여 드립니다.',
-      // 무료 스캔 — 검색 진단 페이지의 scanHref 와 같은 폼(/contact/?service=search&scan=1#form).
-      heroScan: { label: '무료 스캔 받기', href: '/contact/?service=search&scan=1#form', note: '실패하는 검색어 20~50개를 보내 주시면 영업일 1일 안에 진단 1쪽을 보내 드립니다.' },
-      heroMore: { label: '2주 진단·개선 자세히', href: '/services/search/' },
-      systemsEyebrow: '만든 것과 하는 일',
-      // 09-14: 03 한국어 검색은 '만든 것'에서 '하는 일'로 — 운영 중인 자체 검색 시스템이 없다(미리보아 검색은 SQLite FTS5+번역 사전).
-      systemsH2: '한국어 검색 진단, 그리고 만든 시스템 둘',
+      // 12-07 오너: 포지셔닝 전환 — "돌아가고 있는 오래된 시스템을 살려두는 사람". 구버전 PHP 업그레이드·보안을 맨 앞(첫 칸·h1·title),
+      // 자동화·데이터 수집 복구 둘째, 한국어 검색 개선 셋째. 요구사항 대조 엔진 칸은 홈에서 뺌(/engine/ 은 푸터 '만든 것들'에서 간다).
+      // 홈에는 여전히 가격을 쓰지 않는다(10-07). 10-08 검색 중심 문구는 git 이력에 있다.
+      title: '시즐론 | 구버전 PHP·자동화 복구',
+      description: '운영 중인 PHP 사이트와 Python 자동화를 멈추지 않고 고치고, 업그레이드하고, 지켜드립니다. 다시 만들자고 하지 않습니다.',
+      heroLines: ['만든 사람은 떠났어도,', '시스템은 계속 돌아가야 합니다.'],
+      heroLede: '운영 중인 PHP 사이트와 Python 자동화를 멈추지 않고 고치고, 업그레이드하고, 지켜드립니다. 처음부터 다시 만들자고 하지 않습니다.',
+      // 무료 진단 — 문의 폼 topic 'other'(라벨 '구버전 PHP 보안 점검 · 그 밖의 문의', 백엔드 기존 키).
+      heroScan: { label: '무료 진단 요청', href: '/contact/?service=other#form', note: '오류 메시지나 사이트 주소, 저장소를 보내 주시면 영업일 1일 안에 원인과 견적을 서면으로 드립니다.' },
+      heroMore: { label: 'PHP 업그레이드·보안 자세히', href: '/services/php/' },
+      situationsH: '이런 상황이라면 연락 주세요',
+      situations: [
+        'PHP 버전을 올렸더니 사이트가 깨졌다',
+        '호스팅사에서 PHP 지원 종료 안내를 받았다',
+        '매일 돌던 수집·배치 작업이 언제부턴가 조용히 멈춰 있었다',
+        '만든 개발자가 퇴사했고 문서도 Git도 없다',
+        '사이트 검색이 엉뚱한 결과를 보여준다',
+      ],
+      systemsEyebrow: '하는 일',
+      systemsH2: '고치고, 올리고, 지킵니다',
       usesLabel: '이 시스템으로 하는 일',
       systems: [
         {
-          // 10-07 오너: '서비스' 카드·무료 스캔 링크를 빼고 검색 진단 페이지 바로가기 하나만(이름이 이미 '한국어 검색 품질 진단').
-          key: 'search', no: '하는 일', name: '한국어 검색 품질 진단', featured: true,
-          sysLink: { href: '/services/search/', label: '검색 진단 바로가기' },
-          // 10-08 오너: 진행 방식 세 단계(무료 스캔 → 2주 진단·개선 → 월 유지관리)와 계약 형태 한 줄. 가격은 홈에 쓰지 않는다(10-07).
+          key: 'php', no: '01', name: '구버전 PHP 업그레이드·보안', featured: true,
+          sysLink: { href: '/services/php/', label: 'PHP 업그레이드·보안 바로가기' },
+          text: 'PHP 버전을 올리면 깨지는 사이트, 올리지 못하고 버티는 사이트를 지금 상태에서 진단하고 조치합니다. 프레임워크 때문에 버전을 올릴 수 없으면 공식 지원이 끝난 버전용 보안 패치를 적용하고, 올릴 수 있으면 8.x 업그레이드와 코드 수정까지 합니다(업그레이드는 별도 견적).',
           stepsLabel: '진행 방식',
           steps: [
-            { name: '무료 스캔', text: '실패하는 검색어 20~50개로, 영업일 1일 안에 진단 1쪽.', href: '/contact/?service=search&scan=1#form' },
-            { name: '2주 진단·개선', text: '실패 질의 골든셋 확정 → analyzer·사전·동의어·랭킹 재설정 → 질의별 전후 결과표. 적중률이 10%p 이상 오르지 않으면 2주차분은 청구하지 않습니다.', href: '/services/search/' },
-            { name: '월 유지관리', text: '문서와 질의가 바뀌어도 정답률이 떨어지지 않도록 매달 같은 골든셋으로 다시 재고 사전을 갱신합니다. 범위에 따라 견적.', href: '/contact/?service=search#form' },
+            { name: '확인·진단', text: '버전·솔루션·서버 형태를 확인하고, 알려진 취약점과 노출 경로를 위험도별로 정리합니다.', href: '/services/php/' },
+            { name: '조치·패치', text: '바로 적용할 수 있는 완화 조치, 지원이 끝난 버전용 보안 패치 또는 버전 업그레이드. 적용 전에 되돌리는 방법을 준비합니다.', href: '/services/php/' },
+            { name: '월 관리', text: '첫 작업 뒤 필요하면 보안 패치·점검·소규모 수정을 월 단위로 맡습니다. 사이트 상태를 보고 견적.', href: '/contact/?service=other#form' },
           ],
-          termsLine: '고정가 프로젝트 외에 기간제 계약과 주 1일 자문도 가능합니다.',
-          text: '고객이 운영하는 Elasticsearch·OpenSearch 검색에서, 형태소 분석·사용자 사전·동의어 때문에 못 찾는 이유를 재고 고칩니다. 시즐론이 운영하는 검색 시스템이 아니라 고객의 검색을 진단하는 일입니다.',
+          termsLine: '사이트 주소와 PHP 버전만 알려 주시면 어느 단계가 맞는지 바로 말씀드립니다.',
           facts: [
-            { v: 'P@10 0.906 → 0.986', note: '실측 실험 — 공고명 183,240건, Nori 기본 vs 사용자 사전(loose, 실패 질의)', href: '/notes/korean-tokenizer/' },
-            { v: '실험 재현 저장소 공개', note: 'sizlon/nori-user-dictionary-eval', href: '/work/#nori-user-dictionary-eval' },
-            { v: '매체 7,000곳 · 일 20만 건 색인', note: '前 코리아뉴스와이어 수집·검색 인프라 구축·운영' },
+            { v: '약 15년 · PHP 서비스 직접 운영', note: '대표가 이전 회사에서 기획·개발·유지보수를 모두 맡음' },
+            { v: 'PHP 7.0~7.3 보안 패치', note: '공식 지원이 끝난 버전용 패치를 직접 만들고 있음' },
           ],
           uses: [],
         },
         {
-          // 10-07 오너: 가격이 든 카드를 빼고 데이터 피드 페이지 바로가기 하나만(검색 칸과 같은 모양).
-          key: 'pipeline', no: '01', name: '데이터 파이프라인',
+          key: 'pipeline', no: '02', name: '자동화·데이터 수집 복구',
           sysLink: { href: '/services/data/', label: '데이터 피드 바로가기' },
-          text: 'API가 있으면 API로, 없으면 자체 자동 복구 크롤러로 수집하고, HWP·PDF 첨부는 표째 풀어 매일 갱신합니다.',
+          text: '멈춘 크롤러, cron 작업, 데이터 파이프라인을 되살립니다. 정기 수집이 필요하면 API가 있으면 API로, 없으면 자동 복구 크롤러로 받아 누락 점검과 함께 매일 갱신합니다.',
           facts: [
+            { v: '매체 7,000곳 · 일 20만 건 수집·색인', note: '前 코리아뉴스와이어 수집·검색 인프라 구축·운영' },
             { v: '응찰 73,373건 · 업체 13,220곳', note: '나라장터 개찰 원자료 6개월분 수집·첨부 파싱·집계' },
           ],
           uses: [],
         },
         {
-          key: 'engine', no: '02', name: '요구사항 대조 엔진', href: '/engine/', hrefLabel: '엔진이 하는 일과 하지 않는 일',
-          text: '한국 공공 문서의 표를 표째 읽고, 요구조건을 항목으로 뽑아, 제출 문서가 그것을 채웠는지 원문 인용을 붙여 대조합니다. 규칙으로 닫히는 것은 규칙으로 판정하고, 해석이 필요한 것은 언어 모델이 예상하되 원문에서 확인되지 않으면 단정하지 않습니다.',
-          stages: ['파싱', '추출', '대조', '검증'],
+          key: 'search', no: '03', name: '한국어 검색 개선',
+          sysLink: { href: '/services/search/', label: '검색 진단 바로가기' },
+          scan: { href: '/contact/?service=search&scan=1#form', label: '무료 스캔 — 실패하는 검색어 20~50개로 진단 1쪽' },
+          text: 'Elasticsearch·OpenSearch 검색이 못 찾는 이유를 형태소 분석·사용자 사전·동의어·랭킹에서 찾아 고치고, 같은 질의로 전후를 재서 보여 드립니다.',
           facts: [
-            { v: '표 보존율 99.4%', note: 'HWP·PDF 첨부 — 나라장터 하루치 첨부 500건(2026-09-08)' },
-            { v: 'recall 87.4% · precision 96.5%', note: '요구조건 추출 · "확실" 판정 — 입찰 공고 골든셋 2,013항목(유효 1,985) 기준' },
-            { v: '자동 게이트 7종', note: '입찰 서류 검증 납품 전' },
+            { v: 'P@10 0.906 → 0.986', note: '실측 실험 — 공고명 183,240건, Nori 기본 vs 사용자 사전(loose, 실패 질의)', href: '/notes/korean-tokenizer/' },
+            { v: '실험 재현 저장소 공개', note: 'sizlon/nori-user-dictionary-eval', href: '/work/#nori-user-dictionary-eval' },
           ],
-          factsNote: '감리 산출물 기준 정확도 측정치는 아직 없습니다.',
-          uses: [
-            { key: 'rtm', situation: '감리 앞', name: '요구사항 반영 사전 검토', terms: '설계단계 감리 1회', deliverable: '추적표 검토본(행마다 판정·근거) + 지적 예상 목록' },
-            { key: 'miriboa', situation: '입찰 마감 앞', name: '입찰 서류 검증 — 미리보아', terms: '셀프서비스 · 원문 근거를 붙인 기계 판정', deliverable: '공고 요구조건마다 응답 여부 판정 + 근거 인용 리포트' },
-          ],
+          uses: [],
         },
       ],
       workLine: '누구나 열어 볼 수 있는 코드·명세·실험은 공개 작업에 따로 모았습니다.',
@@ -1031,30 +1029,31 @@ export const content = {
     // 2026-12-01 개편: Upwork 클라이언트용. 한국어 한정 → 웹 수집·문서 파싱·검색 튜닝·PHP 웹 앱으로 범위를 넓히고
     // 한국어는 특기로 뒤에. 메인 버튼 = Upwork(site.upworkUrl). 작업 사례 이미지 3장(public/work/, Upwork 포트폴리오와 같은 그림).
     page: {
-      title: 'Web data pipelines, document parsing and search tuning',
-      description: 'Web scraping, PDF/HWP table extraction and Elasticsearch/RAG tuning, measured.',
+      // 12-07 오너: Upwork 프로필(제목 "Legacy PHP Upgrades & Broken Python Automation Fixed | Search & Data")과 같은 메시지로.
+      title: 'Legacy PHP upgrades and broken automation fixed',
+      description: 'Legacy PHP upgrades, broken Python automation and Elasticsearch search fixed, without a rebuild.',
       eyebrow: 'Sizlon · Seoul, Korea',
-      h1: 'Web data pipelines, document parsing and search tuning — built, measured and run in production',
-      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. I collect data from websites and documents, turn it into clean, structured output, and make it searchable. Twenty years as a software engineer; I ran ingestion and search for a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
+      h1: 'I keep aging production systems alive — PHP upgrades, broken Python automation, and search that stopped working',
+      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. Your PHP site broke after a version upgrade, your scraper or scheduled job stopped, or the developer who built it is gone. I fix the system you already have instead of making you rebuild it. Twenty years as a software engineer; I ran ingestion and search for a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
       upworkLabel: 'Hire me on Upwork',
       workLinkLabel: 'See selected work',
-      doH: 'What I do',
+      doH: 'What I fix',
       blocks: [
         {
-          h: 'Web scraping & data pipelines',
-          p: 'Public records, market data, news, listings — from any source, in any language. API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping. Deduplication, schema normalization and validation before delivery, as CSV, JSON, a database or an API. One-off backfills or scheduled daily runs.',
+          h: 'Legacy PHP upgrades & security',
+          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, and taking over code with no docs, no Composer and no Git. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself. After the fix, I can keep the site patched and monitored on a small monthly plan.',
+        },
+        {
+          h: 'Broken Python automation & data pipelines',
+          p: 'Scrapers, cron jobs and data pipelines that stopped working, and half-built projects to finish. For recurring collection: API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping, with reconciliation reports so nothing goes missing silently. Delivered as CSV, JSON, a database or an API.',
         },
         {
           h: 'Document parsing (PDF, HWP, Office)',
           p: 'Tables are where documents keep the numbers that matter, and where generic extractors fail silently. I parse 10 file types (PDF, HWP, DOCX, XLSX, PPTX and more) with tables kept intact. Measured: 99.4% of tables preserved on 500 attachments from one day of Korean government tender notices.',
         },
         {
-          h: 'Search & RAG retrieval tuning (Elasticsearch / OpenSearch)',
-          p: 'When a RAG system gives wrong answers, the cause is usually retrieval, not the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again — before and after, on the same queries. Korean is a specialty: on 183,240 tender titles, a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
-        },
-        {
-          h: 'PHP & JavaScript web applications',
-          p: 'Admin panels, internal tools and data dashboards, plus maintenance and security review of legacy PHP code. At Korea Newswire I built the full admin application for managing and using the collected news data (PHP, Phalcon, Foundation). MySQL, PostgreSQL and MS SQL Server.',
+          h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
+          p: 'When site search returns the wrong results or a RAG system gives wrong answers, the cause is usually retrieval, not the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: on 183,240 tender titles, a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
         },
       ],
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
@@ -1089,7 +1088,7 @@ export const content = {
       miriboaLine: 'Miriboa — a bid-document verification service I build and run: requirement extraction and matching over Korean and U.S. federal tenders, with a published benchmark.',
       miriboaHref: 'https://miriboa.sizlon.io/en/',
       contactH: 'Start a project',
-      contactLine: 'The fastest way to start is a message on Upwork. Send the source or a sample document, and I’ll reply with what’s feasible and a fixed-price quote.',
+      contactLine: 'The fastest way to start is a message on Upwork. Send the error, the URL or the repo, and I’ll reply with a short written diagnosis and a fixed-price quote.',
     },
   },
 } as const;

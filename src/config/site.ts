@@ -54,21 +54,22 @@ export const site = devRemap({
 export const nav = [
   // v5(2026-09-14, 헤더 A안): 요구사항 반영 검토·미리보아 관문은 요구사항 대조 엔진 허브 아래로. 두 페이지에서도 이 항목이 현재 위치로 표시된다.
   // 09-29: 검색 진단을 맨 앞으로, 엔진 허브는 셋째로.
-  { href: '/services/search/', key: 'search' },
+  // 12-07 오너(포지셔닝 전환): 구버전 PHP 를 맨 앞, 데이터 피드 둘째, 검색 진단 셋째. 엔진 허브는 헤더에서 뺌(푸터 '만든 것들'·/services/rtm·miriboa 크럼에서 간다).
+  { href: '/services/php/', key: 'php' },
   { href: '/services/data/', key: 'data' },
-  { href: '/engine/', key: 'engine', also: ['/services/rtm/', '/services/miriboa/'] },
+  { href: '/services/search/', key: 'search' },
   { href: '/notes/', key: 'notes' },
   { href: '/about/', key: 'about' },
 ] as const;
 
 // 순서가 푸터 서비스 열 순서. 미리보아는 제품 사이트가 본체(topic 'pilot' 은 백엔드 TOPIC_LABELS 기존 키).
 export const servicePages = [
-  { href: '/services/search/', key: 'search', topic: 'search' },
+  // 12-07: 구버전 PHP 를 맨 앞으로(2026-11-09 추가, topic 은 백엔드 기존 키 'other'), 감리·미리보아는 뒤로.
+  { href: '/services/php/', key: 'php', topic: 'other' },
   { href: '/services/data/', key: 'data', topic: 'datafeed' },
+  { href: '/services/search/', key: 'search', topic: 'search' },
   { href: '/services/rtm/', key: 'rtm', topic: 'rtm' },
   { href: '/services/miriboa/', key: 'miriboa', topic: 'pilot' },
-  // 2026-11-09: 구버전 PHP 보안 점검. 헤더(nav)에는 없음. topic 은 백엔드 기존 키 'other'(라벨을 'PHP · 그 밖의 문의'로).
-  { href: '/services/php/', key: 'php', topic: 'other' },
 ] as const;
 
 export const legalLinks = [
@@ -79,6 +80,6 @@ export const legalLinks = [
 
 // JSON-LD @id — 회사 노드(Base.astro)와 대표 노드(/founder)가 페이지를 넘어 같은 개체로 묶이는 열쇠.
 /** 공유 카드 이미지 경로(Base 의 og:image, 블로그 글 JSON-LD image 가 같이 쓴다). 문구가 바뀌면 파일명을 새로(AGENTS.md). */
-export const OG_IMAGE_PATH = '/og-v10.png';
+export const OG_IMAGE_PATH = '/og-v11.png';
 export const ORG_ID = 'https://sizlon.io/#org';
 export const FOUNDER_ID = 'https://sizlon.io/founder/#person';
