@@ -253,7 +253,7 @@ const serviceSchema = {
           <thead><tr>{priceTable.priceTable.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
           <tbody>
             {priceTable.priceTable.rows.map((r) => (
-              <tr>{r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
+              <tr>{r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td data-label={priceTable.priceTable.head[i]}>{cell}</td>))}</tr>
             ))}
           </tbody>
         </table>
@@ -380,8 +380,22 @@ const serviceSchema = {
   .price-table caption { text-align: left; color: var(--color-slate); padding-bottom: 0.5rem; }
   .price-table th, .price-table td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline); white-space: nowrap; background: var(--color-mist); }
   .price-table tr > :last-child { border-right: 0; }
-  /* 12-07: 설명이 긴 '포함' 열(php 가격표)은 줄바꿈 허용 — 나머지 열은 nowrap 그대로 */
-  #price .price-table td:last-child { white-space: normal; min-width: 18rem; }
+  /* 12-07: 가격표(#price)는 좌우 스크롤 없이 — 모든 칸 줄바꿈, '포함' 열을 넓게, 좁은 화면에서는 행마다 카드처럼 쌓는다 */
+  #price .price-table { min-width: 0; }
+  #price .price-table th, #price .price-table td { white-space: normal; vertical-align: top; }
+  #price .price-table th[scope="row"] { min-width: 8rem; }
+  #price .price-table td:nth-child(2), #price .price-table td:nth-child(3) { white-space: nowrap; }
+  #price .price-table td:last-child { width: 55%; }
+  @media (max-width: 40rem) {
+    #price .price-table thead { display: none; }
+    #price .price-table, #price .price-table tbody, #price .price-table tr, #price .price-table th, #price .price-table td { display: block; width: auto; }
+    #price .price-table tr { border-bottom: 1px solid var(--hairline); }
+    #price .price-table tbody tr:last-child { border-bottom: 0; }
+    #price .price-table th, #price .price-table td { border-right: 0; border-bottom: 0; padding: 0.35rem 0.75rem; }
+    #price .price-table th[scope="row"] { padding-top: 0.75rem; font-weight: 600; }
+    #price .price-table td:last-child { padding-bottom: 0.75rem; }
+    #price .price-table td::before { content: attr(data-label) ' · '; color: var(--color-slate); }
+  }
   .price-table tbody tr:last-child > * { border-bottom: 0; }
   .price-table thead th { font-weight: 600; color: var(--color-slate); background: color-mix(in srgb, var(--color-ink) 5%, var(--color-mist)); }
   .price-table td { font-family: var(--font-mono); }
