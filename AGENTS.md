@@ -17,13 +17,14 @@ Service pages, URLs and prices are unchanged from v4. **2026-09-29 owner decisio
 (h1 first line, title, first full-width card, first nav item); the engine card moves last.
 
 **2026-12-07 owner decision (positioning shift):** the frame is now *keeping aging production systems
-alive* — legacy PHP upgrades & security first (h1, title, first full-width card, first nav item, first
-footer service), then automation/data-collection recovery (`/services/data/`), then Korean search
+alive* — PHP maintenance first — labelled 'PHP 유지보수' (takeover & fixes, upgrades, version-locked security,
+monthly care; only upgrades/security carry prices, the rest is quoted; first full-width card, first nav
+item, first footer service), then automation/data-collection recovery (`/services/data/`), then Korean search
 (`/services/search/`). The home page adds a "이런 상황이라면" list (`home.situations`) and its hero CTA is a
 free diagnosis on the contact form with topic `other`. The engine card left the home page and the
 engine hub left the header (still in the footer "만든 것들" and the rtm/miriboa crumbs). `/en/` carries the
 same message as the Upwork profile. RTM/Miriboa pages are unchanged but no longer promoted. OG image is
-`og-v11.png` (hero "만든 사람은 떠났어도, 시스템은 계속 돌아가야 합니다.", rendered headless at 1200×630
+`og-v12.png` (footer line 'PHP 유지보수 · …'; `og-v11.png` had '구버전 PHP 업그레이드·보안') (hero "만든 사람은 떠났어도, 시스템은 계속 돌아가야 합니다.", rendered headless at 1200×630
 from an HTML mock with Noto Sans CJK KR); `og-v10.png` kept for rollback.
 
 **What it sells (v4 reframe 2026-09-11, plan at
@@ -140,7 +141,7 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   `content.ko.services.*.offer` (keep them equal to the displayed `price` line).
   A service with no `offer` key emits `Service` only — the data-feed page since
   2026-10-07, when its prices left the page.
-- **OG image is `public/og-v11.png` since 2026-12-07 (was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
+- **OG image is `public/og-v12.png` since 2026-12-07 (v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
   JSON-LD `image` and pass their title as `og:image:alt`, plus `og:type=article` with published/modified times
   from frontmatter `date` and `lastmod.ts`, 2026-10-07) (1200×630, Korean hero line "검색 시스템을 고칩니다. …", 2026-10-07; rendered with
   `google-chrome --headless --window-size=1200,630 --screenshot` from an HTML mock, Noto Sans CJK KR;
