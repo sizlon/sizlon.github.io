@@ -254,8 +254,10 @@ The form fetch-POSTs to the site backend at `svc.sizlon.io/api/contact`
 (source: **sizlon-platform repo, `site-backend/`**). It verifies Cloudflare
 Turnstile server-side, stores the submission, and emails hello@sizlon.io. The
 backend requires `name`, `email`, `message`; `topic` is mapped through
-`TOPIC_LABELS` there (keys here: `rtm`, `pilot` (Miriboa), `datafeed`, `search`,
-`other`; the visible labels are situations since v4, the keys are unchanged). The form
+`TOPIC_LABELS` there (keys here: `php` (added 2026-12-07 — backend first), `datafeed`, `search`,
+`rtm`, `pilot` (Miriboa), `other`; the visible labels are situations since v4; the object order is the
+select order). Adding a key means adding it to the backend table too — `tests/test_contact_topics.py` there
+checks this repo's keys against it. The form
 prefixes the message with `[서비스] …` and `[전화] …` itself, so a topic is
 never silently lost even if the backend table lags. Never remove keys from the
 backend table — miriboa-site posts to the same endpoint.

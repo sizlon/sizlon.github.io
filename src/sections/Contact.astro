@@ -207,6 +207,9 @@ const turnstileKey = site.turnstileSiteKey;
   input, textarea, select { font-family: var(--font-body); font-size: var(--step-0); color: var(--color-ink); background: var(--color-vellum); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 0.7rem 0.85rem; }
   input:focus, textarea:focus, select:focus { outline: 2px solid var(--color-recovered); outline-offset: 1px; border-color: transparent; }
   .form .btn { align-self: flex-start; }
+  /* 12-07: 상황 선택지가 길어 좁은 화면에서 select 가 칸을 밀어내던 것 — 칸 폭 안에 가두고 글자는 잘리게 */
+  .grid > * { min-width: 0; }
+  select { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; }
   .verr { color: #b3261e; font-size: var(--step--1); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .sent { padding: 1.75rem; border: 1px solid var(--color-recovered); border-radius: var(--radius); background: var(--color-mist); display: flex; flex-direction: column; gap: 0.6rem; }

@@ -64,8 +64,8 @@ export const nav = [
 
 // 순서가 푸터 서비스 열 순서. 미리보아는 제품 사이트가 본체(topic 'pilot' 은 백엔드 TOPIC_LABELS 기존 키).
 export const servicePages = [
-  // 12-07: 구버전 PHP 를 맨 앞으로(2026-11-09 추가, topic 은 백엔드 기존 키 'other'), 감리·미리보아는 뒤로.
-  { href: '/services/php/', key: 'php', topic: 'other' },
+  // 12-07: PHP 유지보수를 맨 앞으로, 감리·미리보아는 뒤로. topic 'php' 는 12-07 백엔드 TOPIC_LABELS 에 추가(전에는 'other').
+  { href: '/services/php/', key: 'php', topic: 'php' },
   { href: '/services/data/', key: 'data', topic: 'datafeed' },
   { href: '/services/search/', key: 'search', topic: 'search' },
   { href: '/services/rtm/', key: 'rtm', topic: 'rtm' },
