@@ -1,7 +1,7 @@
 ---
 // 대표 소개 (/founder, 2026-09-06). 회사 소개와 분리한 이유: 통화 뒤 상대는 회사명이
 // 아니라 사람 이름을 검색한다 — 제목에 이름이 박힌 페이지가 따로 있어야 걸린다.
-// 출처는 이력서만. 개인 연락처·월 단위 재직기간·입학연도는 쓰지 않는다.
+// 출처는 이력서와 오너 진술(content.ts founder 주석)만. 개인 연락처·월 단위 재직기간·입학연도는 쓰지 않는다.
 import Base from '../layouts/Base.astro';
 import { ORG_ID, FOUNDER_ID } from '../config/site';
 import { content } from '../i18n/content';
@@ -20,7 +20,7 @@ const person = {
   description: c.description,
   url,
   worksFor: { '@id': ORG_ID },
-  knowsAbout: ['Elasticsearch', 'OpenSearch', 'Nori', 'Mecab', '검색 품질 진단', '크롤링 플랫폼', '데이터 파이프라인', 'Kubernetes'],
+  knowsAbout: ['PHP', 'Phalcon', 'PHP 업그레이드', 'PHP 유지보수', 'Python', 'scrapy', 'playwright', '데이터 수집 자동화', 'Elasticsearch', 'Nori', '한국어 검색', 'Kubernetes'],
   alumniOf: { '@type': 'CollegeOrUniversity', name: '고려대학교' },
 };
 const profilePage = { '@type': 'ProfilePage', '@id': `${url}#page`, name: c.title, mainEntity: { '@id': FOUNDER_ID } };
