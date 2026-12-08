@@ -1079,19 +1079,20 @@ export const content = {
     // 2026-12-01 개편: Upwork 클라이언트용. 한국어 한정 → 웹 수집·문서 파싱·검색 튜닝·PHP 웹 앱으로 범위를 넓히고
     // 한국어는 특기로 뒤에. 메인 버튼 = Upwork(site.upworkUrl). 작업 사례 이미지 3장(public/work/, Upwork 포트폴리오와 같은 그림).
     page: {
+      // 12-07 오후: Upwork 프로필 갱신분(PHP 2004~·jQuery/바닐라 JS·Python 2015~·기자 매칭·직함 senior)을 lede·PHP 칸·Background 에 반영.
       // 12-07 오너: Upwork 프로필(제목 "Legacy PHP Upgrades & Broken Python Automation Fixed | Search & Data")과 같은 메시지로.
       title: 'Legacy PHP upgrades and broken automation fixed',
       description: 'Legacy PHP upgrades, broken Python automation and Elasticsearch search fixed, without a rebuild.',
       eyebrow: 'Sizlon · Seoul, Korea',
       h1: 'I keep aging production systems alive — PHP upgrades, broken Python automation, and search that stopped working',
-      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. Your PHP site broke after a version upgrade, your scraper or scheduled job stopped, or the developer who built it is gone. I fix the system you already have instead of making you rebuild it. Twenty years as a software engineer; I ran ingestion and search for a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
+      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. Your PHP site broke after a version upgrade, your scraper or scheduled job stopped, or the developer who built it is gone. I fix the system you already have instead of making you rebuild it. Twenty years as a software engineer: PHP web applications since 2004, front-end in jQuery and plain JavaScript, and Python crawling with Scrapy and Playwright since around 2015, including the ingestion and search behind a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
       upworkLabel: 'Hire me on Upwork',
       workLinkLabel: 'See selected work',
       doH: 'What I fix',
       blocks: [
         {
           h: 'Legacy PHP upgrades & security',
-          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, and taking over code with no docs, no Composer and no Git. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself. After the fix, I can keep the site patched and monitored on a small monthly plan.',
+          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself. After the fix, I can keep the site patched and monitored on a small monthly plan.',
         },
         {
           h: 'Broken Python automation & data pipelines',
@@ -1122,9 +1123,9 @@ export const content = {
         ['NDA on request.', 'You own the code and data delivered.'],
       ],
       backgroundH: 'Background',
-      backgroundIntro: 'Twenty years building web systems, most of them around data and search.',
+      backgroundIntro: 'Twenty years building and maintaining web systems: PHP web applications since 2004, and the data collection and search behind them.',
       background: [
-        { h: 'Korea Newswire, principal engineer (2013–2025).', p: 'Designed and ran the Elasticsearch stack behind a media-monitoring service: index and component templates, a custom tokenizer, an automatic user-dictionary updater driven by new-term extraction, monthly indices with automated snapshots, and DB-to-index sync checks. Built the crawling platform that generates per-source crawlers for about 7,000 news outlets — roughly 200,000 articles a day extracted, cleaned, stored and indexed automatically, monitored in Grafana, with a dictionary-based sentiment-analysis step in the pipeline. Built the web search and admin application for journalists, media and news (PHP, Python, Nginx, MariaDB, Elasticsearch query DSL with aggregations). Designed a new cloud SaaS: PostgreSQL schema, Kubernetes microservices, GitLab CI/CD.' },
+        { h: 'Korea Newswire, senior software engineer (2013–2025).', p: 'Built and maintained the web search and admin application for journalists, media and news (PHP, Python, Nginx, MariaDB). Built the crawling platform that generates per-source crawlers for about 7,000 news outlets, in Python with Scrapy and Playwright, distributed across about ten worker servers: roughly 200,000 articles a day extracted, cleaned, stored and indexed automatically, monitored in Grafana, with a dictionary-based sentiment-analysis step in the pipeline. The mined article data matched journalists to their beats, so press releases went to the right reporters. Designed and ran the Elasticsearch stack behind it: index and component templates, a custom tokenizer, an automatic user-dictionary updater driven by new-term extraction, monthly indices with automated snapshots, DB-to-index sync checks, and query DSL with aggregations. Designed a new cloud SaaS: PostgreSQL schema, Kubernetes microservices, GitLab CI/CD.' },
         { h: 'Wikinet, development team lead (2011–2013).', p: 'Developed and maintained LinkNow, a Korean professional social network similar to LinkedIn: social graph, matching, push notifications and search (PHP, Sphinx). Integrated Facebook, Twitter, Google Maps, SlideShare and other APIs; improved speed and search indexing.' },
         { h: 'Earlier (2001–2006).', p: 'Web hosting and infrastructure: managed about 300 servers in a data center and built the hosting company’s ERP and a multi-domain webmail service.' },
       ],
