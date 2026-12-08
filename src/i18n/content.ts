@@ -635,6 +635,8 @@ export const content = {
           ],
         },
         heroProof: [proof.phpCareer],
+        // 12-08 오너 결정: 저장소를 sizlon 조직으로 옮긴 뒤 공개 저장소 링크(공개 작업 /work/#php-eol-backports 와 같은 저장소).
+        heroProofLink: { label: '공개 저장소 github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' },
         faqH: '자주 묻는 것',
         faq: [
           { q: '업그레이드 없이 유지보수만 맡겨도 되나요?', a: '됩니다. 대부분 진단·넘겨받기부터 시작해 수정이나 월 관리로 이어집니다. 업그레이드와 현대화는 필요할 때 따로 합니다.' },
@@ -710,11 +712,19 @@ export const content = {
       // 항목마다 상태를 적고, 비공개·공개 전(jeongsan·크롤러 플랫폼·표 추출 실험 10-06 전)과 대표 개인 계정 저장소는 넣지 않는다.
       // 서비스·시스템 소개는 홈·서비스 페이지 몫이라 여기서 반복하지 않는다.
       title: '공개 작업',
-      description: '시즐론 조직이 공개한 저장소 — HWP 파서 pyhwp 포크, Boundary Protocol 명세, Nori 사용자 사전 실측.',
+      description: '시즐론 조직이 공개한 저장소 — EOL PHP 보안 패치, HWP 파서 pyhwp 포크, Boundary Protocol, Nori 실측.',
       eyebrow: '공개 작업',
       h1: '누구나 열어 볼 수 있는 시즐론의 공개 작업',
       lede: '시즐론 조직(github.com/sizlon)이 공개한 것만 올립니다. 항목마다 지금 상태를 적고, 비공개이거나 공개 전인 작업은 넣지 않습니다. 서비스와 그 바탕의 시스템은 첫 페이지와 각 서비스 페이지에서 소개합니다.',
       items: [
+        {
+          // 12-08 오너 결정: ngenieer 개인 계정 → sizlon 조직으로 이전 후 추가. PHP 유지보수가 1순위라 맨 앞.
+          id: 'php-eol-backports',
+          name: 'php-eol-backports — 지원 끝난 PHP 7.0~7.3 보안 패치',
+          tag: '운영 사용 중 · PHP License 3.01',
+          body: '지원이 끝난 PHP 7.0~7.3용 PHP2Shell 취약점(CVE-2026-109618, CVE-2026-109619) 비공식 보안 패치입니다. 회귀 테스트한 패치와 CentOS 7·Debian 10·Ubuntu 18.04용 재빌드 패키지가 들어 있습니다. PHP 프로젝트가 만들거나 검토한 패치가 아닙니다.',
+          links: [{ label: 'github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' }],
+        },
         {
           id: 'pyhwp',
           name: 'pyhwp 포크 — HWP 문서 파서',
@@ -1093,6 +1103,8 @@ export const content = {
         {
           h: 'Legacy PHP upgrades & security',
           p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself. After the fix, I can keep the site patched and monitored on a small monthly plan.',
+          // 12-08 오너 결정: 백포트 공개 저장소 링크(sizlon 조직).
+          link: { label: 'open source on GitHub', href: 'https://github.com/sizlon/php-eol-backports' },
         },
         {
           h: 'Broken Python automation & data pipelines',
