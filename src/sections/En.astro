@@ -30,7 +30,7 @@ const primaryLabel = site.upworkUrl ? c.upworkLabel : site.contactEmail;
     {c.blocks.map((b) => (
       <div class="block">
         <h3>{b.h}</h3>
-        <p>{b.p}</p>
+        <p>{b.p}{'link' in b && b.link && <> <span>(<a href={b.link.href} {...ext(b.link.href)}>{b.link.label} &rarr;</a>)</span></>}</p>
       </div>
     ))}
   </section>
