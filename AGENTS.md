@@ -27,6 +27,17 @@ same message as the Upwork profile. RTM/Miriboa pages are unchanged but no longe
 `og-v12.png` (footer line 'PHP 유지보수 · …'; `og-v11.png` had '구버전 PHP 업그레이드·보안') (hero "만든 사람은 떠났어도, 시스템은 계속 돌아가야 합니다.", rendered headless at 1200×630
 from an HTML mock with Noto Sans CJK KR); `og-v10.png` kept for rollback.
 
+**2026-12-10 owner decision (monthly subscription + AI search):** monthly care is shown up front — a
+"월 관리 플랜" block (`services.<php|data>.plan`, rendered right under the hero by `Service.astro`, anchor
+`#plan`) and a plan line on the home PHP/automation cards (`home.systems[].plan`; this lifts the 10-07
+"no prices on home" rule for those lines only). New page `/services/ai-search/` (`services.aisearch`) —
+AI search over internal documents (RAG), the extension of Korean search; it may say "AI" (the ban is
+on `/services/search` only), so the shared chrome labels it '사내 문서 검색' to keep "AI" off the search
+page. Header is now six links. Unknown prices/terms are `{{TODO: …}}` placeholders;
+`scripts/check-dist-todo.mjs` (part of `npm run build`) warns locally and **fails the build in GitHub
+Actions**, so `main` cannot deploy with one left. /about and /en/ state the working method: AI tools,
+every change checked with tests and metrics, approved by the founder.
+
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
 the frame is *pre-check for the party being audited* — find what the auditor or
@@ -257,7 +268,12 @@ backend requires `name`, `email`, `message`; `topic` is mapped through
 `TOPIC_LABELS` there (keys here: `php` (added 2026-12-07 — backend first), `datafeed`, `search`,
 `rtm`, `pilot` (Miriboa), `other`; the visible labels are situations since v4; the object order is the
 select order). Adding a key means adding it to the backend table too — `tests/test_contact_topics.py` there
-checks this repo's keys against it. The form
+checks this repo's keys against it. Since 2026-12-10 the form also asks for site URL, symptom, repo access and urgency; those are not
+sent as fields (the backend ignores unknown ones) but as labelled lines at the top of `message` —
+`[서비스] [사이트] [저장소] [긴급도] [전화]` one per line, then `[증상]` and `[내용]` blocks (labels in
+`contact.msgTags`; change a label and any parser reading the mail changes with it). The AI search
+option has no backend key yet: `contact.topicAliases.aisearch` sends topic `search` and the
+`[서비스]` line tells them apart. The form
 prefixes the message with `[서비스] …` and `[전화] …` itself, so a topic is
 never silently lost even if the backend table lags. Never remove keys from the
 backend table — miriboa-site posts to the same endpoint.
