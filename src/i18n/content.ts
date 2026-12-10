@@ -590,7 +590,7 @@ export const content = {
         faq: [
           { q: '어떤 것을 고칠 수 있나요?', a: 'Python 수집기(Scrapy·Playwright·requests 등), PHP·bash 로 짠 cron 작업, DB 적재·정제 스크립트, Elasticsearch 색인 작업. 그 밖의 것은 코드를 보고 말씀드립니다.' },
           { q: '고치기만 하고 운영은 우리가 해도 되나요?', a: '됩니다. 복구 내역서와 실행 방법을 드리고 끝냅니다. 정기 운영까지 맡기실 때만 월 유지보수로 이어집니다.' },
-          { q: '자체 서버로 옮길 수 있나요?', a: '있습니다. 운영 실적이 쌓인 피드에 한해 수집 시스템째 고객 서버로 이전하며, 별도 견적입니다. 그때까지는 매달 저희가 운영 위험을 지고 파이프라인을 다듬는 기간입니다.' },
+          { q: '자체 서버로 옮길 수 있나요?', a: '기본이 고객 서버입니다. 저희 쪽에서 돌리던 작업을 옮길 때는 이전 작업을 따로 견적합니다.' },
           { q: '대상 사이트가 바뀌면요?', a: '복구는 월 유지보수에 포함됩니다.' },
           { q: '주기는 어떻게 정하나요?', a: '구축 단계에서 대상과 함께 확정합니다.' },
         ],
@@ -1298,17 +1298,17 @@ export const content = {
         { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,000-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
         { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
       ],
-      // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목·같은 {{TODO}}). Upwork 가격과 국내가는 따로라 시작가는 비워 둔다.
+      // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목·같은 {{TODO}}). Upwork 가격은 국내가와 따로 — USD 300/월부터, 월 2시간 포함, 추가는 Upwork 시간 단가(12-10 오너).
       planH: 'Monthly maintenance',
       planLead: 'Most fixes are not one-off. Once I have taken over your system, I can look after it month by month.',
       planItems: [
         'Monitoring — uptime, error logs, backups, and scheduled jobs that actually ran',
         'Incident response — when it breaks or stops, I find the cause and bring it back. First response (I start on the cause and tell you what I see) within one business day, Korea time (weekdays 09:00–18:00 KST).',
-        'Small fixes — a set number of hours each month for small changes',
+        'Small fixes — two hours a month included; anything beyond that at my Upwork hourly rate',
         'Monthly work report — what I checked, what I fixed, and how to roll each change back',
       ],
       planTerms: [
-        ['Starting at', '{{TODO: monthly maintenance starting price (USD)}}'],
+        ['Starting at', 'USD 300 per month'],
         ['Contract', 'Three-month minimum, then month-to-month; cancel with one month’s notice. Billed monthly in advance.'],
       ],
       howH: 'How I work',
