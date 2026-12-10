@@ -162,10 +162,10 @@ export const content = {
     },
     // v4(2026-09-11): 미리보아는 서비스(헤더·푸터·홈 카드), 검색 진단은 헤더에서 뺌(홈·푸터·'이 다음에'·노트에서 간다).
     // 09-14 오너: 엔진 이름 '문서 검증 엔진' → '요구사항 대조 엔진'('문서검증'은 시장에서 진위·위변조 판별(eKYC) 뜻, '검증'은 확정 권한처럼 읽힘).
-    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '자동화·데이터 수집 복구', search: '한국어 검색 개선', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
+    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '자동화·데이터 수집 복구', search: '한국어 검색 개선', aisearch: '사내 문서 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
     // 헤더 전용 짧은 라벨(2026-09-11) — 6항목이 821px 에서 안 접히게. 푸터·노트·만든 것들은 nav 의 긴 말을 쓴다.
     // 12-07 오너: 헤더 라벨을 홈 '하는 일' 세 칸 이름과 맞춤.
-    navShort: { rtm: '요구사항 반영 검토', data: '자동화·수집 복구', search: '한국어 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
+    navShort: { rtm: '요구사항 반영 검토', data: '자동화·수집 복구', search: '한국어 검색', aisearch: '사내 문서 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
     footer: {
       // v4(2026-09-11): 차별 한 줄은 '잰다' — 경쟁 30곳 중 잣대와 함께 수치를 공개한 곳이 없었다. '결정론'은 판정 안쪽 얘기라 전면에서 뺌.
       tagline: 'Measured, not claimed.',
@@ -208,6 +208,7 @@ export const content = {
         '매일 돌던 수집·배치 작업이 언제부턴가 조용히 멈춰 있었다',
         '만든 개발자가 퇴사했고 문서도 Git도 없다',
         '사이트 검색이 엉뚱한 결과를 보여준다',
+        '사내 문서로 AI 챗봇을 만들었는데 엉뚱한 답을 한다',
       ],
       systemsEyebrow: '하는 일',
       systemsH2: '고치고, 올리고, 지킵니다',
@@ -252,6 +253,17 @@ export const content = {
           facts: [
             { v: 'P@10 0.906 → 0.986', note: '실측 실험 — 공고명 183,240건, Nori 기본 vs 사용자 사전(loose, 실패 질의)', href: '/notes/korean-tokenizer/' },
             { v: '실험 재현 저장소 공개', note: 'sizlon/nori-user-dictionary-eval', href: '/work/#nori-user-dictionary-eval' },
+          ],
+          uses: [],
+        },
+        {
+          // 12-10 오너: 한국어 검색 개선의 확장 — 사내 문서 AI 검색(RAG). 근거는 같은 실험(사례는 아직 {{TODO}}, 여기엔 안 씀).
+          key: 'aisearch', no: '04', name: 'AI 검색 · 사내 문서 검색',
+          sysLink: { href: '/services/ai-search/', label: 'AI 검색 바로가기' },
+          scan: { href: '/contact/?service=aisearch&scan=rag#form', label: 'RAG 무료 스캔 — 실패 사례 10~30건으로 원인 가설 1쪽' },
+          text: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 대부분 답을 만들기 전 — 문서를 찾는 검색에서 틀립니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 그 검색을 고치고, 같은 질문 세트로 전후를 재서 보여 드립니다.',
+          facts: [
+            { v: 'P@10 0.906 → 0.986', note: '같은 질의 50개로 잰 사용자 사전 적용 전후 — 공고명 183,240건', href: '/notes/korean-tokenizer/' },
           ],
           uses: [],
         },
@@ -335,6 +347,7 @@ export const content = {
         ],
         nextH,
         next: [
+          { label: '사내 문서 검색(RAG)의 답이 엉뚱하다면', line: '사내 문서 검색 전용 진단 — 같은 질문 세트로 개선 전후를 잽니다.', href: '/services/ai-search/' },
           { label: '색인할 외부 데이터가 필요하면', line: '공공 공고·HWP 첨부·PDF 표를 매달 정제해 색인 가능한 형태로 넣습니다.', href: '/services/data/' },
           { label: '키워드로 안 잡히는 질의가 남으면', line: 'BM25 + kNN 하이브리드 설계. 진단 뒤 별도 견적.', href: '/contact/?service=search#form' },
           { label: '이 검색 모듈이 공공 SI 납품물이면', line: '감리 전에 대비표를 대조해 빈 칸과 반영 미흡을 찾습니다.', href: '/services/rtm/' },
@@ -577,6 +590,93 @@ export const content = {
         ],
         // 10-07 오너: '이 다음에 보통 필요한 것' 절 삭제(검색 진단·요구사항 반영 검토로 가는 링크 둘).
         cta: '멈춘 작업의 코드나 오류 로그, 또는 받고 싶은 데이터와 출처 URL 을 보내 주시면 하루 안에 견적을 드립니다',
+      },
+      // ── AI 검색·사내 문서 검색(RAG) /services/ai-search/ (2026-12-10 오너: 한국어 검색 개선의 확장, 별도 페이지) ──────────
+      // '/services/search' 의 금지어(AI·LLM)를 피하려고 따로 둔 페이지 — 여기서는 'AI' 를 쓴다. 'LLM'·모델 이름은 쓰지 않는다.
+      // 근거는 실제 실험(korean-tokenizer, P@10 0.906→0.986)과 이미 있는 RAG 무료 스캔뿐. 사례·가격·보장은 {{TODO}}.
+      // 문의 topic 은 'search'(백엔드 키) — contact.topicAliases.aisearch 참고.
+      aisearch: {
+        title: 'AI 검색·사내 문서 검색 RAG',
+        description: '사내 문서 AI 챗봇이 엉뚱한 답을 하면 한국어 검색부터 고칩니다. 같은 질문 세트로 개선 전후를 재서 보여 드립니다.',
+        eyebrow: '서비스 · AI 검색 · 사내 문서 검색',
+        h1: 'AI 검색 · 사내 문서 검색(RAG) — 엉뚱한 답은 대부분 검색에서 시작합니다',
+        sub: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 답을 만들기 전 단계 — 문서를 찾는 검색부터 봅니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 검색을 고치고, 같은 질문 세트로 개선 전후를 재서 보여 드립니다.',
+        price: '{{TODO: AI 검색 진단·개선 가격}}',
+        priceNote: '{{TODO: 가격 구성 — 진단·개선 단계 구분, 지표가 오르지 않을 때의 청구 조건}}',
+        heroProof: [
+          '근거 실험 — 나라장터 공고명 183,240건 색인에서, 고정한 질의 50개로 Nori 기본 설정과 코퍼스 사용자 사전을 비교해 P@10 0.906 → 0.986. 같은 질문 세트로 전후를 잰 결과입니다.',
+          '{{TODO: 첫 RAG 사례 — 문서 종류, 질문 세트 크기, 개선 전후 수치}}',
+        ],
+        heroProofLink: { label: '실험 기록 보기', href: '/notes/korean-tokenizer/' },
+        whoH: '이런 팀을 위해',
+        who: [
+          '사내 문서로 AI 챗봇·검색을 만들었는데 엉뚱한 답을 하는 팀',
+          '제품 코드·고유명사·문서 번호를 물으면 다른 문서를 가져오는 팀',
+          '벡터 검색만 쓰고 있어 띄어쓰기·약어·영문 혼용 같은 한국어 표기 흔들림에 약한 팀',
+          '답이 좋아졌는지 나빠졌는지 잴 방법이 없는 팀',
+          'RAG 를 구축·납품하는 개발사 — 검색층만 맡기실 수 있습니다',
+        ],
+        // 핵심 메시지 — Service.astro 의 systemH/system 블록으로 렌더.
+        systemH: '왜 검색부터 보나',
+        system: [
+          'RAG 는 질문에 맞는 문서를 먼저 찾고, 그 문서로 답을 만듭니다. 찾은 문서가 틀리면 모델이 아무리 좋아도 답이 틀립니다.',
+          '한국어는 조사·어미가 붙고 복합명사가 많아서, 형태소 분석과 사용자 사전에 따라 같은 문서를 찾기도 하고 놓치기도 합니다. 공고명 183,240건으로 잰 실험에서 사용자 사전 하나로 P@10 이 0.906 에서 0.986 으로 바뀌었습니다.',
+          '그래서 감으로 고치지 않습니다. 실패한 질문으로 질문 세트를 만들어 고정하고, 고치기 전과 후를 같은 세트로 잽니다.',
+        ],
+        howH: '진행',
+        how: [
+          { name: '1 — 질문 세트 확정', text: '실패한 질문과 잘 되는 질문을 모아, 질문마다 나와야 하는 문서를 고객과 함께 정하고 고정합니다. 규모: {{TODO: 실패 질문·대조 질문 수}}' },
+          { name: '2 — 진단', text: '질문마다 검색 단계가 그 문서를 가져오는지 재서, 실패를 유형별로 나눕니다 — 정확히 일치해야 하는 말, 표기 흔들림, 청크 경계, 조건과 숫자, 짧은 질문, 검색 밖(답 생성)의 문제.' },
+          { name: '3 — 개선', text: '형태소 분석기·사용자 사전·동의어와 키워드·벡터 하이브리드 검색을 고칩니다.' },
+          { name: '4 — 전후 측정', text: '같은 질문 세트로 개선 전후를 다시 재고, 질문별 결과표로 드립니다.' },
+        ],
+        scopeH: '하는 것과 하지 않는 것',
+        scopeDo: {
+          h: '하는 것',
+          groups: [
+            { label: '검색층', items: ['색인과 한국어 형태소 분석기·사용자 사전·동의어', '키워드·벡터 하이브리드 검색', '질문 세트로 검색 품질 측정과 전후 비교'] },
+          ],
+        },
+        scopeDont: {
+          h: '하지 않는 것',
+          items: [
+            '답변 생성(프롬프트·모델 선택)과 화면 개발 — 만드는 쪽이 맡습니다',
+            '문서 반출 — 서버와 데이터는 고객 쪽에 두고 시즐론 쪽으로 가져오지 않습니다',
+          ],
+        },
+        deliverH: '결과물',
+        deliverables: [
+          '고정된 질문 세트 — 질문과 나와야 하는 문서, 다시 잴 수 있는 형태',
+          '진단 보고서 — 실패 유형별 근거',
+          '바로 적용 가능한 설정·사전 파일과 적용 절차',
+          '질문별 개선 전후 결과표',
+        ],
+        optionH: '',
+        options: [],
+        faqH: '자주 묻는 것',
+        faq: [
+          { q: '어떤 AI 모델이나 벡터 DB 를 쓰든 되나요?', a: '검색 단계를 재는 방식은 답을 만드는 모델과 상관없습니다. 다루는 검색 스택은 Elasticsearch·OpenSearch, 한국어 형태소 분석기, 키워드·벡터 하이브리드 검색입니다. 그 외 스택은 통화에서 확인합니다.' },
+          { q: '사내 문서를 밖으로 보내야 하나요?', a: '아닙니다. 서버와 데이터는 고객 쪽에 두고, 시즐론 쪽으로 반출하지 않습니다.' },
+          { q: '틀린 답이 검색 문제가 아니면요?', a: '진단에서 그렇다고 알려 드립니다. 답 생성이 문제인 사례는 따로 표시합니다.' },
+          { q: '무엇을 보장하나요?', a: '{{TODO: 보장 조건 — 질문 세트 지표 기준, 미달 시 청구 조건}}' },
+        ],
+        scanH: '통화 전에, RAG 무료 스캔',
+        scan: '실패 사례 10~30건(질문, 나와야 했던 문서, 실제로 나온 문서 상위 3개)을 보내 주시면 영업일 1일 안에 사례마다 원인 가설을 근거 문장과 함께 적은 결과 1쪽을 보냅니다. 사례만 보고 판단하므로 결과는 가설이고, 근거가 분명한지 추정인지 표시합니다.',
+        scanSub: '검색 방식(벡터만 / 키워드+벡터)과, 아신다면 임베딩 모델·벡터 DB 를 같이 적어 주세요. 시스템 접속은 필요 없습니다.',
+        scanCta: 'RAG 무료 스캔 요청',
+        scanHref: '/contact/?service=aisearch&scan=rag#form',
+        scanLink: '통화가 부담스러우면 무료 스캔부터',
+        nextH,
+        next: [
+          { label: '사이트 검색(Elasticsearch·OpenSearch)이 문제라면', line: '한국어 검색 개선 — 같은 질의로 전후를 재는 2주 진단.', href: '/services/search/' },
+          { label: '색인할 문서가 HWP·PDF 라면', line: '표가 유지되는 추출로 문서를 정기적으로 넣습니다.', href: '/services/data/' },
+        ],
+        notesH: '블로그',
+        notes: [
+          { label: '검색이 못 찾으면 RAG 는 답할 수 없다 — 한국어는 토크나이저부터 본다', href: '/notes/korean-tokenizer/', line: '공고명 183,240건, Nori 기본 vs 코퍼스 사전. P@10 0.906→0.986.' },
+          { label: '표가 사라지면 RAG 는 틀린 숫자를 자신 있게 말한다', href: '/notes/korean-tables/', line: '공고문 213건으로 잰 HWP·PDF 표 추출.' },
+        ],
+        cta: '실패한 질문 몇 개만 있으면 시작할 수 있습니다.',
       },
       // ── PHP 유지보수 /services/php/ (2026-11-09 게재 → 12-07 오너: 업그레이드 추가, 헤더 첫 항목) ──────────
       // 12-07 오너(2차): 메뉴·제목을 'PHP 유지보수'로 넓힘. 12-07 오너(3차): 넘겨받기·수정·월 관리를 앞에.
@@ -1103,7 +1203,7 @@ export const content = {
       vatNote: 'Prices exclude VAT.',
       fixedLine: 'Fixed price · deliverables named up front · built and run by the founder',
     },
-    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Automation & data recovery', search: 'Korean search tuning', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder' },
+    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Automation & data recovery', search: 'Korean search tuning', aisearch: 'AI search & RAG', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder' },
     navShort: {} as Partial<Record<string, string>>,
     footer: {
       tagline: 'Measured, not claimed.',

@@ -58,6 +58,8 @@ export const nav = [
   { href: '/services/php/', key: 'php' },
   { href: '/services/data/', key: 'data' },
   { href: '/services/search/', key: 'search' },
+  // 12-10 오너: AI 검색·사내 문서 검색(RAG) — 한국어 검색 개선의 확장. 헤더 링크 6개(821~900px 줄바꿈 실측 필요).
+  { href: '/services/ai-search/', key: 'aisearch' },
   { href: '/notes/', key: 'notes' },
   { href: '/about/', key: 'about' },
 ] as const;
@@ -68,6 +70,8 @@ export const servicePages = [
   { href: '/services/php/', key: 'php', topic: 'php' },
   { href: '/services/data/', key: 'data', topic: 'datafeed' },
   { href: '/services/search/', key: 'search', topic: 'search' },
+  // topic 'search' — 백엔드 TOPIC_LABELS 에 'aisearch' 가 생기면 바꾼다(content.ko.contact.topicAliases).
+  { href: '/services/ai-search/', key: 'aisearch', topic: 'search' },
   { href: '/services/rtm/', key: 'rtm', topic: 'rtm' },
   { href: '/services/miriboa/', key: 'miriboa', topic: 'pilot' },
 ] as const;
