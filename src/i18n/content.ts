@@ -263,9 +263,9 @@ export const content = {
           key: 'aisearch', no: '04', name: 'AI 검색 · 사내 문서 검색',
           sysLink: { href: '/services/ai-search/', label: 'AI 검색 바로가기' },
           scan: { href: '/contact/?service=aisearch&scan=rag#form', label: 'RAG 무료 스캔 — 실패 사례 10~30건으로 원인 가설 1쪽' },
-          text: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 대부분 답을 만들기 전 — 문서를 찾는 검색에서 틀립니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 그 검색을 고치고, 같은 질문 세트로 전후를 재서 보여 드립니다.',
+          text: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 답을 만들기 전 단계 — 문서를 찾는 검색부터 잽니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 그 검색을 고치고, 같은 질문 세트로 전후를 재서 보여 드립니다.',
           facts: [
-            { v: 'P@10 0.906 → 0.986', note: '같은 질의 50개로 잰 사용자 사전 적용 전후 — 공고명 183,240건', href: '/notes/korean-tokenizer/' },
+            { v: 'P@10 0.906 → 0.986', note: '검색 측정 방법 검증 실험 — 공고명 183,240건, 같은 질의 50개', href: '/notes/korean-tokenizer/' },
           ],
           uses: [],
         },
@@ -294,7 +294,7 @@ export const content = {
         whoH: '이런 팀을 위해',
         who: [
           'ES/OpenSearch 를 운영 중인데 "검색이 이상하다"는 CS 가 반복되는 팀',
-          'RAG 답이 엉뚱하게 나오는 팀 — 대부분 검색 문제입니다',
+          'RAG 답이 엉뚱하게 나오는 팀 — 검색이 원인인지부터 잽니다',
           // 11-22 오너: 벡터 검색만 쓰는 RAG 운영사와 RAG 를 만드는 개발사를 대상에 넣는다.
           '벡터 검색만으로 RAG 를 만들었는데 제품 코드·고유명사·문서 번호를 놓치는 팀',
           '형태소·사전·동의어 관리의 주인이 없는 조직',
@@ -609,7 +609,7 @@ export const content = {
         title: 'AI 검색·사내 문서 검색 RAG',
         description: '사내 문서 AI 챗봇이 엉뚱한 답을 하면 한국어 검색부터 고칩니다. 같은 질문 세트로 개선 전후를 재서 보여 드립니다.',
         eyebrow: '서비스 · AI 검색 · 사내 문서 검색',
-        h1: 'AI 검색 · 사내 문서 검색(RAG) — 엉뚱한 답은 대부분 검색에서 시작합니다',
+        h1: 'AI 검색 · 사내 문서 검색(RAG) — 엉뚱한 답이 나오면 검색부터 잽니다',
         sub: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 답을 만들기 전 단계 — 문서를 찾는 검색부터 봅니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 검색을 고치고, 같은 질문 세트로 개선 전후를 재서 보여 드립니다.',
         price: '300만원 · 3주 · 고정가',
         // JSON-LD Offer 용 숫자(KRW, 부가세 별도) — 위 price 문구와 같은 값이어야 한다.
@@ -617,7 +617,7 @@ export const content = {
         // 분할 금액의 합은 위 price 300만과 같아야 한다.
         priceNote: '1단계 진단(1주 · 질문 세트 확정과 실패 원인 측정) 100만원 / 2단계 개선(2주 · 사전·문서 나누기·검색 설정 재조정과 재측정) 200만원. 부가세 별도. 같은 질문 세트에서 실패 질문의 적중률@10이 10%p 이상 오르지 않으면 2단계분 200만원은 청구하지 않습니다. 자세한 조건은 아래 "무엇을 보장하나요?"에 있습니다.',
         heroProof: [
-          '근거 실험 — 나라장터 공고명 183,240건 색인에서, 고정한 질의 50개로 Nori 기본 설정과 코퍼스 사용자 사전을 비교해 P@10 0.906 → 0.986. 같은 질문 세트로 전후를 잰 결과입니다. P@10은 보장에 쓰는 적중률@10과 다른 지표입니다.',
+          '방법 검증 실험 — 사내 문서 RAG 사례가 아니라, 한국어 검색 품질을 같은 질문 세트로 재고 개선하는 방법을 검증한 실험입니다. 나라장터 공고명 183,240건, 고정한 질의 50개로 Nori 기본 설정과 코퍼스 사용자 사전을 비교해 P@10 0.906 → 0.986. P@10은 보장에 쓰는 적중률@10과 다른 지표입니다.',
           // 첫 RAG 사례가 생기면 여기 한 줄 — 문서 종류, 질문 세트 크기, 개선 전후 수치(12-10 오너: 그때까지 비움).
         ],
         heroProofLink: { label: '실험 기록 보기', href: '/notes/korean-tokenizer/' },
@@ -633,7 +633,7 @@ export const content = {
         systemH: '왜 검색부터 보나',
         system: [
           'RAG 는 질문에 맞는 문서를 먼저 찾고, 그 문서로 답을 만듭니다. 찾은 문서가 틀리면 모델이 아무리 좋아도 답이 틀립니다.',
-          '한국어는 조사·어미가 붙고 복합명사가 많아서, 형태소 분석과 사용자 사전에 따라 같은 문서를 찾기도 하고 놓치기도 합니다. 공고명 183,240건으로 잰 실험에서 사용자 사전 하나로 P@10 이 0.906 에서 0.986 으로 바뀌었습니다. P@10은 상위 10개 가운데 정답 문서가 차지한 비율로, 보장에 쓰는 적중률@10과는 다른 지표입니다.',
+          '한국어는 조사·어미가 붙고 복합명사가 많아서, 형태소 분석과 사용자 사전에 따라 같은 문서를 찾기도 하고 놓치기도 합니다. 이 측정 방법을 검증한 실험(나라장터 공고명 183,240건, 고정 질의 50개)에서는 사용자 사전 하나로 P@10 이 0.906 에서 0.986 으로 바뀌었습니다. P@10은 상위 10개 가운데 정답 문서가 차지한 비율로, 보장에 쓰는 적중률@10과는 다른 지표입니다.',
           '그래서 감으로 고치지 않습니다. 실패한 질문으로 질문 세트를 만들어 고정하고, 고치기 전과 후를 같은 세트로 잽니다.',
         ],
         howH: '진행',
@@ -1290,18 +1290,18 @@ export const content = {
         {
           // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
           h: 'AI search over internal documents (RAG)',
-          p: 'Built a chatbot on your company documents and it gives confident wrong answers? Usually the retrieval step fetched the wrong passages. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found.',
+          p: 'Built a chatbot on your company documents and it gives confident wrong answers? I check retrieval first: whether the right passages were fetched at all. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found.',
         },
         {
           h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
-          p: 'When site search returns the wrong results or a RAG system gives wrong answers, the cause is usually retrieval, not the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: on 183,240 tender titles, a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
+          p: 'When site search returns the wrong results or a RAG system gives wrong answers, I check retrieval first, before blaming the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: in a published experiment that tested this method on Korean search over 183,240 tender titles (not a RAG deployment), a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
         },
       ],
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
       workH: 'Selected work',
       work: [
         { img: '/work/procurement-feed.webp', alt: 'Public procurement data feed overview', h: 'Public procurement data feed', p: 'Daily feed of tender notices, bid results and their HWP/PDF attachments, from a public API plus a self-healing crawler, running daily since September 2026.' },
-        { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,000-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
+        { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,240-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
         { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
       ],
       // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목). Upwork 가격은 국내가와 따로 — USD 300/월부터, 월 2시간 포함, 추가는 Upwork 시간 단가(12-10 오너).
