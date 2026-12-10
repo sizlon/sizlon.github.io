@@ -70,7 +70,8 @@ const tr = t(lang);
   </div>
 
   <div class="wrap baseline">
-    <span>&copy; {new Date().getFullYear()} Sizlon</span>
+    {/* 12-10: 두 span 사이 공백 — flex 라 화면은 같지만, 읽기 모드·복사·검색 미리보기에서 'Sizlon고정가'로 붙던 것 */}
+    <span>&copy; {new Date().getFullYear()} Sizlon</span>{' '}
     <span class="note">{tr.footer.baseline}</span>
   </div>
 </footer>
