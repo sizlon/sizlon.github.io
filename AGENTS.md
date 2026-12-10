@@ -45,7 +45,20 @@ FAQ answer is copied into contracts verbatim, so change both together. The token
 introduced as a *method-validation* experiment, never as a RAG case, and its P@10 is labelled as a
 different metric. No unmeasured "대부분/usually" claims. Service pages carry `methodNote` under 진행
 (php, data, search without "AI", aisearch — never rtm/miriboa, which have no human review). Korean
-particles attach to Latin/digits with no space ("RAG를", "P@10이").
+particles attach to Latin/digits with no space ("RAG를", "P@10이", "7.0~7.3용"); amounts are written "N만 원".
+
+**2026-12-10 owner decision (home on two axes):** the home page reads as the whole company, not a PHP shop.
+Hero lede names all four (PHP first, so the core subscription stays visible); a three-item proof row
+(`home.proofs`: since 2004 · 7,000 outlets/200K a day at 전 코리아뉴스와이어 · P@10 experiment) sits under
+the hero; the main CTA is a neutral free diagnosis to `/contact/#form` (the form's service select is
+`required`); the checklist is five items, one each for PHP, data jobs, departed developer, site search, AI/RAG;
+services are grouped by `home.groups` — 유지보수 (php, pipeline) and 검색·AI (search, aisearch), each with
+one price line taken from the service pages (this lifts the 10-07 no-prices rule for those lines). Card ids
+(`#php`, `#pipeline`, `#search`, `#aisearch`) stay for old links. `/en/` mirrors it with `doGroups`
+(Keep it running / Search & AI search). The org JSON-LD description (Base.astro) was rewritten to the same
+scope — it had still carried the September audit framing. Both guarantee FAQs (search, aisearch) name the
+measurer: Sizlon measures and hands over the question set, the measurement tool as an executable plus
+settings (not source), and the per-question results.
 
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
@@ -162,7 +175,7 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   `content.ko.services.*.offer` (keep them equal to the displayed `price` line).
   A service with no `offer` key emits `Service` only — the data-feed page since
   2026-10-07, when its prices left the page.
-- **OG image is `public/og-v12.png` since 2026-12-07 (v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
+- **OG image is `public/og-v13.png` since 2026-12-10 (footer line 'PHP·자동화 유지보수 · 한국어 검색 · AI 검색'; `og-v12.png` 2026-12-07, v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
   JSON-LD `image` and pass their title as `og:image:alt`, plus `og:type=article` with published/modified times
   from frontmatter `date` and `lastmod.ts`, 2026-10-07) (1200×630, Korean hero line "검색 시스템을 고칩니다. …", 2026-10-07; rendered with
   `google-chrome --headless --window-size=1200,630 --screenshot` from an HTML mock, Noto Sans CJK KR;
