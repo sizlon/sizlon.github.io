@@ -32,8 +32,9 @@ from an HTML mock with Noto Sans CJK KR); `og-v10.png` kept for rollback.
 `#plan`) and a plan line on the home PHP/automation cards (`home.systems[].plan`; this lifts the 10-07
 "no prices on home" rule for those lines only). New page `/services/ai-search/` (`services.aisearch`) —
 AI search over internal documents (RAG), the extension of Korean search; it may say "AI" (the ban is
-on `/services/search` only), so the shared chrome labels it '사내 문서 검색' to keep "AI" off the search
-page. Header is now six links. Unknown prices/terms are `{{TODO: …}}` placeholders;
+on the `/services/search` body only). The shared chrome labels it 'AI 검색' (nav: 'AI 검색(RAG)') — same-day
+follow-up owner decision: header/footer labels are exempt from the search-page ban (a first pass used
+'사내 문서 검색' to keep "AI" off that page entirely). Header is now six links. Unknown prices/terms are `{{TODO: …}}` placeholders;
 `scripts/check-dist-todo.mjs` (part of `npm run build`) warns locally and **fails the build in GitHub
 Actions**, so `main` cannot deploy with one left. /about and /en/ state the working method: AI tools,
 every change checked with tests and metrics, approved by the founder.
@@ -101,7 +102,8 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   (2026-10-07, owner decision: the estimate block was removed from `/services/rtm/`;
   the `proof.rtmEffort` / `services.rtm.effort*` data stays but nothing renders it now.)
 - **Forbidden words**: on `/services/search` — "AI", "LLM", "결정론적" (buyers'
-  language only; the footer tagline is the one allowed exception). Site-wide —
+  language only) — **in that page's own copy**. Shared chrome is exempt: the footer tagline and,
+  since 2026-12-10, the header/footer label 'AI 검색' for `/services/ai-search/`. Site-wide —
   "크롤러 플랫폼", "에디션", "셀프호스팅/매니지드", "외주 없이" (the last one was
   removed 2026-08-06 because it reads as a ban on partners; say "대표가 직접 수행").
   Scope of the "크롤러 플랫폼" ban (clarified 2026-09-06): *selling it as a product*

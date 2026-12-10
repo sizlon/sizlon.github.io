@@ -162,10 +162,10 @@ export const content = {
     },
     // v4(2026-09-11): 미리보아는 서비스(헤더·푸터·홈 카드), 검색 진단은 헤더에서 뺌(홈·푸터·'이 다음에'·노트에서 간다).
     // 09-14 오너: 엔진 이름 '문서 검증 엔진' → '요구사항 대조 엔진'('문서검증'은 시장에서 진위·위변조 판별(eKYC) 뜻, '검증'은 확정 권한처럼 읽힘).
-    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '자동화·데이터 수집 복구', search: '한국어 검색 개선', aisearch: '사내 문서 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
+    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '자동화·데이터 수집 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
     // 헤더 전용 짧은 라벨(2026-09-11) — 6항목이 821px 에서 안 접히게. 푸터·노트·만든 것들은 nav 의 긴 말을 쓴다.
     // 12-07 오너: 헤더 라벨을 홈 '하는 일' 세 칸 이름과 맞춤.
-    navShort: { rtm: '요구사항 반영 검토', data: '자동화·수집 복구', search: '한국어 검색', aisearch: '사내 문서 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
+    navShort: { rtm: '요구사항 반영 검토', data: '자동화·수집 복구', search: '한국어 검색', aisearch: 'AI 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
     footer: {
       // v4(2026-09-11): 차별 한 줄은 '잰다' — 경쟁 30곳 중 잣대와 함께 수치를 공개한 곳이 없었다. '결정론'은 판정 안쪽 얘기라 전면에서 뺌.
       tagline: 'Measured, not claimed.',
@@ -594,7 +594,8 @@ export const content = {
         cta: '멈춘 작업의 코드나 오류 로그, 또는 받고 싶은 데이터와 출처 URL 을 보내 주시면 하루 안에 견적을 드립니다',
       },
       // ── AI 검색·사내 문서 검색(RAG) /services/ai-search/ (2026-12-10 오너: 한국어 검색 개선의 확장, 별도 페이지) ──────────
-      // '/services/search' 의 금지어(AI·LLM)를 피하려고 따로 둔 페이지 — 여기서는 'AI' 를 쓴다. 'LLM'·모델 이름은 쓰지 않는다.
+      // '/services/search' 본문의 금지어(AI·LLM)를 피하려고 따로 둔 페이지 — 여기서는 'AI' 를 쓴다. 'LLM'·모델 이름은 쓰지 않는다.
+      // 헤더·푸터 라벨 'AI 검색'은 금지어 예외(2026-12-10 오너) — /services/search 에도 크롬으로는 찍힌다.
       // 근거는 실제 실험(korean-tokenizer, P@10 0.906→0.986)과 이미 있는 RAG 무료 스캔뿐. 사례·가격·보장은 {{TODO}}.
       // 문의 topic 은 'search'(백엔드 키) — contact.topicAliases.aisearch 참고.
       aisearch: {
