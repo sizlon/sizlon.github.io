@@ -197,16 +197,22 @@ export const content = {
       title: '시즐론 | PHP 유지보수·자동화 복구',
       description: '운영 중인 PHP 사이트와 Python 자동화를 멈추지 않고 고치고, 업그레이드하고, 지켜드립니다. 다시 만들자고 하지 않습니다.',
       heroLines: ['만든 사람은 떠났어도,', '시스템은 계속 돌아가야 합니다.'],
-      heroLede: '운영 중인 PHP 사이트와 Python 자동화를 멈추지 않고 고치고, 업그레이드하고, 지켜드립니다. 처음부터 다시 만들자고 하지 않습니다.',
-      // 무료 진단 — 문의 폼 topic 'php'(12-07 백엔드 TOPIC_LABELS에 추가).
-      heroScan: { label: '무료 진단 요청', href: '/contact/?service=php#form', note: '오류 메시지나 사이트 주소, 저장소를 보내 주시면 영업일 1일 안에 원인과 견적을 서면으로 드립니다.' },
-      heroMore: { label: 'PHP 유지보수 자세히', href: '/services/php/' },
+      // 12-10 오너(홈 두 축 개편): 부제는 회사 전체 범위 — PHP는 맨 앞에 남겨 핵심 상품이 보이게.
+      heroLede: 'PHP 사이트, 멈춘 자동화·데이터 수집, 한국어 검색과 사내 문서 AI 검색. 지금 돌아가는 시스템을 넘겨받아 고치고, 업그레이드하고, 매달 지킵니다. 처음부터 다시 만들자고 하지 않습니다.',
+      // 무료 진단 — 서비스를 고르지 않은 채 폼으로(폼에서 서비스 유형이 필수). 서비스별 스캔은 각 칸에.
+      heroScan: { label: '무료 진단 요청', href: '/contact/#form', note: '오류 메시지, 사이트 주소, 저장소 중 아는 것을 보내 주시면 영업일 1일 안에 원인과 견적을 서면으로 드립니다. 서비스 유형은 폼에서 고르시면 됩니다.' },
+      heroMore: { label: '하는 일 보기', href: '#services' },
+      // 12-10 오너: 신뢰 근거 셋을 나란히(수치는 기존 사이트 값 그대로). 서비스 칸에서는 겹치는 수치를 뺐다.
+      proofs: [
+        { v: '2004년부터 · 20년 넘게', note: '서비스 기획·개발·운영을 직접 맡음' },
+        { v: '매체 7,000곳 · 하루 20만 건', note: '전 코리아뉴스와이어 — 수집·색인 인프라 구축·운영' },
+        { v: 'P@10 0.906 → 0.986', note: '한국어 검색 실험 — 공고명 183,240건, 재현 저장소 공개', href: '/notes/korean-tokenizer/' },
+      ],
       // 12-10 오너: 작업 방식 한 줄(전문은 /about '작업 방식').
       methodLine: 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
       situationsH: '이런 상황이라면 연락 주세요',
       situations: [
-        'PHP 버전을 올렸더니 사이트가 깨졌다',
-        '호스팅사에서 PHP 지원 종료 안내를 받았다',
+        'PHP 버전을 올렸더니 사이트가 깨졌거나, 호스팅사에서 PHP 지원 종료 안내를 받았다',
         '매일 돌던 수집·배치 작업이 언제부턴가 조용히 멈춰 있었다',
         '만든 개발자가 퇴사했고 문서도 Git도 없다',
         '사이트 검색이 엉뚱한 결과를 보여준다',
@@ -214,11 +220,16 @@ export const content = {
       ],
       systemsEyebrow: '하는 일',
       systemsH2: '고치고, 올리고, 지킵니다',
+      // 12-10 오너: 서비스를 두 축으로 — 대표 가격은 서비스 페이지에 이미 있는 값만.
+      groups: [
+        { key: 'maint', h: '유지보수', lead: '돌아가는 시스템을 넘겨받아 고치고, 매달 지킵니다.', price: '월 관리 월 30만원부터 · 최소 3개월 · 부가세 별도', items: ['php', 'pipeline'] },
+        { key: 'searchai', h: '검색·AI', lead: '못 찾는 검색과 엉뚱한 답을 같은 질문 세트로 재서 고칩니다.', price: '한국어 검색 개선 250만원 · AI 검색 300만원 · 모두 고정가 · 부가세 별도', items: ['search', 'aisearch'] },
+      ],
       usesLabel: '이 시스템으로 하는 일',
       systems: [
         {
           // 12-07 오너: '구버전 PHP' 는 범위가 좁다 → 'PHP 유지보수'(넘겨받기·수정·업그레이드·보안·월 관리). '구버전 PHP' 는 업그레이드·보안 설명과 description에 남긴다.
-          key: 'php', no: '01', name: 'PHP 유지보수', featured: true,
+          key: 'php', no: '01', name: 'PHP 유지보수',
           sysLink: { href: '/services/php/', label: 'PHP 유지보수 바로가기' },
           text: '만든 사람이 떠난 PHP 사이트를 넘겨받아 깨진 기능을 고치고, 작은 기능을 덧붙이고, 매달 관리합니다. 구버전 PHP는 스테이징에서 테스트한 뒤 8.x로 올리고, 오래된 코드는 다시 만들지 않고 조금씩 현대화합니다.',
           stepsLabel: '진행 방식',
@@ -231,7 +242,6 @@ export const content = {
           // 12-10 오너: 홈에도 월 관리 플랜(포함 항목·시작가·계약 단위). 10-07 '홈 가격 없음'을 이 칸만 푼다.
           plan: { label: '월 관리 플랜', items: '모니터링 · 장애 대응 · 보안 패치 · 소규모 수정 · 월간 작업 보고서', price: '월 30만원부터 · 부가세 별도', unit: '최소 3개월 · 이후 월 단위 자동 연장', href: '/services/php/#plan' },
           facts: [
-            { v: '2004년부터 · PHP 서비스 직접 개발', note: '회사에서 20년 넘게 기획·개발·유지보수를 직접 맡음' },
             { v: 'PHP 7.0~7.3 보안 패치', note: '공식 지원이 끝난 버전용 패치를 직접 만들고 있음' },
           ],
           uses: [],
@@ -241,7 +251,6 @@ export const content = {
           sysLink: { href: '/services/data/', label: '데이터 피드 바로가기' },
           text: '멈춘 크롤러, cron 작업, 데이터 파이프라인을 되살립니다. 정기 수집이 필요하면 API가 있으면 API로, 없으면 자동 복구 크롤러로 받아 누락 점검과 함께 매일 갱신합니다.',
           facts: [
-            { v: '매체 7,000곳 · 일 20만 건 수집·색인', note: '前 코리아뉴스와이어 수집·검색 인프라 구축·운영' },
             { v: '응찰 73,373건 · 업체 13,220곳', note: '나라장터 개찰 원자료 6개월분 수집·첨부 파싱·집계' },
           ],
           plan: { label: '월 유지보수 플랜', items: '모니터링 · 장애 대응 · 소규모 수정 · 월간 작업 보고서', price: '월 30만원부터 · 부가세 별도', unit: '최소 3개월 · 이후 월 단위 자동 연장', href: '/services/data/#plan' },
@@ -253,7 +262,6 @@ export const content = {
           scan: { href: '/contact/?service=search&scan=1#form', label: '무료 스캔 — 실패하는 검색어 20~50개로 진단 1쪽' },
           text: 'Elasticsearch·OpenSearch 검색이 못 찾는 이유를 형태소 분석·사용자 사전·동의어·랭킹에서 찾아 고치고, 같은 질의로 전후를 재서 보여 드립니다.',
           facts: [
-            { v: 'P@10 0.906 → 0.986', note: '실측 실험 — 공고명 183,240건, Nori 기본 vs 사용자 사전(loose, 실패 질의)', href: '/notes/korean-tokenizer/' },
             { v: '실험 재현 저장소 공개', note: 'sizlon/nori-user-dictionary-eval', href: '/work/#nori-user-dictionary-eval' },
           ],
           uses: [],
@@ -264,9 +272,7 @@ export const content = {
           sysLink: { href: '/services/ai-search/', label: 'AI 검색 바로가기' },
           scan: { href: '/contact/?service=aisearch&scan=rag#form', label: 'RAG 무료 스캔 — 실패 사례 10~30건으로 원인 가설 1쪽' },
           text: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 답을 만들기 전 단계 — 문서를 찾는 검색부터 잽니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 그 검색을 고치고, 같은 질문 세트로 전후를 재서 보여 드립니다.',
-          facts: [
-            { v: 'P@10 0.906 → 0.986', note: '검색 측정 방법 검증 실험 — 공고명 183,240건, 같은 질의 50개', href: '/notes/korean-tokenizer/' },
-          ],
+          facts: [],
           uses: [],
         },
       ],

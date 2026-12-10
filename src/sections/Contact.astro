@@ -70,7 +70,7 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
         </label>
         <label>
           <span>{c.labels.service}</span>
-          <select name="topic" data-service>
+          <select name="topic" data-service required>
             <option value="">{c.servicePlaceholder}</option>
             {serviceOptions.map((o) => (
               <option value={o.topic} data-key={o.key}>{o.label}</option>
