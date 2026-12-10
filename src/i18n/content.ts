@@ -229,7 +229,7 @@ export const content = {
           ],
           termsLine: '사이트 주소와 지금 불편한 점을 알려 주시면 어디서부터 시작할지 바로 말씀드립니다.',
           // 12-10 오너: 홈에도 월 관리 플랜(포함 항목·시작가·계약 단위). 10-07 '홈 가격 없음'을 이 칸만 푼다.
-          plan: { label: '월 관리 플랜', items: '모니터링 · 장애 대응 · 보안 패치 · 소규모 수정 · 월간 작업 보고서', price: '월 30만원부터 · 부가세 별도', unit: '계약 단위 {{TODO: 계약 단위}}', href: '/services/php/#plan' },
+          plan: { label: '월 관리 플랜', items: '모니터링 · 장애 대응 · 보안 패치 · 소규모 수정 · 월간 작업 보고서', price: '월 30만원부터 · 부가세 별도', unit: '최소 3개월 · 이후 월 단위 자동 연장', href: '/services/php/#plan' },
           facts: [
             { v: '2004년부터 · PHP 서비스 직접 개발', note: '회사에서 20년 넘게 기획·개발·유지보수를 직접 맡음' },
             { v: 'PHP 7.0~7.3 보안 패치', note: '공식 지원이 끝난 버전용 패치를 직접 만들고 있음' },
@@ -244,7 +244,7 @@ export const content = {
             { v: '매체 7,000곳 · 일 20만 건 수집·색인', note: '前 코리아뉴스와이어 수집·검색 인프라 구축·운영' },
             { v: '응찰 73,373건 · 업체 13,220곳', note: '나라장터 개찰 원자료 6개월분 수집·첨부 파싱·집계' },
           ],
-          plan: { label: '월 유지보수 플랜', items: '모니터링 · 장애 대응 · 소규모 수정 · 월간 작업 보고서', price: '{{TODO: 월 유지보수 시작가}} · 부가세 별도', unit: '계약 단위 {{TODO: 계약 단위}}', href: '/services/data/#plan' },
+          plan: { label: '월 유지보수 플랜', items: '모니터링 · 장애 대응 · 소규모 수정 · 월간 작업 보고서', price: '{{TODO: 월 유지보수 시작가}} · 부가세 별도', unit: '최소 3개월 · 이후 월 단위 자동 연장', href: '/services/data/#plan' },
           uses: [],
         },
         {
@@ -524,7 +524,8 @@ export const content = {
           termsH: '가격과 계약',
           terms: [
             { k: '시작가', v: '{{TODO: 월 유지보수 시작가}} · 부가세 별도' },
-            { k: '계약 단위', v: '{{TODO: 계약 단위 — 예: 월 단위 자동 연장, 최소 계약 기간}}' },
+            { k: '계약 단위', v: '최소 3개월, 이후 월 단위 자동 연장 · 해지는 한 달 전 알림' },
+            { k: '결제', v: '월초 선불 · 세금계산서 발행' },
             { k: '시작', v: '복구나 구축을 마친 작업부터 맡습니다' },
           ],
           cta: { label: '월 유지보수 문의', href: '/contact/?service=datafeed#form' },
@@ -712,7 +713,8 @@ export const content = {
           termsH: '가격과 계약',
           terms: [
             { k: '시작가', v: '월 30만원(기본) · 월 60만원(표준) · 부가세 별도' },
-            { k: '계약 단위', v: '{{TODO: 계약 단위 — 예: 월 단위 자동 연장, 최소 계약 기간}}' },
+            { k: '계약 단위', v: '최소 3개월, 이후 월 단위 자동 연장 · 해지는 한 달 전 알림' },
+            { k: '결제', v: '월초 선불 · 세금계산서 발행' },
             { k: '시작', v: '진단·넘겨받기로 사이트 상태를 확인한 뒤 시작합니다' },
           ],
           cta: { label: '월 관리 문의', href: '/contact/?service=php#form' },
@@ -1304,7 +1306,7 @@ export const content = {
       ],
       planTerms: [
         ['Starting at', '{{TODO: monthly maintenance starting price (USD)}}'],
-        ['Contract', '{{TODO: contract term — e.g. month-to-month, minimum term}}'],
+        ['Contract', 'Three-month minimum, then month-to-month; cancel with one month’s notice. Billed monthly in advance.'],
       ],
       howH: 'How I work',
       how: [
