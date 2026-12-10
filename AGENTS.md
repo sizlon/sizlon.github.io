@@ -175,7 +175,7 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   `content.ko.services.*.offer` (keep them equal to the displayed `price` line).
   A service with no `offer` key emits `Service` only — the data-feed page since
   2026-10-07, when its prices left the page.
-- **OG image is `public/og-v13.png` since 2026-12-10 (footer line 'PHP·자동화 유지보수 · 한국어 검색 · AI 검색'; `og-v12.png` 2026-12-07, v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
+- **OG image is `public/og-v13.png` since 2026-12-10 (source mock: `scripts/og/og-v13.html`, render command in its first line; footer line 'PHP·자동화 유지보수 · 한국어 검색 · AI 검색'; `og-v12.png` 2026-12-07, v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
   JSON-LD `image` and pass their title as `og:image:alt`, plus `og:type=article` with published/modified times
   from frontmatter `date` and `lastmod.ts`, 2026-10-07) (1200×630, Korean hero line "검색 시스템을 고칩니다. …", 2026-10-07; rendered with
   `google-chrome --headless --window-size=1200,630 --screenshot` from an HTML mock, Noto Sans CJK KR;
