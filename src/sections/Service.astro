@@ -39,6 +39,8 @@ const heroBare = 'heroBare' in c && c.heroBare;
 // 히어로에 h1 하나만(2026-10-07, data) — 머리말·부제·가격·근거·예약/전화까지 전부 숨긴다.
 const heroH1Only = 'heroH1Only' in c && c.heroH1Only;
 const effort = 'effortH' in c ? c : null;
+// 월 관리 플랜(2026-12-10, php·data) — 히어로 바로 아래.
+const plan = 'plan' in c ? c.plan : null;
 
 // Service + Offer JSON-LD (2026-09-06). 숫자는 content 의 offer(표시 price 와 같은 값) 에서만.
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -122,6 +124,24 @@ const serviceSchema = {
       )}
     </div>
   </section>
+
+  {!brief && plan && (
+    <section class="section wrap block" id="plan">
+      <h2>{plan.h}</h2>
+      <p>{plan.lead}</p>
+      <div class="scope-grid">
+        <div class="scope-col">
+          <h3>{plan.includesH}</h3>
+          <ul class="plain">{plan.includes.map((it) => <li>{it}</li>)}</ul>
+        </div>
+        <div class="scope-col">
+          <h3>{plan.termsH}</h3>
+          <ul class="plain">{plan.terms.map((t) => <li><strong>{t.k}</strong> — {t.v}</li>)}</ul>
+        </div>
+      </div>
+      <a class="btn btn-primary plan-cta" href={plan.cta.href}>{plan.cta.label} <span class="arrow">&rarr;</span></a>
+    </section>
+  )}
 
   {!brief && effort && (
     <section class="section wrap block effort" id="effort">
@@ -365,7 +385,7 @@ const serviceSchema = {
   .cta-inner h2 { font-size: var(--step-2); max-width: var(--measure); }
   .scan-link { margin-top: 0.25rem; font-size: var(--step--1); }
   .scan-link a { color: var(--color-mist); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
-  .scan .btn { align-self: flex-start; }
+  .scan .btn, .plan-cta { align-self: flex-start; }
   .scan-rag { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 0.75rem; }
   .cross { color: var(--slate-on-dark); }
   .cross a { color: var(--color-mist); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }

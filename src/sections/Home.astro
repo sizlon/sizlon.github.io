@@ -64,6 +64,14 @@ const hrefOf = (key: string) => servicePages.find((s) => s.key === key)?.href ??
             ))}
           </ol>}
           {'termsLine' in sys && <p class="facts-note">{sys.termsLine}</p>}
+          {'plan' in sys && (
+            <a class="plan" href={sys.plan.href}>
+              <span class="eyebrow">{sys.plan.label}</span>
+              <span class="plan-items">{sys.plan.items}</span>
+              <span class="plan-price">{sys.plan.price}</span>
+              <span class="plan-unit">{sys.plan.unit}</span>
+            </a>
+          )}
           {sys.uses.length > 0 && <span class="eyebrow uses-label">{'usesLabel' in sys ? sys.usesLabel : c.usesLabel}</span>}
           {sys.uses.length > 0 && <div class="uses">
             {sys.uses.map((u) => (
@@ -96,6 +104,10 @@ const hrefOf = (key: string) => servicePages.find((s) => s.key === key)?.href ??
   /* 문장마다 한 줄(09-14·10-07) — 옛 최장 줄('요구사항을 대조하는 엔진을 만들고,') 약 13.5em 기준이라 좁은 폰에서도 세 줄을 넘지 않게 폭에 맞춰 줄인다 */
   .hero h1 { max-width: none; font-size: min(var(--step-4), calc((100vw - 2 * var(--gutter)) / 14.4)); }
   .h1-line { display: block; }
+  /* 12-10 월 관리 플랜 줄 — facts 와 같은 테두리, 가격은 mono */
+  .plan { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.1rem; border: 1px solid var(--color-recovered); border-radius: var(--radius); text-decoration: none; color: inherit; }
+  .plan-price { font-family: var(--font-mono); font-weight: 600; }
+  .plan-unit { font-size: var(--step--1); color: var(--color-slate); }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .hero-note { font-size: var(--step--1); color: color-mix(in srgb, var(--color-mist) 70%, var(--color-ink)); }
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem; }
