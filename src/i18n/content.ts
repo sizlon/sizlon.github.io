@@ -1176,6 +1176,7 @@ export const content = {
         error: '접수는 이미 완료됐습니다. 필요한 내용은 회신 때 여쭙겠습니다.',
         slotLabels: {
           system_kind: '시스템 종류', want: '맡기실 일', php_version: 'PHP 버전', stack: '솔루션·프레임워크',
+          stack_version: '솔루션 버전',
           code_size: '직접 만든 코드', recent_change: '최근 바뀐 것', hosting: '호스팅', original_dev: '처음 만든 개발자',
           job_kind: '작업 종류', want_data: '맡기실 일', target_count: '대상 수', stopped_since: '멈춘 시점',
           language: '언어', run_location: '실행 위치',
