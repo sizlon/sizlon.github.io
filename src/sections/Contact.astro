@@ -11,6 +11,13 @@ const tr = content.ko;
 const c = tr.contact;
 const endpoint = site.contactFormEndpoint;
 const turnstileKey = site.turnstileSiteKey;
+// 서비스 유형 선택지 — value 는 백엔드 topic 키, data-key 는 ?service= 로 미리 고를 때 쓰는 이름.
+type Opt = { key: string; topic: string; label: string };
+const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
+  const alias = (c.topicAliases as Record<string, { topic: string; label: string }>)[key];
+  if (alias) return { key, topic: alias.topic, label: alias.label };
+  return { key, topic: key, label: (c.topics as Record<string, string>)[key] };
+});
 ---
 
 <Base title={c.title} description={c.description} lang="ko">
@@ -46,6 +53,7 @@ const turnstileKey = site.turnstileSiteKey;
         data-scan-tag={c.scanTag}
         data-scan-rag-template={c.scanRagTemplate}
         data-scan-rag-tag={c.scanRagTag}
+        data-tags={JSON.stringify(c.msgTags)}
         data-turnstile={turnstileKey ? 'on' : undefined}
       >
         <label>
@@ -64,14 +72,39 @@ const turnstileKey = site.turnstileSiteKey;
           <span>{c.labels.service}</span>
           <select name="topic" data-service>
             <option value="">{c.servicePlaceholder}</option>
-            {Object.entries(c.topics).map(([key, label]) => (
-              <option value={key}>{label}</option>
+            {serviceOptions.map((o) => (
+              <option value={o.topic} data-key={o.key}>{o.label}</option>
             ))}
           </select>
         </label>
+        {/* 12-10 무료 진단 구조화: 아래 넷은 백엔드로 따로 가지 않는다 — 제출 때 message 앞 라벨 줄로 합친다. */}
+        <label>
+          <span>{c.labels.site}</span>
+          <input type="text" name="site_url" inputmode="url" autocomplete="url" maxlength="300" placeholder={c.sitePlaceholder} data-field="site" />
+        </label>
+        <label>
+          <span>{c.labels.symptom}</span>
+          <textarea name="symptom" rows="3" maxlength="1500" placeholder={c.symptomPlaceholder} data-field="symptom"></textarea>
+        </label>
+        <div class="pair">
+          <label>
+            <span>{c.labels.repo}</span>
+            <select name="repo_access" data-field="repo">
+              <option value="">{c.repoPlaceholder}</option>
+              {c.repoOptions.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>{c.labels.urgency}</span>
+            <select name="urgency" data-field="urgency">
+              <option value="">{c.urgencyPlaceholder}</option>
+              {c.urgencyOptions.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </label>
+        </div>
         <label>
           <span>{c.labels.message}</span>
-          <textarea name="message" rows="3" maxlength="4000" data-message></textarea>
+          <textarea name="message" rows="3" maxlength="2400" data-message></textarea>
         </label>
 
         <div class="hp" aria-hidden="true">
@@ -110,8 +143,10 @@ const turnstileKey = site.turnstileSiteKey;
   // 서비스 페이지 CTA 가 넘긴 ?service= 를 미리 선택한다.
   const serviceParam = new URLSearchParams(location.search).get('service');
   const serviceSel = form?.querySelector<HTMLSelectElement>('[data-service]');
-  if (serviceSel && serviceParam && [...serviceSel.options].some((o) => o.value === serviceParam)) {
-    serviceSel.value = serviceParam;
+  // 선택지는 data-key(aisearch 처럼 백엔드 키와 다른 이름 포함)로 찾는다.
+  if (serviceSel && serviceParam) {
+    const idx = [...serviceSel.options].findIndex((o) => o.dataset.key === serviceParam);
+    if (idx > 0) serviceSel.selectedIndex = idx;
   }
   // 무료 스캔(?scan=1): 안내 표시, 검색어 템플릿 프리필, textarea 확장. 백엔드는 모른다 — message 앞에 태그만.
   // ?scan=rag(2026-11-22): 벡터 검색 RAG 용 — 안내·템플릿·태그만 다르다.
@@ -154,12 +189,21 @@ const turnstileKey = site.turnstileSiteKey;
       const phone = form.querySelector<HTMLInputElement>('[data-phone]');
       const sel = form.querySelector<HTMLSelectElement>('[data-service]');
       const original = msg ? msg.value : '';
+      // 12-10: 라벨 줄 형식 — 한 줄짜리는 '[라벨] 값', 여러 줄은 '[라벨]' 다음 줄부터. 빈 항목은 줄째 뺀다.
+      const tags = JSON.parse(form.dataset.tags || '{}') as Record<string, string>;
+      const field = (name: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(`[data-field="${name}"]`)?.value.trim() || '';
       if (msg) {
         const parts: string[] = [];
         if (isScan && scanTag) parts.push(scanTag);
-        if (sel && sel.value) parts.push(`[서비스] ${sel.options[sel.selectedIndex].text}`);
-        if (phone && phone.value.trim()) parts.push(`[전화] ${phone.value.trim()}`);
-        parts.push(original.trim() || form.dataset.messageDefault || '통화 요청');
+        if (sel && sel.value) parts.push(`${tags.service} ${sel.options[sel.selectedIndex].text}`);
+        if (field('site')) parts.push(`${tags.site} ${field('site')}`);
+        if (field('repo')) parts.push(`${tags.repo} ${field('repo')}`);
+        if (field('urgency')) parts.push(`${tags.urgency} ${field('urgency')}`);
+        if (phone && phone.value.trim()) parts.push(`${tags.phone} ${phone.value.trim()}`);
+        if (field('symptom')) parts.push(`${tags.symptom}\n${field('symptom')}`);
+        const body = original.trim();
+        if (body) parts.push(`${tags.message}\n${body}`);
+        else if (!field('symptom')) parts.push(form.dataset.messageDefault || '통화 요청');
         msg.value = parts.join('\n');
       }
       const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -167,7 +211,8 @@ const turnstileKey = site.turnstileSiteKey;
       if (btn) { btn.disabled = true; btn.textContent = form.dataset.sending || '…'; }
       try {
         const body = new FormData(form);
-        body.delete('phone');
+        // 메시지에 합친 입력란은 따로 보내지 않는다(백엔드가 모르는 필드).
+        for (const k of ['phone', 'site_url', 'symptom', 'repo_access', 'urgency']) body.delete(k);
         const res = await fetch(endpoint, { method: 'POST', body });
         const data = await res.json().catch(() => null);
         if (res.ok && data && data.ok) {
@@ -207,6 +252,8 @@ const turnstileKey = site.turnstileSiteKey;
   input, textarea, select { font-family: var(--font-body); font-size: var(--step-0); color: var(--color-ink); background: var(--color-vellum); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 0.7rem 0.85rem; }
   input:focus, textarea:focus, select:focus { outline: 2px solid var(--color-recovered); outline-offset: 1px; border-color: transparent; }
   .form .btn { align-self: flex-start; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+  .pair > * { min-width: 0; }
   /* 12-07: 상황 선택지가 길어 좁은 화면에서 select 가 칸을 밀어내던 것 — 칸 폭 안에 가두고 글자는 잘리게 */
   .grid > * { min-width: 0; }
   select { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; }

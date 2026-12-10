@@ -933,14 +933,29 @@ export const content = {
       h1: '전화가 가장 빠릅니다.',
       phoneLabel: '평일 09:00–18:00',
       formH: '폼으로 남기기',
-      labels: { name: '회사 / 담당자', email: '이메일', phone: '전화번호 (선택)', service: '상황', message: '요청 내용 (선택)' },
-      servicePlaceholder: '상황 선택',
+      // 12-10 무료 진단 폼 구조화: 입력란을 나눠 받고, 보낼 때 message 앞에 라벨 줄로 합친다(백엔드는 name·email·company·topic·message 만 받는다 — 무변경).
+      labels: { name: '회사 / 담당자', email: '이메일', phone: '전화번호 (선택)', service: '서비스 유형', site: '사이트 주소 (선택)', symptom: '증상 또는 에러 메시지 (선택)', repo: '코드·저장소 접근', urgency: '긴급도', message: '그 밖에 전할 내용 (선택)' },
+      servicePlaceholder: '서비스 유형 선택',
+      sitePlaceholder: 'https://example.co.kr',
+      symptomPlaceholder: '예: PHP 8 로 올린 뒤 로그인 화면이 하얗게 나옵니다 / 화면에 뜬 에러 문구를 그대로 붙여 넣어 주세요',
+      repoPlaceholder: '선택',
+      repoOptions: ['Git 저장소를 공유할 수 있음', '코드 파일은 있음 (Git 없음)', '서버 접속 정보만 있음', '없음 / 모름'],
+      urgencyPlaceholder: '선택',
+      urgencyOptions: ['지금 서비스가 멈춰 있음', '이번 주 안에 해결 필요', '급하지 않음 · 견적부터'],
+      // message 앞 라벨 줄 — 사람과 1차 분석 에이전트가 같은 형식으로 읽는다. 라벨을 바꾸면 받는 쪽 파서도 같이.
+      msgTags: { service: '[서비스]', site: '[사이트]', repo: '[저장소]', urgency: '[긴급도]', phone: '[전화]', symptom: '[증상]', message: '[내용]' },
       // 키 이름은 `topics` 여야 한다 — sizlon-platform tests/test_contact_topics.py 가 이
       // 파일에서 `topics: {…}` 를 읽어 백엔드 TOPIC_LABELS 와 대조한다(주제 유실 가드).
       // v4(2026-09-11): 선택지는 상황 문장. 키는 백엔드 TOPIC_LABELS 그대로(pilot = 미리보아 서비스 문의, 이미 있음) — 백엔드 무변경.
       // 12-07 오너: 선택지를 지금 서비스 순서·이름에 맞춤(PHP 유지보수 → 자동화·수집 복구 → 한국어 검색 → 감리·미리보아 → 그 밖의 문의).
       // 순서 = Object.entries 순서 = 화면 순서. 'php' 키는 sizlon-platform site-backend TOPIC_LABELS 에 12-07 추가(백엔드 먼저 배포).
-      topics: { php: 'PHP 사이트가 깨졌거나 관리할 사람이 필요함 — PHP 유지보수', datafeed: '수집·자동화 작업이 멈췄거나 데이터가 정기적으로 필요함 — 자동화·데이터 수집 복구', search: '검색이 엉뚱한 결과를 보여줌 — 한국어 검색 개선', rtm: '감리를 앞두고 있음 — 요구사항 반영 사전 검토', pilot: '입찰 마감을 앞두고 있음 — 미리보아 문의', other: '그 밖의 문의' },
+      // 12-10: 라벨을 '서비스 유형'으로 짧게(PHP / 수집·자동화 / 검색 / AI 검색 / 기타 → 감리·미리보아). 키는 그대로.
+      topics: { php: 'PHP 유지보수', datafeed: '수집·자동화 복구', search: '한국어 검색 개선', rtm: '감리 대비 — 요구사항 반영 사전 검토', pilot: '입찰 서류 검증 — 미리보아', other: '그 밖의 문의' },
+      // 백엔드 TOPIC_LABELS 에 없는 선택지 → 있는 키로 보낸다(12-10 오너: AI 검색은 우선 'search' 로, 구분은 message 의 [서비스] 줄).
+      // 백엔드에 'aisearch' 키를 넣으면 여기서 빼고 topics 로 옮긴다. ?service=aisearch 로 미리 선택된다.
+      topicAliases: { aisearch: { topic: 'search', label: 'AI 검색 · 사내 문서 검색(RAG)' } },
+      // 선택지 화면 순서(topics·topicAliases 의 키).
+      serviceOrder: ['php', 'datafeed', 'search', 'aisearch', 'other', 'rtm', 'pilot'],
       messageDefault: '통화 요청',
       // 무료 스캔(2026-09-07, 개선 작업 B): ?service=search&scan=1 이면 안내·템플릿을 띄우고 message 앞에 scanTag 를 붙인다. 백엔드·topic 키 무변경.
       scanNote: '무료 스캔 — 검색 엔진·버전과 실패하는 검색어 20~50개만 적어 보내시면, 영업일 1일 안에 Nori 기본 설정 기준 형태소 분절·미등록어 진단 결과 1쪽을 이메일로 보냅니다. 형태소 분석기가 Nori 가 아니면(Mecab·seunjeon 등) 그 사실을 먼저 알려 드립니다.',
