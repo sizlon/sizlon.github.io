@@ -40,7 +40,7 @@ Actions**, so `main` cannot deploy with one left. /about and /en/ state the work
 every change checked with tests and metrics, approved by the founder.
 Same-day follow-up: the AI-search guarantee uses one metric, **적중률@10** (defined on the page; same metric
 as the search-diagnostics contract rule in `kodict/docs/search-quality-framework.md` §5.1), with a
-contract-ready 측정 조건/청구 조건 (+10%p on the 30 failing questions, control drop ≤1 of 20) — that
+contract-ready 측정 조건/청구 조건 (+10%p on 100 failing questions, control drop ≤1 of 30 — fewer than 100 collected means freeze what there is, under 50 means no guarantee; no re-measurement index from the customer means no guarantee) — that
 FAQ answer is copied into contracts verbatim, so change both together. The tokenizer experiment is
 introduced as a *method-validation* experiment, never as a RAG case, and its P@10 is labelled as a
 different metric. No unmeasured "대부분/usually" claims. Service pages carry `methodNote` under 진행
