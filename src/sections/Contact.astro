@@ -126,6 +126,55 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
         <h2>{c.sentTitle}</h2>
         <p>{c.sentBody}</p>
       </div>
+
+      {/* 12-10 의뢰서: 제출 응답에 intake 토큰이 있을 때만 보인다. 상태는 메모리에만(localStorage 안 씀). */}
+      <div class="intake" hidden data-intake data-copy={JSON.stringify(c.intake)}>
+        <div data-intake-lead>
+          <p>{c.intake.lead}</p>
+          <div class="row">
+            <button type="button" class="btn btn-primary" data-intake-start>{c.intake.start} <span class="arrow">&rarr;</span></button>
+            <button type="button" class="btn btn-ghost" data-intake-skip>{c.intake.skip}</button>
+          </div>
+        </div>
+        <div hidden data-intake-q>
+          <p class="mono" data-intake-progress></p>
+          <h3 data-intake-text></h3>
+          <p class="alt" hidden data-intake-hint></p>
+          <div class="opts" data-intake-opts></div>
+        </div>
+        <div hidden data-intake-preview>
+          <h3>{c.intake.previewH}</h3>
+          <p class="alt">{c.intake.previewLead}</p>
+          <label>
+            <span>{c.intake.summaryLabel}</span>
+            <textarea rows="3" maxlength="500" data-intake-summary></textarea>
+          </label>
+          <h4>{c.intake.slotsH}</h4>
+          <dl data-intake-slots></dl>
+          <h4>{c.intake.packageH}</h4>
+          <ul data-intake-packages></ul>
+          <div hidden data-intake-confirm-box>
+            <h4>{c.intake.confirmH}</h4>
+            <ul data-intake-confirm></ul>
+          </div>
+          <div hidden data-intake-oos-box>
+            <h4>{c.intake.outOfScopeH}</h4>
+            <ul data-intake-oos></ul>
+          </div>
+          <label>
+            <span>{c.intake.notesLabel}</span>
+            <textarea rows="3" maxlength="500" data-intake-notes></textarea>
+          </label>
+          <p class="warn" hidden data-intake-secret>{c.intake.secretWarning}</p>
+          <button type="button" class="btn btn-primary" data-intake-send>{c.intake.send} <span class="arrow">&rarr;</span></button>
+        </div>
+        <div hidden data-intake-done>
+          <h3>{c.intake.doneTitle}</h3>
+          <p>{c.intake.doneBody}</p>
+          <p class="warn" hidden data-intake-done-secret>{c.intake.secretWarning}</p>
+        </div>
+        <p class="alt" hidden data-intake-msg></p>
+      </div>
     </div>
   </section>
 </Base>
@@ -219,6 +268,8 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
           form.hidden = true;
           sent.hidden = false;
           sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const start = (window as unknown as { startIntake?: (u: string, t: string) => void }).startIntake;
+          if (typeof data.intake === 'string' && data.intake && start) start(endpoint, data.intake);
           return;
         }
         if (res.status === 403 && verr) verr.hidden = false;
@@ -233,6 +284,134 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
       if (ts) ts.reset();
     });
   }
+</script>
+
+<script>
+  // 의뢰서(AI 후속 질문) — 선택 단계. 문의는 이미 접수됐으므로 어떤 오류도 "접수 완료" 안내로 조용히 끝낸다.
+  // 토큰·답은 이 함수의 지역 변수에만 둔다(localStorage·sessionStorage 금지). 서버 글은 전부 textContent 로 넣는다.
+  type Copy = Record<string, string> & { slotLabels: Record<string, string> };
+  type Pkg = { key: string; label: string; price: string; period: string; note: string };
+  type Brief = {
+    summary: string; slots: Record<string, string>; prefilled: string[]; packages: Pkg[];
+    needs_confirm: string[]; out_of_scope: string[]; secret_warning: boolean;
+  };
+  const box = document.querySelector<HTMLElement>('[data-intake]');
+  const q = <T extends HTMLElement>(sel: string) => box?.querySelector<T>(sel) ?? null;
+
+  function startIntake(contactUrl: string, token: string) {
+    if (!box || box.dataset.started) return; // 한 페이지에 한 번 — 다시 부르면 클릭 핸들러가 겹친다
+    box.dataset.started = '1';
+    const copy = JSON.parse(box.dataset.copy || '{}') as Copy;
+    const base = contactUrl.replace(/\/api\/contact\/?$/, '/api/intake');
+    const parts = ['lead', 'q', 'preview', 'done'];
+    const show = (name: string | null) => {
+      for (const p of parts) { const el = q(`[data-intake-${p}]`); if (el) el.hidden = p !== name; }
+    };
+    const msg = (text: string) => {
+      show(null);
+      const el = q('[data-intake-msg]');
+      if (el) { el.textContent = text; el.hidden = false; }
+    };
+    const fail = () => msg(copy.error);
+    let busy = false;
+
+    async function call(path: string, body: object): Promise<Record<string, unknown> | null> {
+      try {
+        const res = await fetch(`${base}/${path}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...body }),
+        });
+        const data = await res.json().catch(() => null);
+        return res.ok && data && data.ok ? data : null;
+      } catch { return null; }
+    }
+
+    function fillList(sel: string, items: string[], boxSel?: string) {
+      const ul = q<HTMLUListElement>(sel);
+      if (!ul) return;
+      ul.replaceChildren(...items.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+      if (boxSel) { const b = q(boxSel); if (b) b.hidden = items.length === 0; }
+    }
+
+    function renderPreview(b: Brief) {
+      const sum = q<HTMLTextAreaElement>('[data-intake-summary]');
+      if (sum) sum.value = b.summary || '';
+      const dl = q<HTMLDListElement>('[data-intake-slots]');
+      if (dl) {
+        const rows: HTMLElement[] = [];
+        for (const [k, v] of Object.entries(b.slots || {})) {
+          if (!v) continue;
+          const dt = document.createElement('dt'); dt.textContent = copy.slotLabels[k] || k;
+          const dd = document.createElement('dd'); dd.textContent = v;
+          if ((b.prefilled || []).includes(k)) {
+            const m = document.createElement('small'); m.textContent = ` (${copy.prefilledMark})`; dd.append(m);
+          }
+          rows.push(dt, dd);
+        }
+        dl.replaceChildren(...rows);
+      }
+      fillList('[data-intake-packages]', (b.packages || []).map((p) =>
+        // 가격이 빈 패키지(data_recovery)는 note 가 이미 "확인 후 고정 견적"을 말한다 — note 가 없을 때만 priceNone.
+        [p.label, p.price || (p.note ? '' : copy.priceNone), p.period].filter(Boolean).join(' · ') + (p.note ? ` — ${p.note}` : '')));
+      fillList('[data-intake-confirm]', b.needs_confirm || [], '[data-intake-confirm-box]');
+      fillList('[data-intake-oos]', b.out_of_scope || [], '[data-intake-oos-box]');
+      const sw = q('[data-intake-secret]');
+      if (sw) sw.hidden = !b.secret_warning;
+      show('preview');
+    }
+
+    function renderQuestion(qs: { slot: string; text: string; options: string[]; asked: number; max: number; hint?: string }) {
+      const prog = q('[data-intake-progress]');
+      if (prog) prog.textContent = copy.progress.replace('{n}', String(qs.asked)).replace('{max}', String(qs.max));
+      const t = q('[data-intake-text]');
+      if (t) t.textContent = qs.text;
+      const h = q('[data-intake-hint]');
+      if (h) { h.textContent = qs.hint || ''; h.hidden = !qs.hint; }
+      const opts = q('[data-intake-opts]');
+      if (opts) {
+        opts.replaceChildren(...qs.options.map((o) => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'opt'; btn.textContent = o;
+          btn.addEventListener('click', () => step({ answer: { slot: qs.slot, value: o } }));
+          return btn;
+        }));
+      }
+      show('q');
+    }
+
+    async function step(body: object) {
+      if (busy) return;
+      busy = true;
+      q('[data-intake-opts]')?.querySelectorAll('button').forEach((b) => { (b as HTMLButtonElement).disabled = true; });
+      const data = await call('next', body);
+      busy = false;
+      if (!data) return fail();
+      if (data.question) return renderQuestion(data.question as Parameters<typeof renderQuestion>[0]);
+      if (data.done && data.preview) return renderPreview(data.preview as Brief);
+      fail();
+    }
+
+    q('[data-intake-start]')?.addEventListener('click', () => step({}));
+    q('[data-intake-skip]')?.addEventListener('click', () => msg(copy.skipped));
+    q('[data-intake-send]')?.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      const btn = q<HTMLButtonElement>('[data-intake-send]');
+      const label = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = copy.sending; }
+      const summary = q<HTMLTextAreaElement>('[data-intake-summary]')?.value.trim() || '';
+      const notes = q<HTMLTextAreaElement>('[data-intake-notes]')?.value.trim() || '';
+      const data = await call('confirm', { edits: { summary, notes } });
+      busy = false;
+      if (btn) { btn.disabled = false; btn.innerHTML = label; }
+      if (!data) return fail();
+      const ds = q('[data-intake-done-secret]');
+      if (ds) ds.hidden = !data.secret_warning;
+      show('done');
+    });
+    show('lead');
+    box.hidden = false;
+  }
+  (window as unknown as { startIntake?: typeof startIntake }).startIntake = startIntake;
 </script>
 
 <style>
@@ -261,5 +440,24 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .sent { padding: 1.75rem; border: 1px solid var(--color-recovered); border-radius: var(--radius); background: var(--color-mist); display: flex; flex-direction: column; gap: 0.6rem; }
   .sent h2 { font-size: var(--step-1); }
+  .intake { margin-top: 1rem; padding: 1.75rem; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--color-mist); display: flex; flex-direction: column; gap: 0.9rem; }
+  .intake > div { display: flex; flex-direction: column; gap: 0.8rem; }
+  .intake h3 { font-size: var(--step-1); }
+  .intake h4 { font-size: var(--step-0); margin-top: 0.4rem; }
+  .intake .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .intake .mono { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-slate); }
+  .intake .opts { display: flex; flex-direction: column; gap: 0.5rem; }
+  .intake :global(.opt) { text-align: left; font: inherit; color: var(--color-ink); background: var(--color-vellum); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 0.7rem 0.9rem; cursor: pointer; }
+  .intake :global(.opt:hover), .intake :global(.opt:focus-visible) { border-color: var(--color-recovered); outline: none; }
+  .intake :global(.opt:disabled) { opacity: 0.6; cursor: wait; }
+  .intake dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; }
+  .intake :global(dt) { color: var(--color-slate); font-size: var(--step--1); font-family: var(--font-mono); }
+  .intake :global(dd) { margin: 0; }
+  .intake :global(dd small) { color: var(--color-slate); }
+  /* 아래 :global 은 스크립트가 만드는 요소(선택지 버튼·dt/dd·li) — Astro 범위 스타일이 닿지 않는다 */
+  .intake :global(li) { line-height: 1.5; }
+  .intake dl, .intake ul { margin: 0; }
+  .intake ul { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .intake .warn { color: #8a5a00; font-size: var(--step--1); }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>
