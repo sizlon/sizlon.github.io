@@ -40,8 +40,10 @@ export const site = devRemap({
   upworkUrl: 'https://www.upwork.com/freelancers/~0195130fe220d70625',
   // 문의 폼 엔드포인트 — sizlon-platform site-backend `/api/contact`.
   contactFormEndpoint: 'https://svc.sizlon.io/api/contact',
-  // Cloudflare Turnstile site key (public).
-  turnstileSiteKey: '0x4AAAAAADzkjelT6SU8nIio',
+  // Cloudflare Turnstile site key (public). 운영 키는 sizlon.io 도메인에만 묶여 있어 localhost 에선 위젯이 막힌다 —
+  // 개발 서버(astro dev, import.meta.env.DEV)만 Cloudflare 공식 테스트 키(항상 통과)를 쓴다. 운영·스테이징 빌드는 운영 키.
+  // 테스트 키가 내는 토큰은 백엔드의 테스트 시크릿(하네스)만 받는다 — 운영 백엔드에선 통과 못 함.
+  turnstileSiteKey: import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAADzkjelT6SU8nIio',
   miriboaUrl: 'https://miriboa.sizlon.io/',
 });
 
