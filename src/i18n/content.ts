@@ -259,7 +259,7 @@ export const content = {
           uses: [],
         },
         {
-          // 12-10 오너: 한국어 검색 개선의 확장 — 사내 문서 AI 검색(RAG). 근거는 같은 실험(사례는 아직 {{TODO}}, 여기엔 안 씀).
+          // 12-10 오너: 한국어 검색 개선의 확장 — 사내 문서 AI 검색(RAG). 근거는 같은 실험(사례는 아직 없음, 여기엔 안 씀).
           key: 'aisearch', no: '04', name: 'AI 검색 · 사내 문서 검색',
           sysLink: { href: '/services/ai-search/', label: 'AI 검색 바로가기' },
           scan: { href: '/contact/?service=aisearch&scan=rag#form', label: 'RAG 무료 스캔 — 실패 사례 10~30건으로 원인 가설 1쪽' },
@@ -600,7 +600,7 @@ export const content = {
       // ── AI 검색·사내 문서 검색(RAG) /services/ai-search/ (2026-12-10 오너: 한국어 검색 개선의 확장, 별도 페이지) ──────────
       // '/services/search' 본문의 금지어(AI·LLM)를 피하려고 따로 둔 페이지 — 여기서는 'AI' 를 쓴다. 'LLM'·모델 이름은 쓰지 않는다.
       // 헤더·푸터 라벨 'AI 검색'은 금지어 예외(2026-12-10 오너) — /services/search 에도 크롬으로는 찍힌다.
-      // 근거는 실제 실험(korean-tokenizer, P@10 0.906→0.986)과 이미 있는 RAG 무료 스캔뿐. 사례는 {{TODO}}.
+      // 근거는 실제 실험(korean-tokenizer, P@10 0.906→0.986)과 이미 있는 RAG 무료 스캔뿐. 사례는 아직 없다(heroProof 주석 자리에 넣는다).
       // 가격(12-10 오너): 한국어 검색 개선과 같은 구조 — 300만 고정가, 진단 100 + 개선 200, 지표 미개선 시 개선분 미청구. 월 재측정 구독은 첫 사례 뒤에.
       // 문의 topic 은 'search'(백엔드 키) — contact.topicAliases.aisearch 참고.
       aisearch: {
@@ -616,7 +616,7 @@ export const content = {
         priceNote: '1단계 진단(1주 · 질문 세트 확정과 실패 원인 측정) 100만원 / 2단계 개선(2주 · 사전·문서 나누기·검색 설정 재조정과 재측정) 200만원. 부가세 별도. 같은 질문 세트에서 지표가 오르지 않으면 2단계분 200만원은 청구하지 않습니다.',
         heroProof: [
           '근거 실험 — 나라장터 공고명 183,240건 색인에서, 고정한 질의 50개로 Nori 기본 설정과 코퍼스 사용자 사전을 비교해 P@10 0.906 → 0.986. 같은 질문 세트로 전후를 잰 결과입니다.',
-          '{{TODO: 첫 RAG 사례 — 문서 종류, 질문 세트 크기, 개선 전후 수치}}',
+          // 첫 RAG 사례가 생기면 여기 한 줄 — 문서 종류, 질문 세트 크기, 개선 전후 수치(12-10 오너: 그때까지 비움).
         ],
         heroProofLink: { label: '실험 기록 보기', href: '/notes/korean-tokenizer/' },
         whoH: '이런 팀을 위해',
@@ -705,7 +705,7 @@ export const content = {
         // JSON-LD Offer 용 숫자(KRW, 부가세 별도) — 아래 가격표에 적힌 최저(진단 22만)·최고(업그레이드 300만~)와 같은 값이어야 한다.
         offer: { minPrice: 220000, maxPrice: 3000000 },
         priceNote: '직접 만든 코드의 업그레이드와 현대화는 진단 뒤 고정 견적으로 확정합니다.',
-        // 12-10 오너(월 유지보수 구독을 전면에): 히어로 바로 아래 '월 관리 플랜'. 가격은 12-07 가격표 값 그대로, 모르는 것은 {{TODO}}.
+        // 12-10 오너(월 유지보수 구독을 전면에): 히어로 바로 아래 '월 관리 플랜'. 가격은 12-07 가격표 값 그대로, 나머지 조건은 12-10 오너 결정.
         plan: {
           h: '월 관리 플랜',
           lead: '한 번 고치고 끝나는 사이트는 드뭅니다. 넘겨받은 뒤에는 월 단위로 맡기실 수 있습니다 — 지켜보고, 멈추면 되살리고, 작은 수정을 하고, 매달 한 일을 보고서로 드립니다.',
@@ -1288,7 +1288,7 @@ export const content = {
         {
           // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
           h: 'AI search over internal documents (RAG)',
-          p: 'Built a chatbot on your company documents and it gives confident wrong answers? Usually the retrieval step fetched the wrong passages. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found. {{TODO: first RAG case — document type, question-set size, before/after numbers}}',
+          p: 'Built a chatbot on your company documents and it gives confident wrong answers? Usually the retrieval step fetched the wrong passages. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found.',
         },
         {
           h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
@@ -1302,7 +1302,7 @@ export const content = {
         { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,000-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
         { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
       ],
-      // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목·같은 {{TODO}}). Upwork 가격은 국내가와 따로 — USD 300/월부터, 월 2시간 포함, 추가는 Upwork 시간 단가(12-10 오너).
+      // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목). Upwork 가격은 국내가와 따로 — USD 300/월부터, 월 2시간 포함, 추가는 Upwork 시간 단가(12-10 오너).
       planH: 'Monthly maintenance',
       planLead: 'Most fixes are not one-off. Once I have taken over your system, I can look after it month by month.',
       planItems: [
