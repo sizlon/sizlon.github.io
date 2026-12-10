@@ -38,6 +38,14 @@ follow-up owner decision: header/footer labels are exempt from the search-page b
 `scripts/check-dist-todo.mjs` (part of `npm run build`) warns locally and **fails the build in GitHub
 Actions**, so `main` cannot deploy with one left. /about and /en/ state the working method: AI tools,
 every change checked with tests and metrics, approved by the founder.
+Same-day follow-up: the AI-search guarantee uses one metric, **적중률@10** (defined on the page; same metric
+as the search-diagnostics contract rule in `kodict/docs/search-quality-framework.md` §5.1), with a
+contract-ready 측정 조건/청구 조건 (+10%p on the 30 failing questions, control drop ≤1 of 20) — that
+FAQ answer is copied into contracts verbatim, so change both together. The tokenizer experiment is
+introduced as a *method-validation* experiment, never as a RAG case, and its P@10 is labelled as a
+different metric. No unmeasured "대부분/usually" claims. Service pages carry `methodNote` under 진행
+(php, data, search without "AI", aisearch — never rtm/miriboa, which have no human review). Korean
+particles attach to Latin/digits with no space ("RAG를", "P@10이").
 
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
