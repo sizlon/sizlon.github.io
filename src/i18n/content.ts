@@ -1263,7 +1263,7 @@ export const content = {
       blocks: [
         {
           h: 'Legacy PHP upgrades & security',
-          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself. After the fix, I can keep the site patched and monitored on a small monthly plan.',
+          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself.',
           // 12-08 오너 결정: 백포트 공개 저장소 링크(sizlon 조직).
           link: { label: 'open source on GitHub', href: 'https://github.com/sizlon/php-eol-backports' },
         },
@@ -1274,6 +1274,11 @@ export const content = {
         {
           h: 'Document parsing (PDF, HWP, Office)',
           p: 'Tables are where documents keep the numbers that matter, and where generic extractors fail silently. I parse 10 file types (PDF, HWP, DOCX, XLSX, PPTX and more) with tables kept intact. Measured: 99.4% of tables preserved on 500 attachments from one day of Korean government tender notices.',
+        },
+        {
+          // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
+          h: 'AI search over internal documents (RAG)',
+          p: 'Built a chatbot on your company documents and it gives confident wrong answers? Usually the retrieval step fetched the wrong passages. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found. {{TODO: first RAG case — document type, question-set size, before/after numbers}}',
         },
         {
           h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
@@ -1287,12 +1292,27 @@ export const content = {
         { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,000-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
         { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
       ],
+      // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목·같은 {{TODO}}). Upwork 가격과 국내가는 따로라 시작가는 비워 둔다.
+      planH: 'Monthly maintenance',
+      planLead: 'Most fixes are not one-off. Once I have taken over your system, I can look after it month by month.',
+      planItems: [
+        'Monitoring — uptime, error logs, backups, and scheduled jobs that actually ran',
+        'Incident response — when it breaks or stops, I find the cause and bring it back. Response time: {{TODO: incident response time}}',
+        'Small fixes — a set number of hours each month for small changes',
+        'Monthly work report — what I checked, what I fixed, and how to roll each change back',
+      ],
+      planTerms: [
+        ['Starting at', '{{TODO: monthly maintenance starting price (USD)}}'],
+        ['Contract', '{{TODO: contract term — e.g. month-to-month, minimum term}}'],
+      ],
       howH: 'How I work',
       how: [
         ['Fixed price, milestones named up front.', 'You know what you get and when.'],
         ['Written-first communication.', 'Clear written updates at each milestone, with sample output you can check yourself. Calls when you need them.'],
         ['Time zone: Seoul (UTC+9).', 'Overnight progress for US clients; same-morning overlap with Europe and Australia.'],
         ['Measured, not claimed.', 'Every number comes with how it was measured.'],
+        // 12-10 오너: 작업 방식 공개.
+        ['AI-assisted, human-approved.', 'I use AI tools to move fast. Every change is checked against tests and metrics first, and I review and approve each one myself before it ships.'],
         ['NDA on request.', 'You own the code and data delivered.'],
       ],
       backgroundH: 'Background',

@@ -35,6 +35,17 @@ const primaryLabel = site.upworkUrl ? c.upworkLabel : site.contactEmail;
     ))}
   </section>
 
+  <section class="section wrap blocks" id="monthly" aria-labelledby="plan-h">
+    <h2 id="plan-h" class="sec-h">{c.planH}</h2>
+    <p>{c.planLead}</p>
+    <ul class="how">
+      {c.planItems.map((it) => <li>{it}</li>)}
+    </ul>
+    <ul class="how">
+      {c.planTerms.map(([k, v]) => <li><strong>{k}:</strong> {v}</li>)}
+    </ul>
+  </section>
+
   <section class="section wrap" id="work" aria-labelledby="work-h">
     <h2 id="work-h" class="sec-h">{c.workH}</h2>
     <ul class="work">
