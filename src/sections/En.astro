@@ -1,7 +1,7 @@
 ---
 import { ext } from '../i18n/utils';
 // /en/ — Upwork 클라이언트용 영문 1페이지. 2026-12-01 개편(Manny 승인):
-// 첫 화면 → 하는 일 4가지 → 작업 사례(이미지 3장) → 일하는 방식 → 경력 → 글·제품 → Upwork로 시작.
+// 첫 화면 → 하는 일(12-10: 두 묶음 — Keep it running / Search & AI search) → 작업 사례(이미지 3장) → 일하는 방식 → 경력 → 글·제품 → Upwork로 시작.
 // 메인 버튼은 Upwork(site.upworkUrl). 비어 있으면 이메일 버튼으로 대신한다.
 import Base from '../layouts/Base.astro';
 import { site } from '../config/site';
@@ -27,11 +27,16 @@ const primaryLabel = site.upworkUrl ? c.upworkLabel : site.contactEmail;
 
   <section class="section wrap blocks" aria-labelledby="do-h">
     <h2 id="do-h" class="sec-h">{c.doH}</h2>
-    {c.blocks.map((b) => (
-      <div class="block">
-        <h3>{b.h}</h3>
-        <p>{b.p}{'link' in b && b.link && <> <span>(<a href={b.link.href} {...ext(b.link.href)}>{b.link.label} &rarr;</a>)</span></>}</p>
-      </div>
+    {c.doGroups.map((g) => (
+      <>
+        <h3 class="group-h">{g.h}</h3>
+        {c.blocks.filter((b) => b.group === g.key).map((b) => (
+          <div class="block">
+            <h4>{b.h}</h4>
+            <p>{b.p}{'link' in b && b.link && <> <span>(<a href={b.link.href} {...ext(b.link.href)}>{b.link.label} &rarr;</a>)</span></>}</p>
+          </div>
+        ))}
+      </>
     ))}
   </section>
 
@@ -107,7 +112,9 @@ const primaryLabel = site.upworkUrl ? c.upworkLabel : site.contactEmail;
   .blocks { display: flex; flex-direction: column; gap: 2rem; max-width: var(--measure); }
   .sec-h { font-size: var(--step-2); }
   .block { display: flex; flex-direction: column; gap: 0.6rem; }
-  .block h3 { font-size: var(--step-1); }
+  .block h3, .block h4 { font-size: var(--step-1); }
+  .group-h { font-size: var(--step--1); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-recovered); margin-bottom: -0.75rem; }
+  .group-h ~ .group-h { margin-top: 1rem; }
   .block p, .how li, .blocks > p { color: color-mix(in srgb, var(--color-ink) 85%, var(--color-vellum)); line-height: 1.7; }
   .block a { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
   .work { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }

@@ -1279,37 +1279,42 @@ export const content = {
     page: {
       // 12-07 오후: Upwork 프로필 갱신분(PHP 2004~·jQuery/바닐라 JS·Python 2015~·기자 매칭·직함 senior)을 lede·PHP 칸·Background에 반영.
       // 12-07 오너: Upwork 프로필(제목 "Legacy PHP Upgrades & Broken Python Automation Fixed | Search & Data")과 같은 메시지로.
-      title: 'Legacy PHP upgrades and broken automation fixed',
-      description: 'Legacy PHP upgrades, broken Python automation and Elasticsearch search fixed, without a rebuild.',
+      title: 'Keep production systems running: PHP, automation, search and RAG',
+      description: 'Legacy PHP sites, broken Python automation and data pipelines, Korean search and AI search over internal documents, fixed and kept running without a rebuild.',
       eyebrow: 'Sizlon · Seoul, Korea',
-      h1: 'I keep aging production systems alive — PHP upgrades, broken Python automation, and search that stopped working',
+      h1: 'I keep aging production systems alive — websites, data pipelines, search and AI search',
       lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. Your PHP site broke after a version upgrade, your scraper or scheduled job stopped, or the developer who built it is gone. I fix the system you already have instead of making you rebuild it. Twenty years as a software engineer: PHP web applications since 2004, front-end in jQuery and plain JavaScript, and Python crawling with Scrapy and Playwright since around 2015, including the ingestion and search behind a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
       upworkLabel: 'Hire me on Upwork',
       workLinkLabel: 'See selected work',
       doH: 'What I fix',
+      // 12-10 오너: 한국어 홈과 같은 두 축 — 블록마다 group 키.
+      doGroups: [
+        { key: 'maint', h: 'Keep it running' },
+        { key: 'searchai', h: 'Search & AI search' },
+      ],
       blocks: [
         {
-          h: 'Legacy PHP upgrades & security',
+          group: 'maint', h: 'Legacy PHP upgrades & security',
           p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself.',
           // 12-08 오너 결정: 백포트 공개 저장소 링크(sizlon 조직).
           link: { label: 'open source on GitHub', href: 'https://github.com/sizlon/php-eol-backports' },
         },
         {
-          h: 'Broken Python automation & data pipelines',
+          group: 'maint', h: 'Broken Python automation & data pipelines',
           p: 'Scrapers, cron jobs and data pipelines that stopped working, and half-built projects to finish. For recurring collection: API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping, with reconciliation reports so nothing goes missing silently. Delivered as CSV, JSON, a database or an API.',
         },
         {
-          h: 'Document parsing (PDF, HWP, Office)',
+          group: 'maint', h: 'Document parsing (PDF, HWP, Office)',
           p: 'Tables are where documents keep the numbers that matter, and where generic extractors fail silently. I parse 10 file types (PDF, HWP, DOCX, XLSX, PPTX and more) with tables kept intact. Measured: 99.4% of tables preserved on 500 attachments from one day of Korean government tender notices.',
         },
         {
-          // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
-          h: 'AI search over internal documents (RAG)',
-          p: 'Built a chatbot on your company documents and it gives confident wrong answers? I check retrieval first: whether the right passages were fetched at all. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found.',
+          group: 'searchai', h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
+          p: 'When site search returns the wrong results or a RAG system gives wrong answers, I check retrieval first, before blaming the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: in a published experiment that tested this method on Korean search over 183,240 tender titles (not a RAG deployment), a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
         },
         {
-          h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
-          p: 'When site search returns the wrong results or a RAG system gives wrong answers, I check retrieval first, before blaming the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: in a published experiment that tested this method on Korean search over 183,240 tender titles (not a RAG deployment), a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
+          // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
+          group: 'searchai', h: 'AI search over internal documents (RAG)',
+          p: 'Built a chatbot on your company documents and it gives confident wrong answers? I check retrieval first: whether the right passages were fetched at all. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found.',
         },
       ],
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
