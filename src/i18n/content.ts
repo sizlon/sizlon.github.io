@@ -1149,6 +1149,38 @@ export const content = {
       verifyNeeded: '인증을 완료한 뒤 다시 시도해 주세요.',
       sendError: '전송 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나, 전화 또는 이메일로 연락 주세요.',
       altPrefix: '이메일',
+      // 12-10 의뢰서(AI 후속 질문): 제출 성공 응답에 intake 토큰이 있을 때만 성공 화면 아래에 뜬다.
+      // 선택 단계 — 건너뛰거나 실패해도 문의는 이미 접수돼 있다. 백엔드: sizlon-platform site-backend /api/intake/*.
+      // 슬롯 값·선택지·패키지 가격 문구는 백엔드가 보낸다(packages.json — 사이트 가격표와 같은 문자열, 백엔드 테스트가 대조).
+      intake: {
+        lead: '몇 가지만 더 여쭤볼게요 (2~3분, 건너뛰어도 접수는 완료)',
+        start: '질문에 답하기',
+        skip: '건너뛰기',
+        skipped: '건너뛰셨습니다. 접수는 완료됐고, 영업일 1일 안에 회신드립니다.',
+        progress: '질문 {n} / 최대 {max}',
+        previewH: '의뢰서 미리보기',
+        previewLead: '보내기 전에 확인해 주세요. 요약은 고칠 수 있습니다.',
+        summaryLabel: '요약',
+        slotsH: '알려 주신 내용',
+        prefilledMark: '증상 글에서 추정',
+        packageH: '안내드릴 수 있는 작업',
+        priceNone: '확인 후 고정 견적',
+        confirmH: '회신 전에 확인할 것',
+        outOfScopeH: '이 작업에 들어가지 않는 것',
+        notesLabel: '더 전할 내용 (선택 · 비밀번호나 접속 정보는 적지 마세요)',
+        secretWarning: '비밀번호나 접속 정보로 보이는 값은 가려서 저장했습니다. 접속 정보는 회신 뒤 안전한 방법으로 따로 받겠습니다.',
+        send: '보내기',
+        sending: '보내는 중…',
+        doneTitle: '의뢰서를 받았습니다.',
+        doneBody: '영업일 1일 안에 서면으로 회신드립니다.',
+        error: '접수는 이미 완료됐습니다. 필요한 내용은 회신 때 여쭙겠습니다.',
+        slotLabels: {
+          system_kind: '시스템 종류', want: '맡기실 일', php_version: 'PHP 버전', stack: '솔루션·프레임워크',
+          code_size: '직접 만든 코드', recent_change: '최근 바뀐 것', hosting: '호스팅', original_dev: '처음 만든 개발자',
+          job_kind: '작업 종류', want_data: '맡기실 일', target_count: '대상 수', stopped_since: '멈춘 시점',
+          language: '언어', run_location: '실행 위치',
+        },
+      },
     },
 
     notFound: {
