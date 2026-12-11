@@ -1290,10 +1290,12 @@ export const content = {
     notes: {
       byline: 'Kwangyeon (Manny) Lee, Sizlon',
       tailLine: 'Want this run on your corpus? Email',
+      // 12-11: 서비스별 꼬리 문장(ko 와 같은 규칙). 없으면 tailLine.
+      tailLineBy: { php: 'Need a second pair of eyes on an old PHP site? Email' } as Partial<Record<'search' | 'rtm' | 'data' | 'php', string>>,
     },
     notesIndex: {
-      title: 'Blog on Korean search, RAG and table extraction',
-      description: 'Sizlon blog: Nori dictionaries and HWP/PDF table extraction on Korean corpora.',
+      title: 'Blog on PHP upgrades, Korean search and RAG',
+      description: 'Sizlon blog: legacy PHP upgrades, Nori dictionaries and Korean table extraction.',
       eyebrow: 'Blog',
       h1: 'Blog',
       lede: 'What we measure, document and think about while building Sizlon. Posts with numbers ship with the files to reproduce them.',
@@ -1394,6 +1396,7 @@ export const content = {
       cases: [
         { title: 'Why Korean RAG fails: start with the tokenizer', href: '/en/notes/korean-tokenizer/' },
         { title: 'When the table disappears, RAG states a wrong number with confidence', href: '/en/notes/korean-tables/' },
+        { title: 'Upgrading an old PHP site to PHP 8: what breaks and a safe order', href: '/en/notes/php-8-upgrade/' },
       ],
       miriboaLine: 'Miriboa — a bid-document verification service I build and run: requirement extraction and matching over Korean and U.S. federal tenders, with a published benchmark.',
       miriboaHref: 'https://miriboa.sizlon.io/en/',
