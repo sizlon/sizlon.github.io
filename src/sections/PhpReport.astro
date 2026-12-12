@@ -1,0 +1,331 @@
+---
+// 공개 리포트 — 국내 웹사이트 PHP 현황 2026-12 (2026-12-13). 카피는 content.ko.phpReport,
+// 숫자는 src/data/php-kr-2026-12.json(scripts/report/php-kr-data.mjs 가 kr-php-survey 공개용 CSV 에서 생성).
+// 그래프는 CSS 막대 — 차트 라이브러리 없음. 개별 사이트·IP·대역·업체 이름은 싣지 않는다.
+import Base from '../layouts/Base.astro';
+import { content } from '../i18n/content';
+import { ORG_ID } from '../config/site';
+import { ext } from '../i18n/utils';
+import data from '../data/php-kr-2026-12.json';
+
+const c = content.ko.phpReport;
+const n = (v: number) => v.toLocaleString('ko-KR');
+const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(1)}%` : '-');
+const verDenom = data.eol.all.denominator;
+const verMax = Math.max(...data.versionGroups.map((g) => g.sites));
+const solMax = Math.max(...data.solutions.map((s) => s.sites));
+
+const schema = [{
+  '@type': 'Report',
+  name: c.h1,
+  headline: c.title,
+  description: c.description,
+  inLanguage: 'ko',
+  datePublished: c.published,
+  dateModified: c.published,
+  author: { '@id': ORG_ID },
+  publisher: { '@id': ORG_ID },
+  isBasedOn: { '@type': 'Dataset', name: `Common Crawl ${data.crawl.id}`, url: 'https://commoncrawl.org/' },
+}];
+---
+
+<Base title={c.title} description={c.description} lang="ko" schema={schema} ogImageAlt={c.h1} article={{ published: c.published, modified: c.published }}>
+  <section class="hero band-ink">
+    <div class="wrap head">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h1>{c.h1}</h1>
+      <p class="sub">{c.sub}</p>
+      <p class="lede">{c.lede}</p>
+    </div>
+  </section>
+
+  <section class="section wrap body" id="summary">
+    <h2>{c.summaryH}</h2>
+    <ol class="summary">
+      {c.summary.map((s) => <li>{s}</li>)}
+    </ol>
+  </section>
+
+  <section class="section wrap body alt" id="method">
+    <h2>{c.method.h}</h2>
+    <ul class="plain">
+      {c.method.items.map((s) => <li>{s}</li>)}
+    </ul>
+    <h3>{c.method.checksH}</h3>
+    <p class="muted">{c.method.checksLede}</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr>{c.method.checksCols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {c.method.checks.map((r) => (
+            <tr><th scope="row">{r.item}</th><td class="num">{r.hit}</td><td class="wrap-cell">{r.note}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap body" id="versions">
+    <h2>{c.versions.h}</h2>
+    <p class="muted">{c.versions.lede}</p>
+    <div class="stats">
+      {c.versions.stats.map((s) => (
+        <div class="stat">
+          <span class="stat-value">{s.value}</span>
+          <span class="stat-label">{s.label}</span>
+          <span class="stat-basis">{s.basis}</span>
+        </div>
+      ))}
+    </div>
+    <ul class="bars" aria-label={c.versions.h}>
+      {data.versionGroups.map((g) => (
+        <li class={`bar-row ${g.status}`}>
+          <span class="bar-key">PHP {g.key}</span>
+          <span class="bar-track"><span class="bar-fill" style={`width:${((g.sites / verMax) * 100).toFixed(1)}%`}></span></span>
+          <span class="bar-val">{n(g.sites)} <small>({pct(g.sites, verDenom)})</small></span>
+          <span class="bar-tag">{c.versions.groupLabel[g.status]}</span>
+        </li>
+      ))}
+    </ul>
+    <ul class="notes">
+      {c.versions.notes.map((s) => <li>{s}</li>)}
+      <li><a href={c.versions.eolSource.href} {...ext(c.versions.eolSource.href)}>{c.versions.eolSource.label} &rarr;</a></li>
+    </ul>
+    <details>
+      <summary>{c.versions.detailSummary}</summary>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr>{c.versions.detailCols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {data.versions.map((v) => (
+              <tr class={v.status}>
+                <th scope="row">{v.minor}</th>
+                <td class="num">{n(v.sites)}</td>
+                <td class="num">{pct(v.sites, verDenom)}</td>
+                <td>{v.status === 'supported' ? `${v.until}까지` : v.status === 'eol' ? '종료' : '판단 불가'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="section wrap body alt" id="solutions">
+    <h2>{c.solutions.h}</h2>
+    <p class="muted">{c.solutions.lede}</p>
+    <ul class="bars sol" aria-label={c.solutions.h}>
+      {data.solutions.map((s) => (
+        <li class="bar-row">
+          <span class="bar-key">{c.solutions.names[s.tech]}</span>
+          <span class="bar-track"><span class="bar-fill" style={`width:${((s.sites / solMax) * 100).toFixed(1)}%`}></span></span>
+          <span class="bar-val">{n(s.sites)}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr>{c.solutions.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {data.solutions.map((s) => (
+            <tr>
+              <th scope="row">{c.solutions.names[s.tech]}</th>
+              <td class="num">{n(s.sites)}</td>
+              <td class="num">{n(s.versionKnown)}</td>
+              <td class="num">{n(s.eol)} ({pct(s.eol, s.versionKnown)})</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      {c.solutions.notes.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section class="section wrap body" id="ended">
+    <h2>{c.ended.h}</h2>
+    <p class="muted">{c.ended.lede}</p>
+    <div class="cards">
+      {c.ended.items.map((it) => (
+        <article class="card">
+          <h3>{it.name}</h3>
+          <p class="card-num">{n(it.sites)}<small>곳</small></p>
+          <p>{it.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="table-scroll">
+      <table class="data">
+        <caption>{c.ended.tableCaption}</caption>
+        <thead><tr>{c.ended.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {c.ended.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.name}</th>
+              <td class="num">{n(r['4.x'])}</td>
+              <td class="num">{n(r['5.x'])}</td>
+              <td class="num">{n(r['7.x'])}</td>
+              <td class="num">{n(r['8.x'])}</td>
+              <td class="num">{n(r.unknown)}</td>
+              <td class="num">{n(r.total)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <ul class="notes">
+      {c.ended.notes.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section class="section wrap body alt" id="clusters">
+    <h2>{c.clusters.h}</h2>
+    <p>{c.clusters.lede}</p>
+    {c.clusters.body.map((s) => <p>{s}</p>)}
+    <div class="table-scroll">
+      <table class="data narrow">
+        <caption>{c.clusters.tableCaption}</caption>
+        <thead><tr>{c.clusters.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {data.clusters.top.map((k) => (
+            <tr><th scope="row">{k.rank}</th><td>{k.php}</td><td class="num">{n(k.sites)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap body" id="upgrade">
+    <h2>{c.upgrade.h}</h2>
+    <p class="muted">{c.upgrade.lede}</p>
+    <div class="table-scroll">
+      <table class="data upgrade">
+        <thead><tr>{c.upgrade.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {c.upgrade.rows.map((r) => (
+            <tr>
+              <th scope="row" data-label={c.upgrade.cols[0]}>{r.name}</th>
+              <td data-label={c.upgrade.cols[1]}>{r.php}</td>
+              <td data-label={c.upgrade.cols[2]}>{r.path}</td>
+              <td data-label={c.upgrade.cols[3]}><span class={`level level-${r.level}`}>{r.level}</span></td>
+              <td data-label={c.upgrade.cols[4]}><span class="src">{r.src.map((s) => <a href={s.href} {...ext(s.href)}>{s.label}</a>)}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">{c.upgrade.note}</p>
+  </section>
+
+  <section class="section wrap body alt" id="caveats">
+    <h2>{c.caveats.h}</h2>
+    <ul class="plain">
+      {c.caveats.items.map((s) => <li>{s}</li>)}
+    </ul>
+    <h3>{c.next.h}</h3>
+    <p>{c.next.body}</p>
+    <p class="colophon">{c.colophon}</p>
+  </section>
+
+  <section class="cta-band band-ink">
+    <div class="wrap cta-inner">
+      <h2>{c.cta.h}</h2>
+      <p class="lede">{c.cta.body}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={c.cta.href}>{c.cta.label} <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href={c.cta.more.href}>{c.cta.more.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 2rem + 5vw, 5.5rem); }
+  .head { display: flex; flex-direction: column; gap: 1rem; max-width: var(--measure); }
+  .sub { font-family: var(--font-display); font-size: var(--step-1); color: var(--color-recovered); }
+
+  .body { display: flex; flex-direction: column; gap: 1.1rem; max-width: calc(var(--measure) + 8rem); }
+  .body > p { line-height: 1.75; }
+  .alt { border-top: 1px solid var(--hairline); }
+  .muted { color: var(--color-slate); }
+  h3 { margin-top: 1rem; }
+
+  .summary { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.8rem; font-size: var(--step-1); line-height: 1.6; max-width: var(--measure); }
+  .summary li::marker { color: var(--color-recovered); font-weight: 700; }
+  .plain, .notes { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; max-width: var(--measure); line-height: 1.7; }
+  .notes { font-size: var(--step--1); color: var(--color-slate); }
+  .notes a { color: var(--color-ink); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .stat { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.1rem 1.25rem; background: var(--color-mist); border: 1px solid var(--hairline); border-radius: var(--radius); }
+  .stat-value { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; line-height: 1.1; }
+  .stat-label { font-weight: 600; }
+  .stat-basis { font-size: var(--step--1); color: var(--color-slate); font-family: var(--font-mono); }
+
+  .bars { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .bar-row { display: grid; grid-template-columns: 6.5rem 1fr 8.5rem 3.5rem; align-items: center; gap: 0.75rem; font-size: var(--step--1); }
+  .sol .bar-row { grid-template-columns: 6.5rem 1fr 4.5rem; }
+  .bar-key { font-family: var(--font-mono); white-space: nowrap; }
+  .bar-track { height: 1.1rem; background: color-mix(in srgb, var(--color-slate) 12%, transparent); border-radius: 2px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; background: var(--color-slate); }
+  .bar-row.eol .bar-fill { background: var(--color-fault); }
+  .bar-row.supported .bar-fill { background: var(--color-recovered); }
+  .bar-val { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+  .bar-val small { color: var(--color-slate); }
+  .bar-tag { font-size: 0.78rem; color: var(--color-slate); white-space: nowrap; }
+  @media (max-width: 34rem) {
+    .bar-row { grid-template-columns: 5.2rem 1fr 8rem; }
+    .sol .bar-row { grid-template-columns: 5.2rem 1fr 4rem; }
+    .bar-tag { display: none; }
+  }
+
+  details { font-size: var(--step--1); }
+  summary { cursor: pointer; color: var(--color-slate); }
+  details .table-scroll { margin-top: 0.75rem; }
+
+  .table-scroll { overflow-x: auto; max-width: 100%; }
+  .data { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--step--1); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
+  .data.narrow { width: auto; min-width: 16rem; }
+  .data caption { text-align: left; color: var(--color-slate); padding-bottom: 0.5rem; }
+  .data th, .data td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--hairline); background: var(--color-mist); vertical-align: top; }
+  .data thead th { font-weight: 600; white-space: nowrap; }
+  .data tbody tr:last-child > * { border-bottom: 0; }
+  .data .num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  .data tr.eol th { color: var(--color-fault); }
+  .wrap-cell { min-width: 10rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; background: var(--color-mist); border: 1px solid var(--hairline); border-left: 3px solid var(--color-fault); border-radius: var(--radius); }
+  .card h3 { margin: 0; font-size: var(--step-1); }
+  .card-num { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1.1; }
+  .card-num small { font-size: var(--step-0); margin-left: 0.2rem; color: var(--color-slate); }
+  .card p:last-child { line-height: 1.7; font-size: var(--step--1); }
+
+  .upgrade td, .upgrade th { line-height: 1.55; }
+  .upgrade th[scope="row"] { white-space: nowrap; }
+  .src { display: flex; flex-direction: column; gap: 0.2rem; white-space: nowrap; }
+  .level { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; border: 1px solid var(--hairline); }
+  .level-쉬움 { background: color-mix(in srgb, var(--color-recovered) 18%, transparent); }
+  .level-중간 { background: color-mix(in srgb, var(--color-slate) 16%, transparent); }
+  .level-어려움 { background: color-mix(in srgb, var(--color-fault) 20%, transparent); }
+  /* 모바일: 업그레이드 표는 가로 스크롤 대신 행마다 카드로 */
+  @media (max-width: 46rem) {
+    .upgrade thead { display: none; }
+    .upgrade, .upgrade tbody, .upgrade tr, .upgrade th, .upgrade td { display: block; width: 100%; }
+    .upgrade tr { border-bottom: 1px solid var(--hairline); }
+    .upgrade tbody tr:last-child { border-bottom: 0; }
+    .upgrade th, .upgrade td { border-bottom: 0; padding-block: 0.35rem; }
+    .upgrade th[scope="row"] { padding-top: 0.8rem; font-size: var(--step-0); }
+    .upgrade td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--color-slate); }
+    .upgrade td:last-child { padding-bottom: 0.8rem; }
+    .src { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; }
+  }
+
+  .colophon { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-slate); margin-top: 0.5rem; }
+
+  .cta-band { padding-block: var(--section-y); }
+  .cta-inner { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+  .cta-inner h2 { font-size: var(--step-3); }
+  .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+</style>

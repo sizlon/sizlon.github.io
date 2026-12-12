@@ -1,0 +1,330 @@
+{
+  "_source": "kr-php-survey reports/cc-full-2026-47 (공개용 CSV·summary.md), 규칙판 2026-12-13.1. scripts/report/php-kr-data.mjs 가 생성 — 손으로 고치지 말 것.",
+  "scan": "cc-full-2026-47",
+  "ruleset": "2026-12-13.1",
+  "eolAsOf": "2026-12-13",
+  "crawl": {
+    "id": "CC-MAIN-2026-47",
+    "from": "2026-11-06",
+    "to": "2026-11-19"
+  },
+  "overview": {
+    "targets": 189657,
+    "fetchFailed": 60,
+    "fetchOk": 189597,
+    "phpConfirmed": 57786,
+    "phpInferredOnly": 12125,
+    "phpVersionKnown": 17607,
+    "hosted": 26009,
+    "nonHosted": 163588
+  },
+  "versionGroups": [
+    {
+      "key": "4.x",
+      "sites": 1825,
+      "status": "eol"
+    },
+    {
+      "key": "5.x",
+      "sites": 7423,
+      "status": "eol"
+    },
+    {
+      "key": "7.x",
+      "sites": 5019,
+      "status": "eol"
+    },
+    {
+      "key": "8.0~8.1",
+      "sites": 440,
+      "status": "eol"
+    },
+    {
+      "key": "8.2~8.6",
+      "sites": 2899,
+      "status": "supported"
+    }
+  ],
+  "versionUnknownLine": 1,
+  "versions": [
+    {
+      "minor": "4.1",
+      "sites": 2,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "4.2",
+      "sites": 2,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "4.3",
+      "sites": 122,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "4.4",
+      "sites": 1699,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.0",
+      "sites": 15,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.1",
+      "sites": 261,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.2",
+      "sites": 2123,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.3",
+      "sites": 1680,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.4",
+      "sites": 1056,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.5",
+      "sites": 359,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "5.6",
+      "sites": 1929,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "7.0",
+      "sites": 722,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "7.1",
+      "sites": 300,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "7.2",
+      "sites": 1125,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "7.3",
+      "sites": 761,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "7.4",
+      "sites": 2111,
+      "status": "eol",
+      "until": "종료"
+    },
+    {
+      "minor": "8.0",
+      "sites": 177,
+      "status": "eol",
+      "until": "2023-11-26"
+    },
+    {
+      "minor": "8.1",
+      "sites": 263,
+      "status": "eol",
+      "until": "2025-12-31"
+    },
+    {
+      "minor": "8.2",
+      "sites": 813,
+      "status": "supported",
+      "until": "2026-12-31"
+    },
+    {
+      "minor": "8.3",
+      "sites": 1225,
+      "status": "supported",
+      "until": "2027-12-31"
+    },
+    {
+      "minor": "8.4",
+      "sites": 338,
+      "status": "supported",
+      "until": "2028-12-31"
+    },
+    {
+      "minor": "8.5",
+      "sites": 521,
+      "status": "supported",
+      "until": "2029-12-31"
+    },
+    {
+      "minor": "8.6",
+      "sites": 2,
+      "status": "supported",
+      "until": "2030-12-31"
+    },
+    {
+      "minor": "9.2",
+      "sites": 1,
+      "status": "unknown",
+      "until": ""
+    }
+  ],
+  "php44": 1699,
+  "eol": {
+    "all": {
+      "denominator": 17607,
+      "eol": 14707,
+      "supported": 2899
+    },
+    "clusterDedup": {
+      "denominator": 5133,
+      "eol": 3731,
+      "supported": 1401
+    },
+    "withoutTop20": {
+      "denominator": 14380,
+      "eol": 11543,
+      "supported": 2836
+    },
+    "after20261231": {
+      "denominator": 17607,
+      "eol": 15520,
+      "supported": 2086
+    }
+  },
+  "solutions": [
+    {
+      "tech": "gnuboard5",
+      "sites": 18102,
+      "versionKnown": 3752,
+      "eol": 3451
+    },
+    {
+      "tech": "wordpress",
+      "sites": 11650,
+      "versionKnown": 1882,
+      "eol": 681
+    },
+    {
+      "tech": "youngcart5",
+      "sites": 3132,
+      "versionKnown": 635,
+      "eol": 506
+    },
+    {
+      "tech": "gnuboard4",
+      "sites": 2541,
+      "versionKnown": 708,
+      "eol": 688
+    },
+    {
+      "tech": "codeigniter",
+      "sites": 1567,
+      "versionKnown": 377,
+      "eol": 304
+    },
+    {
+      "tech": "xe1",
+      "sites": 1196,
+      "versionKnown": 337,
+      "eol": 334
+    },
+    {
+      "tech": "rhymix",
+      "sites": 1102,
+      "versionKnown": 83,
+      "eol": 63
+    }
+  ],
+  "gnuboardUnknownGen": {
+    "tech": "gnuboard",
+    "sites": 1309,
+    "versionKnown": 293,
+    "eol": 249
+  },
+  "ended": {
+    "gnuboard4": {
+      "4.x": 337,
+      "5.x": 336,
+      "7.x": 15,
+      "8.x": 20,
+      "unknown": 1833,
+      "total": 2541
+    },
+    "xe1": {
+      "4.x": 0,
+      "5.x": 142,
+      "7.x": 192,
+      "8.x": 3,
+      "unknown": 859,
+      "total": 1196
+    }
+  },
+  "xe1Php74": 163,
+  "highRisk": 1022,
+  "clusters": {
+    "top": [
+      {
+        "rank": 1,
+        "php": "4.4",
+        "sites": 1121,
+        "eolSites": 1121
+      },
+      {
+        "rank": 2,
+        "php": "5.6",
+        "sites": 373,
+        "eolSites": 373
+      },
+      {
+        "rank": 3,
+        "php": "5.2",
+        "sites": 166,
+        "eolSites": 166
+      },
+      {
+        "rank": 4,
+        "php": "5.2",
+        "sites": 158,
+        "eolSites": 158
+      },
+      {
+        "rank": 5,
+        "php": "5.2",
+        "sites": 129,
+        "eolSites": 129
+      }
+    ],
+    "top20Sites": 3227,
+    "denominator": 17212,
+    "first": {
+      "rank": 1,
+      "php": "4.4",
+      "sites": 1121,
+      "eolSites": 1121
+    }
+  }
+}
