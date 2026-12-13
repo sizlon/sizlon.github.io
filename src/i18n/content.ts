@@ -341,11 +341,13 @@ export const content = {
       company: '회사',
       legal: '법적 고지',
       principles: '데이터 수집 원칙',
+      // 12-13 오너: '연동·자동화 복구'(/#pipeline)는 서비스 열과 겹쳐 뺌. 순서 = PHP 국내 현황 리포트 → 미리보아 → 엔진 → 공개 작업 → 블로그.
       workItems: [
+        { href: '/reports/php-kr-2026-12/', label: 'PHP 국내 현황 리포트' },
+        { href: 'https://miriboa.sizlon.io/', label: '미리보아' },
         { href: '/engine/', label: '요구사항 대조 엔진' },
-        { href: '/#pipeline', label: '연동·자동화 복구' },
-        { href: '/notes/', label: '블로그' },
         { href: '/work/', label: '공개 작업' },
+        { href: '/notes/', label: '블로그' },
       ],
       baseline: '고정가 · 결과물 명시 · 대표가 직접 운영',
       business: '주식회사 시즐론 · 대표 이광연 · 사업자등록번호 420-86-03864 · 전화 02-702-5795 · 서울특별시 용산구 원효로 189-7, 302호 · hello@sizlon.io',
@@ -529,7 +531,8 @@ export const content = {
           { label: '사내 문서 검색(RAG)의 답이 엉뚱하다면', line: '사내 문서 검색 전용 진단 — 같은 질문 세트로 개선 전후를 잽니다.', href: '/services/ai-search/' },
           { label: '색인할 외부 데이터가 필요하면', line: '공공 공고·HWP 첨부·PDF 표를 매달 정제해 색인 가능한 형태로 넣습니다.', href: '/services/data/' },
           { label: '키워드로 안 잡히는 질의가 남으면', line: 'BM25 + kNN 하이브리드 설계. 진단 뒤 별도 견적.', href: '/contact/?service=search#form' },
-          { label: '이 검색 모듈이 공공 SI 납품물이면', line: '감리 전에 대비표를 대조해 빈 칸과 반영 미흡을 찾습니다.', href: '/services/rtm/' },
+          // 12-13 오너: /services/rtm/ 대신 PHP 유지보수로.
+          { label: '검색이 붙은 사이트가 PHP로 돌아간다면', line: '넘겨받아 고치고, 버전을 올리고, 매달 관리합니다.', href: '/services/php/' },
         ],
         // 블로그 글(/notes/*, 10-07 '실측 노트'→'블로그'). 글 본문은 src/content/notes/.
         notesH: '블로그',
@@ -1154,7 +1157,8 @@ export const content = {
       servicesH: '이 엔진으로 하는 일 — 둘',
       services: [
         { name: '미리보아 — 입찰 서류 검증', href: 'https://miriboa.sizlon.io/', what: '나라장터·미 연방조달 공고의 요구조건 전부를 응찰 서류와 대조합니다.', measured: '측정치 있음 — 위 recall·precision이 이 도메인의 것입니다.' },
-        { name: '요구사항 반영 사전 검토', href: '/services/rtm/', what: 'RFP 요구사항을 설계 산출물과 대조하고, 대비표의 행과 ID를 규칙으로 맞춥니다.', measured: '감리 산출물 기준 측정치 없음 — 고객이 공유한 실제 감리 지적과 지적 예상 목록을 요구사항 ID로 대조한 수치를 쌓아 공개합니다.' },
+        // 12-13 오너: 판매 서비스처럼 읽히지 않게 — 엔진의 다른 쓰임새로만 적는다(페이지 링크는 유지).
+        { name: 'RFP 요구사항과 설계 산출물 대조', href: '/services/rtm/', what: '같은 엔진으로 RFP 요구사항을 설계 산출물과 대조하고, 요구사항 추적표의 행과 ID를 규칙으로 맞춰 볼 수 있습니다.', measured: '감리 산출물 기준 측정치는 아직 없습니다.' },
       ],
       // 10-07 오너: '하지 않는 일'·'도메인마다 골든셋을 새로 잡습니다' 절 삭제.
       intakeH: '문서 검증 의뢰',
@@ -1336,7 +1340,8 @@ export const content = {
       // 백엔드에 'aisearch' 키를 넣으면 여기서 빼고 topics로 옮긴다. ?service=aisearch로 미리 선택된다.
       topicAliases: { aisearch: { topic: 'search', label: 'AI 검색 · 사내 문서 검색(RAG)' } },
       // 선택지 화면 순서(topics·topicAliases의 키).
-      serviceOrder: ['php', 'datafeed', 'search', 'aisearch', 'other', 'rtm', 'pilot'],
+      // 12-13 오너: '감리 대비'(rtm)·'입찰 서류 검증'(pilot) 선택지를 뺌. topics 키는 백엔드 대조 테스트 때문에 그대로 둔다.
+      serviceOrder: ['php', 'datafeed', 'search', 'aisearch', 'other'],
       messageDefault: '통화 요청',
       // 무료 스캔(2026-09-07, 개선 작업 B): ?service=search&scan=1이면 안내·템플릿을 띄우고 message 앞에 scanTag를 붙인다. 백엔드·topic 키 무변경.
       scanNote: '무료 스캔 — 검색 엔진·버전과 실패하는 검색어 20~50개만 적어 보내시면, 영업일 1일 안에 Nori 기본 설정 기준 형태소 분절·미등록어 진단 결과 1쪽을 이메일로 보냅니다. 형태소 분석기가 Nori가 아니면(Mecab·seunjeon 등) 그 사실을 먼저 알려 드립니다.',

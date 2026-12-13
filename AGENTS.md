@@ -80,6 +80,13 @@ their `servicePages` entries; Footer.astro filters them). **Do not put them back
 page.** The pages themselves stay — same URLs, no redirects, contact topics `rtm`/`pilot` unchanged. On `/about/`
 Miriboa is described as a system Sizlon built and runs (portfolio), now being turned into a public-procurement
 transparency site — never as a bid-document-check service for sale.
+Same-day follow-up: the contact form's service select no longer offers 감리 대비 (`rtm`) or 입찰 서류 검증 (`pilot`)
+— they are dropped from `contact.serviceOrder` only; the `topics` keys stay because the backend test
+(`tests/test_contact_topics.py`) reads that table, and `?service=rtm|pilot` simply preselects nothing. The `/engine/`
+RTM card is worded as another use of the engine, not a service for sale. `/services/search/` "이 다음에" points to
+`/services/php/` instead of `/services/rtm/`. Footer "만든 것들" column order: PHP 국내 현황 리포트
+(`/reports/php-kr-2026-12/`) → 미리보아 (miriboa.sizlon.io) → 요구사항 대조 엔진 → 공개 작업 → 블로그; the
+'연동·자동화 복구' (`/#pipeline`) item was removed there because the service column already lists it — don't re-add it.
 
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
