@@ -74,6 +74,13 @@ the `diag` constant in `content.ts`, read by both the PHP price table row and th
 **Monthly-plan unit:** 연동·수집 작업 기본 5개, 표준 15개 — one flow counts as one (e.g. 주문 → 구글 시트,
 재고 → 알림톡, one crawled site). Amounts (월 30만/60만) unchanged.
 
+**2026-12-13 owner decision (RTM pre-review and Miriboa are not lead services):** '요구사항 반영 사전 검토'
+(`/services/rtm/`) and '입찰 서류 검증' (`/services/miriboa/`) left the footer service column (`footer: false` on
+their `servicePages` entries; Footer.astro filters them). **Do not put them back in the footer, header nav or home
+page.** The pages themselves stay — same URLs, no redirects, contact topics `rtm`/`pilot` unchanged. On `/about/`
+Miriboa is described as a system Sizlon built and runs (portfolio), now being turned into a public-procurement
+transparency site — never as a bid-document-check service for sale.
+
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
 the frame is *pre-check for the party being audited* — find what the auditor or
