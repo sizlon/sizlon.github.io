@@ -19,7 +19,7 @@ Service pages, URLs and prices are unchanged from v4. **2026-09-29 owner decisio
 **2026-12-07 owner decision (positioning shift):** the frame is now *keeping aging production systems
 alive* — PHP maintenance first — labelled 'PHP 유지보수' (takeover & fixes, upgrades, version-locked security,
 monthly care, and step-by-step modernization (jQuery screen cleanup, gradual restructuring); since the same day's 4th pass the price table is six packages — diagnosis 22만 (includes takeover doc, credited), upgrade for light sites 44만/88만, upgrade for custom code 80만~, screen-code cleanup 150만~, restructuring quoted, monthly care 월 30만/60만 (fixes go here or are quoted per job); the version-locked security tiers lost their prices when the Kmong listings were removed (quoted after diagnosis); first full-width card, first nav
-item, first footer service), then automation/data-collection recovery (`/services/data/`), then Korean search
+item, first footer service), then automation/data-collection recovery (`/services/data/`; renamed 연동·자동화 복구 on 2026-12-13, see below), then Korean search
 (`/services/search/`). The home page adds a "이런 상황이라면" list (`home.situations`) and its hero CTA is a
 free diagnosis on the contact form with topic `other`. The engine card left the home page and the
 engine hub left the header (still in the footer "만든 것들" and the rtm/miriboa crumbs). `/en/` carries the
@@ -59,6 +59,20 @@ one price line taken from the service pages (this lifts the 10-07 no-prices rule
 scope — it had still carried the September audit framing. Both guarantee FAQs (search, aisearch) name the
 measurer: Sizlon measures and hands over the question set, the measurement tool as an executable plus
 settings (not source), and the per-question results.
+
+**2026-12-13 owner decision (second axis = 연동·자동화 복구):** the second service axis is named
+**'연동·자동화 복구'** — API 연동 복구 (shops such as 카페24·스마트스토어·쿠팡·아임웹·고도몰, ERPs such as
+이카운트, Google Sheets, 카카오 알림톡) plus 데이터 수집 복구 (the existing crawling content). **Do not revert
+to the old name '자동화·데이터 수집 복구'** (nor '자동화·수집 복구'/'수집·자동화 복구'). URL `/services/data/`,
+contact key `datafeed` and home card id `#pipeline` are unchanged. Copy is symptom-led ("주문이 시트·ERP에 안
+들어와요") and says it covers whatever it was built with (Apps Script, Python, PHP cron, Node, n8n/Make); steps are
+진단 → 복구 → 재발 방지 → 인수인계 문서 → 선택 월 관리; out of scope: new integrations (quoted separately) and
+platform-side outages. No outcome guarantees in this copy. `/en/` calls it "Broken integration & automation repair".
+**The diagnosis product is shared:** the PHP 진단 (22만 원, 2~3일, takeover doc included, credited if the main work
+follows within 30 days) is also the entry product here — no separate product. Its price/days/credit live only in
+the `diag` constant in `content.ts`, read by both the PHP price table row and the `/services/data/` 진단 step.
+**Monthly-plan unit:** 연동·수집 작업 기본 5개, 표준 15개 — one flow counts as one (e.g. 주문 → 구글 시트,
+재고 → 알림톡, one crawled site). Amounts (월 30만/60만) unchanged.
 
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
