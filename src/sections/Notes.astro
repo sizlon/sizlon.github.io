@@ -28,6 +28,13 @@ const hreflang = { ko: '/notes/', en: '/en/notes/' };
 
   <section class="section wrap">
     <ul class="list">
+      {'report' in c && (
+        <li class="report">
+          <span class="meta">{c.report.meta}</span>
+          <h2><a href={c.report.href}>{c.report.title} &rarr;</a></h2>
+          <p>{c.report.body}</p>
+        </li>
+      )}
       {entries.map((e) => (
         <li>
           <span class="meta">{e.data.date} · {tr.nav[e.data.service]}</span>
@@ -47,5 +54,6 @@ const hreflang = { ko: '/notes/', en: '/en/notes/' };
   .meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-slate); }
   .list h2 { font-size: var(--step-1); }
   .list h2 a { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
+  .list .report { padding: 1.25rem; background: var(--color-mist); border: 1px solid var(--hairline); border-left: 3px solid var(--color-recovered); border-radius: var(--radius); }
   .list p { color: color-mix(in srgb, var(--color-ink) 85%, var(--color-vellum)); line-height: 1.7; }
 </style>

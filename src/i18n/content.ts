@@ -86,6 +86,7 @@ const phpReport = {
   summary: [
     `PHP 버전이 응답 헤더에 드러난 ${n(E.all.denominator)}곳 중 ${n(E.all.eol)}곳(${pct(E.all.eol, E.all.denominator)})이 보안 지원이 끝난 버전입니다. 같은 서버 묶음을 한 곳으로 세면 ${pct(E.clusterDedup.eol, E.clusterDedup.denominator)}입니다.`,
     `더 이상 업데이트되지 않는 솔루션 위에서 도는 사이트가 그누보드4 ${n(g4.total)}곳, XE1 ${n(xe.total)}곳입니다.`,
+    `그누보드5는 지금도 업데이트되는 솔루션이지만, PHP 버전이 드러난 그누보드5 ${n(R.g5Eol.versionKnown)}곳 중 ${n(R.g5Eol.eol)}곳(${pct(R.g5Eol.eol, R.g5Eol.versionKnown)})이 지원이 끝난 PHP 위에서 돕니다. 솔루션이 아니라 서버의 PHP가 오래된 경우입니다.`,
     `공용 서버 한 곳에 PHP 4.4로 응답하는 사이트 ${n(c1.sites)}곳이 몰려 있습니다. PHP 4.4로 버전이 드러난 ${n(R.php44)}곳의 ${pct(c1.sites, R.php44)}입니다.`,
   ],
 
@@ -146,8 +147,8 @@ const phpReport = {
     h: '개발이 끝난 솔루션',
     lede: '아래 두 솔루션은 더 이상 공식 업데이트가 나오지 않습니다. 보안 문제가 새로 알려져도 공식 수정판이 나오지 않는다는 뜻입니다.',
     items: [
-      { name: '그누보드4 (영카트4 포함)', sites: g4.total, body: '마지막 릴리스는 4.37.38(2015년 11월)입니다. PHP 7에서 mysql_* 함수가 빠졌기 때문에 코드를 고치지 않으면 PHP 7 이상에서 돌지 않습니다. 영카트4는 그누보드4 위에서 돌아 여기에 함께 셉니다.' },
-      { name: 'XE1 (XpressEngine 1.x)', sites: xe.total, body: '공식 마지막 판은 1.11.6(2019년 10월)입니다. 공식판은 PHP 7.x까지 돌고, PHP 8에서는 비공식 패치나 포크로만 돌아갑니다.' },
+      { name: '그누보드4 (영카트4 포함)', sites: g4.total, src: { label: 'SIR 공식 배포 게시판: 그누보드 4.37.38', href: 'https://sir.kr/g4_pds/9376' }, body: '마지막 릴리스는 4.37.38(2015년 11월)입니다. PHP 7에서 mysql_* 함수가 빠졌기 때문에 코드를 고치지 않으면 PHP 7 이상에서 돌지 않습니다. 영카트4는 그누보드4 위에서 돌아 여기에 함께 셉니다.' },
+      { name: 'XE1 (XpressEngine 1.x)', sites: xe.total, src: { label: 'XE1 공식 저장소', href: 'https://github.com/xpressengine/xe-core' }, body: '공식 마지막 판은 1.11.6(2019년 10월)입니다. 공식판은 PHP 7.x까지 돌고, PHP 8에서는 비공식 패치나 포크로만 돌아갑니다.' },
     ],
     tableCaption: '두 솔루션의 PHP 버전 (사이트 수)',
     cols: ['솔루션', 'PHP 4.x', '5.x', '7.x', '8 이상', '버전 미확인', '계'],
@@ -202,7 +203,7 @@ const phpReport = {
 
   next: {
     h: '다음 업데이트',
-    body: '분기마다 새 크롤로 다시 집계해 새 판을 올릴 예정입니다. 같은 방법으로 세기 때문에, 판이 쌓이면 버전이 얼마나 빨리 바뀌는지도 볼 수 있습니다.',
+    body: '정기적으로 새 크롤로 다시 집계해 갱신할 예정입니다. 같은 방법으로 세기 때문에, 판이 쌓이면 버전이 얼마나 빨리 바뀌는지도 볼 수 있습니다.',
   },
 
   cta: {
@@ -972,6 +973,8 @@ export const content = {
         heroProof: [proof.phpCareer],
         // 12-08 오너 결정: 저장소를 sizlon 조직으로 옮긴 뒤 공개 저장소 링크(공개 작업 /work/#php-eol-backports와 같은 저장소).
         heroProofLink: { label: '공개 저장소 github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' },
+        // 12-13 공개 리포트 진입 링크(오너 검토). 헤더·홈에는 걸지 않는다.
+        reportLink: { label: '국내 웹사이트 PHP 현황 리포트 (2026년 12월)', href: '/reports/php-kr-2026-12/' },
         faqH: '자주 묻는 것',
         faq: [
           { q: '업그레이드 없이 유지보수만 맡겨도 되나요?', a: '됩니다. 대부분 진단·넘겨받기부터 시작해 수정이나 월 관리로 이어집니다. 업그레이드와 현대화는 필요할 때 따로 합니다.' },
@@ -1260,6 +1263,8 @@ export const content = {
       eyebrow: '블로그',
       h1: '블로그',
       lede: '시즐론이 일하며 잰 것, 정리한 것, 생각한 것을 씁니다. 숫자가 있는 글은 재현 파일과, 양식이 있는 글은 파일과 함께 공개합니다.',
+      // 12-13 공개 리포트 카드(목록 맨 위). 리포트는 notes 컬렉션이 아니라 /reports/ 에 산다.
+      report: { meta: `${phpReport.published} · 공개 리포트`, title: phpReport.h1, href: phpReport.path, body: phpReport.description },
     },
 
     // ── 문의 (v3 §3.7) ─────────────────────────────────────────────────

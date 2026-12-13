@@ -28,6 +28,7 @@
 | XE1 1,196 | solutions.csv `xe1` | 1,196 | ✅ |
 | 라이믹스 1,102 | solutions.csv `rhymix` | 1,102 | ✅ |
 | 솔루션별 버전 확인·그중 EOL (예: 그누보드4 688/708 = 97.2%) | solutions.csv `php_version_known`, `php_eol` | — | — |
+| 요약: 그누보드5 버전 드러난 3,752곳 중 지원 종료 PHP 3,451곳 = 92.0% | solution_x_php.csv `gnuboard5` 행(total−미확인, php_versions.csv 의 eol 마이너 열 합). 스크립트가 solutions.csv 값과 같은지 확인 | — | — |
 | 그누보드 세대 미상 1,309 (표에서 뺌) | solutions.csv `gnuboard` | — | — |
 | 호스팅형 26,009 / 비호스팅 분모 163,588 | overview.csv `hosted_sites`, `fetch_ok − hosted_sites` | 26,009 | ✅ |
 | 그누보드4 PHP 4.x 337 · 5.x 336 · 7.x 15 · 8+ 20 · 미확인 1,833 | solution_x_php.csv `gnuboard4` 행 (8.x 열 합산) | — | — |
@@ -49,6 +50,8 @@
 - '고위험 조합'이라는 이름은 쓰지 않고 "두 솔루션 중 하나이면서 PHP 7 이하로 확인된 사이트"로 썼다(공포 표현 회피).
 - 가장 큰 묶음의 버전 문자열(`…p2`)은 그대로 싣지 않고 "업체 자체 패치판을 뜻할 수 있는 표시"로만 썼다.
 - 출처 링크는 공식(wordpress.org, GitHub, 공식 포럼, CodeIgniter 사용자 가이드, packagist)과 이전 안내(sir.kr)만. findings §6 의 나무위키·강좌·크몽 링크는 싣지 않았다.
+- 그누보드4 마지막 릴리스 4.37.38(2015-11-30)은 SIR 공식 배포 게시판 글 https://sir.kr/g4_pds/9376 (게시 2015-11-30, 다운로드 목록 맨 위)로 확인해 링크를 붙였다. GitHub gnuboard/gnuboard4 저장소는 4.36.04(2012)에서 멈춰 있어 근거로 쓰지 않았다.
+- 오너 검토(12-13) 반영: '분기' 갱신 약속 삭제 → "정기적으로 … 갱신할 예정", 요약에 그누보드5 줄 추가, 진입 링크 /services/php/(대표 소개 아래 한 줄)·/notes/(맨 위 카드). 헤더·홈·OG 이미지는 그대로.
 
 ## 확인한 것
 

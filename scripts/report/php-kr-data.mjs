@@ -78,6 +78,18 @@ const byMajor = (t) => {
 };
 const ended = { gnuboard4: byMajor('gnuboard4'), xe1: byMajor('xe1') };
 const xe1Php74 = num(sx.find((x) => x.tech === 'xe1')['7.4']);
+// 솔루션 × 지원 종료 PHP (solution_x_php 의 마이너 열을 php_versions 의 eol_status 로 분류).
+// solutions.csv 의 php_version_known·php_eol 과 같아야 한다.
+const eolMinors = new Set(versions.filter((v) => v.status === 'eol').map((v) => v.minor));
+const eolBySx = (t) => {
+  const r = sx.find((x) => x.tech === t);
+  const known = num(r.total) - num(r['미확인']);
+  const eolN = Object.entries(r).filter(([k]) => eolMinors.has(k)).reduce((a, [, v]) => a + num(v), 0);
+  const ref = solRows.find((x) => x.tech === t);
+  if (known !== num(ref.php_version_known) || eolN !== num(ref.php_eol)) throw new Error(`${t}: solution_x_php(${eolN}/${known}) ≠ solutions.csv(${ref.php_eol}/${ref.php_version_known})`);
+  return { versionKnown: known, eol: eolN };
+};
+const g5Eol = eolBySx('gnuboard5');
 
 const hr = csv('high_risk_counts.csv');
 const highRisk = hr.filter((r) => r.php_major !== 'unknown').reduce((a, r) => a + num(r.sites), 0);
@@ -114,7 +126,7 @@ const out = {
     after20261231: eol['all_version_known_as_of_2026-12-31'],
   },
   solutions, gnuboardUnknownGen,
-  ended, xe1Php74, highRisk,
+  ended, xe1Php74, highRisk, g5Eol,
   clusters: { top: clusters.slice(0, 5), top20Sites, denominator: clusterDenom, first: clusters[0] },
 };
 const dest = new URL('../../src/data/php-kr-2026-12.json', import.meta.url);

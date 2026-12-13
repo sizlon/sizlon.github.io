@@ -285,6 +285,10 @@
   },
   "xe1Php74": 163,
   "highRisk": 1022,
+  "g5Eol": {
+    "versionKnown": 3752,
+    "eol": 3451
+  },
   "clusters": {
     "top": [
       {
