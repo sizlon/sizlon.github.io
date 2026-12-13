@@ -327,10 +327,10 @@ export const content = {
     },
     // v4(2026-09-11): 미리보아는 서비스(헤더·푸터·홈 카드), 검색 진단은 헤더에서 뺌(홈·푸터·'이 다음에'·노트에서 간다).
     // 09-14 오너: 엔진 이름 '문서 검증 엔진' → '요구사항 대조 엔진'('문서검증'은 시장에서 진위·위변조 판별(eKYC) 뜻, '검증'은 확정 권한처럼 읽힘).
-    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '자동화·데이터 수집 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
+    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '연동·자동화 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
     // 헤더 전용 짧은 라벨(2026-09-11) — 6항목이 821px에서 안 접히게. 푸터·노트·만든 것들은 nav의 긴 말을 쓴다.
     // 12-07 오너: 헤더 라벨을 홈 '하는 일' 세 칸 이름과 맞춤.
-    navShort: { rtm: '요구사항 반영 검토', data: '자동화·수집 복구', search: '한국어 검색', aisearch: 'AI 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
+    navShort: { rtm: '요구사항 반영 검토', data: '연동·자동화 복구', search: '한국어 검색', aisearch: 'AI 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
     footer: {
       // v4(2026-09-11): 차별 한 줄은 '잰다' — 경쟁 30곳 중 잣대와 함께 수치를 공개한 곳이 없었다. '결정론'은 판정 안쪽 얘기라 전면에서 뺌.
       tagline: 'Measured, not claimed.',
@@ -341,7 +341,7 @@ export const content = {
       principles: '데이터 수집 원칙',
       workItems: [
         { href: '/engine/', label: '요구사항 대조 엔진' },
-        { href: '/#pipeline', label: '자동화·데이터 수집 복구' },
+        { href: '/#pipeline', label: '연동·자동화 복구' },
         { href: '/notes/', label: '블로그' },
         { href: '/work/', label: '공개 작업' },
       ],
@@ -359,11 +359,12 @@ export const content = {
       // 12-07 오너: 포지셔닝 전환 — "돌아가고 있는 오래된 시스템을 살려두는 사람". 구버전 PHP 업그레이드·보안을 맨 앞(첫 칸·h1·title),
       // 자동화·데이터 수집 복구 둘째, 한국어 검색 개선 셋째. 요구사항 대조 엔진 칸은 홈에서 뺌(/engine/ 은 푸터 '만든 것들'에서 간다).
       // 홈에는 여전히 가격을 쓰지 않는다(10-07). 10-08 검색 중심 문구는 git 이력에 있다.
+      // 12-13 오너: 둘째 축 이름 '자동화·데이터 수집 복구' → '연동·자동화 복구'(쇼핑몰·ERP·시트·알림톡 API 연동 복구 + 데이터 수집 복구).
       title: '시즐론 | PHP·자동화 유지보수와 AI 검색',
-      description: '운영 중인 PHP 사이트, 멈춘 자동화·데이터 수집, 한국어 검색과 사내 문서 AI 검색을 다시 만들지 않고 고치고, 업그레이드하고, 지켜드립니다.',
+      description: '운영 중인 PHP 사이트, 멈춘 연동·자동화, 한국어 검색과 사내 문서 AI 검색을 다시 만들지 않고 고치고, 업그레이드하고, 지켜드립니다.',
       heroLines: ['만든 사람은 떠났어도,', '시스템은 계속 돌아가야 합니다.'],
       // 12-10 오너(홈 두 축 개편): 부제는 회사 전체 범위 — PHP는 맨 앞에 남겨 핵심 상품이 보이게.
-      heroLede: 'PHP 사이트, 멈춘 자동화·데이터 수집, 한국어 검색과 사내 문서 AI 검색. 지금 돌아가는 시스템을 넘겨받아 고치고, 업그레이드하고, 매달 지킵니다. 처음부터 다시 만들자고 하지 않습니다.',
+      heroLede: 'PHP 사이트, 멈춘 연동·자동화, 한국어 검색과 사내 문서 AI 검색. 지금 돌아가는 시스템을 넘겨받아 고치고, 업그레이드하고, 매달 지킵니다. 처음부터 다시 만들자고 하지 않습니다.',
       // 무료 진단 — 서비스를 고르지 않은 채 폼으로(폼에서 서비스 유형이 필수). 서비스별 스캔은 각 칸에.
       heroScan: { label: '무료 진단 요청', href: '/contact/#form', note: '오류 메시지, 사이트 주소, 저장소 중 아는 것을 보내 주시면 영업일 1일 안에 원인과 견적을 서면으로 드립니다. 서비스 유형은 폼에서 고르시면 됩니다.' },
       heroMore: { label: '하는 일 보기', href: '#services' },
@@ -378,7 +379,7 @@ export const content = {
       situationsH: '이런 상황이라면 연락 주세요',
       situations: [
         'PHP 버전을 올렸더니 사이트가 깨졌거나, 호스팅사에서 PHP 지원 종료 안내를 받았다',
-        '매일 돌던 수집·배치 작업이 언제부턴가 조용히 멈춰 있었다',
+        '주문이 시트·ERP에 안 들어오거나, 매일 돌던 자동화·수집 작업이 언제부턴가 조용히 멈춰 있었다',
         '만든 개발자가 퇴사했고 문서도 Git도 없다',
         '사이트 검색이 엉뚱한 결과를 보여준다',
         '사내 문서로 AI 챗봇을 만들었는데 엉뚱한 답을 한다',
@@ -412,9 +413,10 @@ export const content = {
           uses: [],
         },
         {
-          key: 'pipeline', no: '02', name: '자동화·데이터 수집 복구',
-          sysLink: { href: '/services/data/', label: '데이터 피드 바로가기' },
-          text: '멈춘 크롤러, cron 작업, 데이터 파이프라인을 되살립니다. 정기 수집이 필요하면 API가 있으면 API로, 없으면 자동 복구 크롤러로 받아 누락 점검과 함께 매일 갱신합니다.',
+          // 12-13 오너: '연동·자동화 복구' — API 연동 복구(쇼핑몰·ERP·시트·알림톡)와 데이터 수집 복구를 한 칸에. 칸 id(pipeline)는 그대로.
+          key: 'pipeline', no: '02', name: '연동·자동화 복구',
+          sysLink: { href: '/services/data/', label: '연동·자동화 복구 바로가기' },
+          text: '주문이 시트·ERP에 안 들어오거나, 재고 알림·알림톡이 멈췄거나, 매일 돌던 크롤러·cron 작업이 조용히 멈췄을 때 — 어디서 도는지부터 찾아 고칩니다. Apps Script·Python·PHP cron·Node·n8n/Make, 누가 어떤 방식으로 만들었든 봅니다. 고친 뒤에는 실패 알림·토큰 자동 갱신·인수인계 문서를 남깁니다.',
           facts: [
             { v: '응찰 73,373건 · 업체 13,220곳', note: '나라장터 개찰 원자료 6개월분 수집·첨부 파싱·집계' },
           ],
@@ -674,10 +676,13 @@ export const content = {
       },
       data: {
         // 12-07 오너: '자동화·데이터 수집 복구'로 — 멈춘 크롤러·cron·파이프라인 복구(한 번)를 앞에, 정기 수집(데이터 피드)을 이어서. URL은 그대로.
-        title: '멈춘 자동화·데이터 수집 복구',
-        description: '멈춘 크롤러·cron 작업·데이터 파이프라인을 되살리고, 필요하면 정해진 주기로 수집해 CSV·JSON·API로 납품합니다.',
-        eyebrow: '서비스 · 자동화·데이터 수집 복구',
-        h1: '자동화·데이터 수집 복구 — 멈춘 크롤러와 배치를 되살리고, 계속 돌아가게 합니다',
+        // 12-13 오너: '연동·자동화 복구'로 넓힘 — (a) API 연동 복구(쇼핑몰·ERP·구글 시트·카카오 알림톡) + (b) 데이터 수집 복구(기존 크롤링 내용).
+        //   문구는 증상 중심, 만든 방식(Apps Script·Python·PHP cron·Node·n8n/Make)과 무관하다는 점을 밝힌다. 결과 보장 표현은 쓰지 않는다.
+        //   가격은 새로 만들지 않는다 — 월 플랜(30/60만)은 그대로, 연동 복구 단가는 오너 결정 전까지 '코드를 보고 고정가 견적'.
+        title: '멈춘 연동·자동화 복구',
+        description: '쇼핑몰·ERP·구글 시트·카카오 알림톡 사이 API 연동과 크롤러·cron 작업이 멈췄을 때, 누가 어떤 방식으로 만들었든 원인을 찾아 복구하고 실패 알림·토큰 갱신·인수인계 문서를 남깁니다.',
+        eyebrow: '서비스 · 연동·자동화 복구',
+        h1: '연동·자동화 복구 — 멈춘 API 연동과 데이터 수집을 찾아서 되살립니다',
         // 10-07 오너: 히어로는 h1만 — 머리말·부제·가격·근거·예약/전화 숨김(본문 블록은 그대로).
         heroH1Only: true,
         sub: '판정과 분석의 근거가 되는 공공 데이터 — 공고·개찰·HWP 첨부·PDF 표 — 를 매달 정제해 납품합니다. 남들이 못 뽑는 한국어 데이터가 전문입니다.',
@@ -687,12 +692,12 @@ export const content = {
         // 위 price/priceNote는 10-07부터 화면에 안 나오는 옛 값 — 이 플랜이 실제 가격이다.
         plan: {
           h: '월 유지보수 플랜',
-          lead: '되살린 작업이 다시 조용히 멈추지 않게, 복구 뒤에는 월 단위로 맡기실 수 있습니다. 정기 수집을 새로 만든 경우도 같습니다.',
+          lead: '복구한 연동·자동화가 다시 멈췄을 때 바로 알아채고 손볼 수 있게, 복구 뒤에는 월 단위로 맡기실 수 있습니다. 정기 수집을 새로 만든 경우도 같습니다.',
           includesH: '매달 하는 일',
           includes: [
-            '모니터링 — 수집·배치 작업이 제때 돌았는지, 건수가 평소와 다른지 매번 확인합니다',
-            '장애 대응 — 대상 사이트가 바뀌거나 작업이 멈추면 고치고, 빠진 기간을 다시 수집합니다. 첫 응답(원인 확인을 시작하고 상황을 알림)은 기본 다음 영업일 이내, 표준 영업시간 중 2시간 이내 — 평일 09–18 기준, 그 밖에 접수되면 다음 영업일 오전',
-            '소규모 수정 — 수집 항목 추가, 출력 형식 변경 같은 작은 수정. 기본 월 2시간, 표준 월 6시간 포함. 넘는 작업은 시간당 8만 원',
+            '모니터링 — 연동·수집·배치 작업이 제때 돌았는지, 건수가 평소와 다른지 매번 확인합니다',
+            '장애 대응 — 연동이 끊기거나 대상 사이트가 바뀌어 작업이 멈추면 고치고, 빠진 기간은 가능한 범위에서 다시 채웁니다. 첫 응답(원인 확인을 시작하고 상황을 알림)은 기본 다음 영업일 이내, 표준 영업시간 중 2시간 이내 — 평일 09–18 기준, 그 밖에 접수되면 다음 영업일 오전',
+            '소규모 수정 — 수집·연동 항목 추가, 출력 형식 변경 같은 작은 수정. 기본 월 2시간, 표준 월 6시간 포함. 넘는 작업은 시간당 8만 원',
             '월간 작업 보고서 — 실행 기록, 실패·복구 이력, 바꾼 것',
           ],
           termsH: '가격과 계약',
@@ -706,26 +711,48 @@ export const content = {
           ],
           cta: { label: '월 유지보수 문의', href: '/contact/?service=datafeed#form' },
         },
-        whoH: '이런 팀을 위해',
+        // 12-13 오너: 대상을 증상 문장으로(고객이 하는 말 그대로).
+        whoH: '이런 증상이라면',
         who: [
-          '매일 돌던 크롤러·cron 작업·데이터 파이프라인이 멈췄는데 고칠 사람이 없는 팀',
-          '만들다 만 수집·자동화 프로젝트를 마무리해야 하는 팀',
-          '매주 사람이 복사해 넣는 팀',
-          '검색·RAG·분석용 외부 데이터를 지속 공급받아야 하는 팀',
-          '사이트가 바뀔 때마다 수집 스크립트가 조용히 멈추는 팀',
-          '같은 데이터를 매일·매주 받아 봐야 하는 팀',
-          '수집을 맡던 사람이 떠나면 데이터가 끊기는 팀',
+          '주문이 구글 시트·ERP에 안 들어와요',
+          '재고 알림이 멈췄어요',
+          '카카오 알림톡이 어느 날부터 안 나가요',
+          '전 담당자가 만든 자동화가 갑자기 안 돌아요 — 어디서 도는지도 모릅니다',
+          '매일 돌던 크롤러·cron 작업이 언제부턴가 조용히 멈춰 있었어요',
+          '사이트가 바뀔 때마다 수집 스크립트가 멈춰요',
+          '만들다 만 수집·자동화 프로젝트를 마무리해야 해요',
+          '같은 데이터를 매일·매주 받아 봐야 하는데 지금은 사람이 복사해 넣어요',
+          'Apps Script·Python·PHP cron·Node·n8n/Make — 누가 어떤 방식으로 만들었든 봅니다',
         ],
         howH: '진행',
         // 12-10 오너: 진행 단계 아래 작업 방식 한 줄(홈 methodLine과 같은 문장).
         methodNote: 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
         how: [
-          // 10-07 오너: 진행 칸에서 비용을 뺀다(구축 금액·'…에 따라 정해집니다' 문장, 월정액 → 주기적 납품 및 유지보수).
-          // 12-07 오너: 한 번 고치는 '복구'를 맨 앞에. 가격은 이 페이지에 쓰지 않는다(10-07 그대로) — 코드를 보고 견적.
-          { name: '복구', text: '멈춘 원인 진단 → 수리 → 다시 돌려 확인 → 빠진 기간 다시 수집 → 무엇을 바꿨는지 기록. 코드와 오류 로그를 보고 고정가로 견적합니다.' },
-          { name: '구축', text: '새로 정기 수집이 필요하면 — 대상 분석, 수집 규칙, 스키마 확정, 과거분 백필, 검증, 납품 경로.' },
-          { name: '월 유지보수', text: '정해진 주기로 수집, 모니터링, 사이트 변경 시 복구, 누락 점검, 월간 작업 보고서.' },
+          // 10-07 오너: 진행 칸에서 비용을 뺀다. 가격은 이 페이지에 쓰지 않는다(10-07 그대로) — 코드를 보고 견적.
+          // 12-13 오너: 진단 → 복구 → 재발 방지 → 인수인계 문서 → 선택 월 관리.
+          { name: '1 — 진단', text: '어디서 도는지(서버·개인 PC·구글 계정·자동화 도구·클라우드 함수), API 키와 권한은 누구 계정에 있는지, 왜 멈췄는지(토큰 만료, 계정·권한 변경, API 버전 변경, 대상 화면 변경, 서버 이전 등)를 찾습니다. 원인과 고정가 견적을 서면으로 드립니다.' },
+          { name: '2 — 복구', text: '원인을 고치고 다시 돌려 확인합니다. 빠진 주문·재고·수집 기간은 플랫폼과 대상 사이트가 남겨 둔 범위에서 다시 채우고, 무엇을 바꿨는지 기록합니다.' },
+          { name: '3 — 재발 방지', text: '실패하면 담당자에게 알림이 가게 하고, 만료되는 토큰은 자동으로 갱신되게 하고, 실행마다 로그를 남깁니다. 개인 계정·개인 PC에 묶여 있던 키와 작업은 회사 계정·회사 서버로 옮깁니다.' },
+          { name: '4 — 인수인계 문서', text: '어디서 무엇이 언제 도는지, 키·권한은 어느 계정에 있는지, 멈추면 어디부터 보는지를 문서로 드립니다. 다음 사람이 이어받을 수 있게 남깁니다.' },
+          { name: '5 — 선택: 월 관리', text: '원하시면 복구한 연동·자동화를 월 단위로 맡습니다 — 모니터링, 장애 대응, 소규모 수정, 월간 작업 보고서. 위 월 유지보수 플랜과 같습니다.' },
         ],
+        scopeH: '하는 것과 하지 않는 것',
+        scopeDo: {
+          h: '하는 것',
+          groups: [
+            { label: 'API 연동 복구', items: ['카페24·네이버 스마트스토어·쿠팡·아임웹·고도몰 같은 쇼핑몰, 이카운트 같은 ERP, 구글 시트, 카카오 알림톡 사이 연동', '주문·재고·배송 데이터가 넘어가지 않거나 알림이 안 나가는 문제', '토큰 만료, 계정·권한 변경, API 버전 변경으로 멈춘 연동'] },
+            { label: '데이터 수집 복구', items: ['멈춘 크롤러(Scrapy·Playwright·requests 등), cron 작업, 데이터 파이프라인', 'DB 적재·정제 스크립트, Elasticsearch 색인 작업', '만들다 만 수집·자동화 프로젝트 마무리', '정기 수집이 새로 필요하면 구축 — 대상 분석, 수집 규칙, 스키마, 과거분 백필, 검증, 납품 경로'] },
+            { label: '만든 방식과 상관없이', items: ['Google Apps Script, Python, PHP cron, Node.js, n8n·Make 같은 자동화 도구', '서버, 개인 PC, 구글 계정, 클라우드 함수 — 어디서 돌든 먼저 찾습니다'] },
+            { label: '재발 방지·인수인계', items: ['실패 알림, 토큰 자동 갱신, 실행 로그', '개인 계정·개인 PC에 묶인 키와 작업을 회사 소유로 이전', '인수인계 문서'] },
+          ],
+        },
+        scopeDont: {
+          h: '하지 않는 것',
+          items: [
+            '새 연동 개발 — 없던 연동을 새로 만드는 일은 별도 견적입니다',
+            '플랫폼 자체 장애 — 카페24·네이버 같은 플랫폼 서버 쪽 문제는 고칠 수 없습니다. 원인이 플랫폼 쪽인지 연동 쪽인지는 진단에서 가려 드립니다',
+          ],
+        },
         toolLine: proof.tool,
         // 이 피드를 돌리는 시스템(2026-09-11 오너 결정): 제품이 아니라 피드 뒤의 시스템으로 — 지속성 걱정 셋(사이트 변경·1인·종속)에 답한다.
         // 사실은 코드에서 확인: 격리·재처리(dlq_service.requeue), 적재 모듈 26개, hnlab delivery-rehearsal-sweep 주간 타이머, 테스트 2,411.
@@ -738,10 +765,10 @@ export const content = {
         ],
         deliverH: '결과물',
         deliverables: [
-          '복구 내역서 — 멈춘 원인, 바꾼 것, 다시 조용히 멈추지 않게 한 조치',
-          'CSV / JSON / API — 스키마 고정',
-          '갱신 로그 — 시각·신규·변경·삭제',
-          '실패·복구 이력',
+          '진단 결과 — 어디서 도는지, 키·권한이 누구 계정에 있는지, 멈춘 원인, 견적',
+          '복구 내역서 — 바꾼 것, 되돌리는 방법, 재발 방지로 한 조치',
+          '인수인계 문서 — 실행 위치·주기, 키·권한이 있는 계정(키 값은 빼고), 멈췄을 때 볼 곳',
+          '정기 수집: CSV / JSON / API(스키마 고정), 갱신 로그(시각·신규·변경·삭제), 실패·복구 이력',
         ],
         optionH: '',
         options: [],
@@ -756,21 +783,25 @@ export const content = {
         // 10-07 오너: 실측 노트 절 삭제(표 추출 노트·개찰 관측 리포트 링크).
         principlesH: '데이터 수집 원칙',
         principles: [
-          '로그인 뒤의 데이터, 개인정보, 약관상 수집 금지 사이트, 저작권 있는 본문 전문은 금액과 무관하게 받지 않습니다.',
+          // 12-13: 연동 복구(고객 계정의 API)와 섞이지 않게 '수집할 때'를 앞에 붙임 — 원칙 자체는 그대로.
+          '남의 사이트에서 수집할 때 로그인 뒤의 데이터, 개인정보, 약관상 수집 금지 사이트, 저작권 있는 본문 전문은 금액과 무관하게 받지 않습니다.',
           'robots와 요청 간격을 준수합니다.',
           '고객 데이터를 재판매하거나 다른 고객에게 재사용하지 않습니다.',
           '납품 표에는 빈 날과 그 사유, 미확정 비율, 수집 기준일을 숫자와 같은 표에 적습니다. 고지가 빠진 표는 틀린 표보다 위험합니다.',
         ],
         faqH: '자주 묻는 것',
         faq: [
-          { q: '어떤 것을 고칠 수 있나요?', a: 'Python 수집기(Scrapy·Playwright·requests 등), PHP·bash로 짠 cron 작업, DB 적재·정제 스크립트, Elasticsearch 색인 작업. 그 밖의 것은 코드를 보고 말씀드립니다.' },
-          { q: '고치기만 하고 운영은 우리가 해도 되나요?', a: '됩니다. 복구 내역서와 실행 방법을 드리고 끝냅니다. 정기 운영까지 맡기실 때만 월 유지보수로 이어집니다.' },
+          { q: '어떤 것을 고칠 수 있나요?', a: '쇼핑몰·ERP·구글 시트·카카오 알림톡 사이 API 연동, Google Apps Script, Python 수집기(Scrapy·Playwright·requests 등), PHP·bash로 짠 cron 작업, Node.js 스크립트, n8n·Make 같은 자동화 도구의 시나리오, DB 적재·정제 스크립트, Elasticsearch 색인 작업. 누가 어떤 방식으로 만들었든 먼저 봅니다. 그 밖의 것은 코드를 보고 말씀드립니다.' },
+          { q: '어디서 돌고 있는지도 모르는데 맡길 수 있나요?', a: '됩니다. 진단의 첫 일이 그것입니다. 서버의 cron, 구글 시트에 붙은 Apps Script, 자동화 도구 계정, 전 담당자가 쓰던 PC와 계정을 차례로 확인해 어디서 무엇이 도는지부터 찾습니다.' },
+          { q: '쇼핑몰이나 플랫폼 쪽 문제면요?', a: '카페24·네이버 같은 플랫폼 서버 쪽 장애는 저희가 고칠 수 없습니다. 진단에서 원인이 플랫폼 쪽인지 연동 쪽인지 가려 드리고, 플랫폼 쪽이면 그렇게 말씀드립니다.' },
+          { q: '새 연동도 만들어 주나요?', a: '없던 연동을 새로 만드는 일은 별도로 견적합니다. 이 서비스는 이미 있던 연동·자동화가 멈춘 것을 찾아 고치는 일입니다.' },
+          { q: '고치기만 하고 운영은 우리가 해도 되나요?', a: '됩니다. 복구 내역서와 인수인계 문서를 드리고 끝냅니다. 정기 운영까지 맡기실 때만 월 유지보수로 이어집니다.' },
           { q: '자체 서버로 옮길 수 있나요?', a: '기본이 고객 서버입니다. 저희 쪽에서 돌리던 작업을 옮길 때는 이전 작업을 따로 견적합니다.' },
           { q: '대상 사이트가 바뀌면요?', a: '복구는 월 유지보수에 포함됩니다.' },
           { q: '주기는 어떻게 정하나요?', a: '구축 단계에서 대상과 함께 확정합니다.' },
         ],
         // 10-07 오너: '이 다음에 보통 필요한 것' 절 삭제(검색 진단·요구사항 반영 검토로 가는 링크 둘).
-        cta: '멈춘 작업의 코드나 오류 로그, 또는 받고 싶은 데이터와 출처 URL을 보내 주시면 하루 안에 견적을 드립니다',
+        cta: '멈춘 연동·작업의 증상과 오류 메시지, 또는 받고 싶은 데이터와 출처 URL을 보내 주시면 하루 안에 견적을 드립니다',
       },
       // ── AI 검색·사내 문서 검색(RAG) /services/ai-search/ (2026-12-10 오너: 한국어 검색 개선의 확장, 별도 페이지) ──────────
       // '/services/search' 본문의 금지어(AI·LLM)를 피하려고 따로 둔 페이지 — 여기서는 'AI' 를 쓴다. 'LLM'·모델 이름은 쓰지 않는다.
@@ -1138,15 +1169,15 @@ export const content = {
       // 10-08 오너: '1인 회사'는 밝히지 않는다(설명·lede·걱정 블록 제목과 문장에서 뺌).
       // 12-07 오너: 포지셔닝 전환에 맞춰 개편 — PHP 유지보수 → 자동화·데이터 수집 복구 → 한국어 검색 순서(홈과 같음).
       //   요구사항 대조 엔진·미리보아는 홍보하지 않되 운영 중이라는 한 줄만 남긴다. 10-08 검색 중심 문구는 git 이력에.
-      description: '서울 용산의 소프트웨어 회사 시즐론. 운영 중인 PHP 사이트와 자동화·데이터 수집, 한국어 검색을 다시 만들지 않고 고칩니다.',
+      description: '서울 용산의 소프트웨어 회사 시즐론. 운영 중인 PHP 사이트와 멈춘 연동·자동화, 한국어 검색을 다시 만들지 않고 고칩니다.',
       eyebrow: '회사 소개',
       // h1은 사실 선언이 아니라 그 사실이 고객에게 주는 것으로(2026-09-08 오너 결정, 후보 1).
       h1: '견적을 낸 사람이 코드를 쓰고 결과물을 넘깁니다.',
-      lede: '시즐론은 서울 용산의 소프트웨어 회사입니다. 만든 사람이 떠난 뒤에도 계속 돌아가야 하는 시스템 — PHP 사이트, 멈춘 자동화·데이터 수집, 한국어 검색 — 을 넘겨받아 고치고, 업그레이드하고, 매달 관리합니다. 처음부터 다시 만들자고 하지 않습니다. 고객 시스템에 들어가는 모든 변경은 대표가 직접 검수·승인합니다.',
+      lede: '시즐론은 서울 용산의 소프트웨어 회사입니다. 만든 사람이 떠난 뒤에도 계속 돌아가야 하는 시스템 — PHP 사이트, 멈춘 연동·자동화, 한국어 검색 — 을 넘겨받아 고치고, 업그레이드하고, 매달 관리합니다. 처음부터 다시 만들자고 하지 않습니다. 고객 시스템에 들어가는 모든 변경은 대표가 직접 검수·승인합니다.',
       sections: [
         { h: '무엇을 하는가 (시즐론, 2026.4~)', p: [
           '첫째는 PHP 유지보수입니다. 문서도 Git도 없이 남겨진 PHP 사이트를 넘겨받아 구조를 문서로 남기고, 깨진 기능을 고치고, 구버전 PHP를 8.x로 올리고, 오래된 코드는 한 번에 갈아엎지 않고 조금씩 현대화합니다. 올릴 수 없는 사이트에는 지원이 끝난 PHP용 보안 패치로 시간을 법니다.',
-          '둘째는 자동화·데이터 수집 복구입니다. 언제부턴가 조용히 멈춘 크롤러, cron 작업, 데이터 파이프라인을 되살리고, 정기 수집이 필요하면 사이트가 바뀌어도 스스로 복구하는 자체 크롤러로 받아 매일 갱신합니다.',
+          '둘째는 연동·자동화 복구입니다. 쇼핑몰·ERP·구글 시트·카카오 알림톡 사이 API 연동이나 언제부턴가 조용히 멈춘 크롤러, cron 작업, 데이터 파이프라인을 — 누가 어떤 방식으로 만들었든 — 어디서 도는지부터 찾아 되살리고, 정기 수집이 필요하면 사이트가 바뀌어도 스스로 복구하는 자체 크롤러로 받아 매일 갱신합니다.',
           '셋째는 한국어 검색 개선입니다. 고객이 운영하는 Elasticsearch·OpenSearch에서 형태소 분석·사용자 사전·동의어 때문에 못 찾는 이유를 실패 검색어로 재고, 고친 뒤 전후를 숫자로 넘깁니다.',
           '이 밖에 시즐론이 만든 요구사항 대조 엔진과 입찰 서류 검증 서비스 미리보아를 운영합니다.',
         ] },
@@ -1185,13 +1216,13 @@ export const content = {
       description: '시즐론 대표 이광연. PHP 서비스와 Python 수집 시스템을 오래 만들고 운영해 온 엔지니어로, 운영 중인 웹·자동화 시스템을 고칩니다.',
       eyebrow: '대표 소개',
       h1: '이광연',
-      lede: '2004년부터 회사에서 PHP 서비스를 직접 기획·개발·유지보수해 온 소프트웨어 엔지니어입니다. Python으로는 Scrapy·Playwright 기반 수집 시스템을 오래 만들어 왔고, 前 직장에서는 매체 7,000여 곳의 기사를 매일 모으는 수집·색인 시스템을 만들고 고치며 운영했습니다. 지금은 시즐론에서 그 경험으로, 만든 사람이 떠난 뒤에도 계속 돌아가야 하는 시스템 — PHP 사이트, 멈춘 자동화·데이터 수집, 한국어 검색 — 을 다시 만들지 않고 고칩니다.',
+      lede: '2004년부터 회사에서 PHP 서비스를 직접 기획·개발·유지보수해 온 소프트웨어 엔지니어입니다. Python으로는 Scrapy·Playwright 기반 수집 시스템을 오래 만들어 왔고, 前 직장에서는 매체 7,000여 곳의 기사를 매일 모으는 수집·색인 시스템을 만들고 고치며 운영했습니다. 지금은 시즐론에서 그 경험으로, 만든 사람이 떠난 뒤에도 계속 돌아가야 하는 시스템 — PHP 사이트, 멈춘 연동·자동화, 한국어 검색 — 을 다시 만들지 않고 고칩니다.',
       sections: [
         {
           h: '경력',
           p: [],
           list: [
-            '시즐론 대표 (2026~) — PHP 유지보수(인수인계·수정·업그레이드·보안·월 관리) · 자동화·데이터 수집 복구 · 한국어 검색 개선. 공식 지원이 끝난 PHP 7.0~7.3용 보안 패치를 직접 만들고, 나라장터 개찰 데이터 파이프라인을 만들어 운영',
+            '시즐론 대표 (2026~) — PHP 유지보수(인수인계·수정·업그레이드·보안·월 관리) · 연동·자동화 복구 · 한국어 검색 개선. 공식 지원이 끝난 PHP 7.0~7.3용 보안 패치를 직접 만들고, 나라장터 개찰 데이터 파이프라인을 만들어 운영',
             '코리아뉴스와이어 수석 엔지니어 (2013~2025) — 언론 기사를 수집(Python·Scrapy·Playwright)·정제·마이닝·색인하는 시스템과, 그 데이터로 기자별 담당 분야를 찾아 보도자료를 맞춤 발송하는 시스템을 구축·운영',
             '위키넷 웹개발 팀장 (2011~2013) — 비즈니스 SNS 링크나우 개발·운영, Sphinx 검색 인덱싱 튜닝',
             'u-헬스케어 제품 기획 (2008~2010) — 체외진단기기와 키오스크를 연결한 시스템의 제품 기획',
@@ -1292,7 +1323,8 @@ export const content = {
       // 12-07 오너: 선택지를 지금 서비스 순서·이름에 맞춤(PHP 유지보수 → 자동화·수집 복구 → 한국어 검색 → 감리·미리보아 → 그 밖의 문의).
       // 순서 = Object.entries 순서 = 화면 순서. 'php' 키는 sizlon-platform site-backend TOPIC_LABELS에 12-07 추가(백엔드 먼저 배포).
       // 12-10: 라벨을 '서비스 유형'으로 짧게(PHP / 수집·자동화 / 검색 / AI 검색 / 기타 → 감리·미리보아). 키는 그대로.
-      topics: { php: 'PHP 유지보수', datafeed: '수집·자동화 복구', search: '한국어 검색 개선', rtm: '감리 대비 — 요구사항 반영 사전 검토', pilot: '입찰 서류 검증 — 미리보아', other: '그 밖의 문의' },
+      // 12-13 오너: datafeed 라벨 '수집·자동화 복구' → '연동·자동화 복구'(키 datafeed 그대로 — 백엔드 무변경).
+      topics: { php: 'PHP 유지보수', datafeed: '연동·자동화 복구', search: '한국어 검색 개선', rtm: '감리 대비 — 요구사항 반영 사전 검토', pilot: '입찰 서류 검증 — 미리보아', other: '그 밖의 문의' },
       // 백엔드 TOPIC_LABELS에 없는 선택지 → 있는 키로 보낸다(12-10 오너: AI 검색은 우선 'search' 로, 구분은 message의 [서비스] 줄).
       // 백엔드에 'aisearch' 키를 넣으면 여기서 빼고 topics로 옮긴다. ?service=aisearch로 미리 선택된다.
       topicAliases: { aisearch: { topic: 'search', label: 'AI 검색 · 사내 문서 검색(RAG)' } },
@@ -1437,7 +1469,7 @@ export const content = {
       vatNote: 'Prices exclude VAT.',
       fixedLine: 'Fixed price · deliverables named up front · built and run by the founder',
     },
-    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Automation & data recovery', search: 'Korean search tuning', aisearch: 'AI search & RAG', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder' },
+    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Integration & automation repair', search: 'Korean search tuning', aisearch: 'AI search & RAG', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder' },
     navShort: {} as Partial<Record<string, string>>,
     footer: {
       tagline: 'Measured, not claimed.',
@@ -1482,11 +1514,12 @@ export const content = {
     page: {
       // 12-07 오후: Upwork 프로필 갱신분(PHP 2004~·jQuery/바닐라 JS·Python 2015~·기자 매칭·직함 senior)을 lede·PHP 칸·Background에 반영.
       // 12-07 오너: Upwork 프로필(제목 "Legacy PHP Upgrades & Broken Python Automation Fixed | Search & Data")과 같은 메시지로.
-      title: 'Keep production systems running: PHP, automation, search and RAG',
-      description: 'Legacy PHP sites, broken Python automation and data pipelines, Korean search and AI search over internal documents, fixed and kept running without a rebuild.',
+      // 12-13 오너: 둘째 축을 'Broken integration & automation repair'로(한국어 '연동·자동화 복구'와 같은 범위). Upwork 프로필 제목은 따로 맞춰야 한다.
+      title: 'Keep production systems running: PHP, integrations, automation, search and RAG',
+      description: 'Legacy PHP sites, broken integrations, automation and data pipelines, Korean search and AI search over internal documents, fixed and kept running without a rebuild.',
       eyebrow: 'Sizlon · Seoul, Korea',
-      h1: 'I keep aging production systems alive — websites, data pipelines, search and AI search',
-      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. Your PHP site broke after a version upgrade, your scraper or scheduled job stopped, or the developer who built it is gone. I fix the system you already have instead of making you rebuild it. Twenty years as a software engineer: PHP web applications since 2004, front-end in jQuery and plain JavaScript, and Python crawling with Scrapy and Playwright since around 2015, including the ingestion and search behind a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
+      h1: 'I keep aging production systems alive — websites, integrations and automation, search and AI search',
+      lede: 'I\'m Kwangyeon (Manny) Lee, founder of Sizlon. Your PHP site broke after a version upgrade, an integration, scraper or scheduled job stopped, or the developer who built it is gone. I fix the system you already have instead of making you rebuild it. Twenty years as a software engineer: PHP web applications since 2004, front-end in jQuery and plain JavaScript, and Python crawling with Scrapy and Playwright since around 2015, including the ingestion and search behind a media-monitoring service covering 7,000 news sources and about 200,000 new articles a day.',
       upworkLabel: 'Hire me on Upwork',
       workLinkLabel: 'See selected work',
       doH: 'What I fix',
@@ -1503,8 +1536,8 @@ export const content = {
           link: { label: 'open source on GitHub', href: 'https://github.com/sizlon/php-eol-backports' },
         },
         {
-          group: 'maint', h: 'Broken Python automation & data pipelines',
-          p: 'Scrapers, cron jobs and data pipelines that stopped working, and half-built projects to finish. For recurring collection: API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping, with reconciliation reports so nothing goes missing silently. Delivered as CSV, JSON, a database or an API.',
+          group: 'maint', h: 'Broken integration & automation repair',
+          p: 'Orders no longer reach your spreadsheet or ERP, stock alerts went quiet, or an automation the previous person built suddenly stopped. I repair integrations between online stores (Cafe24, Naver Smart Store, Coupang, imweb, Godomall), ERPs such as ECOUNT, Google Sheets and KakaoTalk notification messages, as well as scrapers, cron jobs and data pipelines, whoever built them and however: Apps Script, Python, PHP cron, Node, n8n or Make. I find where it runs, whose account holds the keys and why it stopped; fix it; add failure alerts, automatic token refresh and logs; move anything tied to a personal account or PC to company ownership; and hand over a written runbook. New integrations are quoted separately, and outages on the platform itself are outside what I can fix. For recurring collection: API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping, with reconciliation reports so nothing goes missing silently. Delivered as CSV, JSON, a database or an API.',
         },
         {
           group: 'maint', h: 'Document parsing (PDF, HWP, Office)',
