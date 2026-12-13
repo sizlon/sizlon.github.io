@@ -74,8 +74,9 @@ export const servicePages = [
   { href: '/services/search/', key: 'search', topic: 'search' },
   // topic 'search' — 백엔드 TOPIC_LABELS 에 'aisearch' 가 생기면 바꾼다(content.ko.contact.topicAliases).
   { href: '/services/ai-search/', key: 'aisearch', topic: 'search' },
-  { href: '/services/rtm/', key: 'rtm', topic: 'rtm' },
-  { href: '/services/miriboa/', key: 'miriboa', topic: 'pilot' },
+  // 12-13 오너: 요구사항 반영 검토·미리보아는 주력이 아니다 — 푸터 서비스 열에서 뺌(footer: false). 페이지·URL·문의 topic은 그대로.
+  { href: '/services/rtm/', key: 'rtm', topic: 'rtm', footer: false },
+  { href: '/services/miriboa/', key: 'miriboa', topic: 'pilot', footer: false },
 ] as const;
 
 export const legalLinks = [

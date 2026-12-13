@@ -40,7 +40,7 @@ const tr = t(lang);
 
     <nav class="col" aria-label={tr.footer.services}>
       <span class="eyebrow">{tr.footer.services}</span>
-      {servicePages.map((item) => <a href={item.href} {...ext(item.href)}>{tr.nav[item.key]}</a>)}
+      {servicePages.filter((item) => !('footer' in item && item.footer === false)).map((item) => <a href={item.href} {...ext(item.href)}>{tr.nav[item.key]}</a>)}
     </nav>
 
     <nav class="col" aria-label={tr.footer.work}>
