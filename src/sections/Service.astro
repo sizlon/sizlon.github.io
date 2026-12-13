@@ -20,6 +20,7 @@ const principlesH = 'principlesH' in c ? c.principlesH : '';
 const minLine = 'minLine' in c ? c.minLine : '';
 const heroProof = 'heroProof' in c ? c.heroProof : [];
 const heroProofLink = 'heroProofLink' in c ? c.heroProofLink : null;
+const reportLink = 'reportLink' in c ? c.reportLink : null;
 const engineLink = 'engineLink' in c ? c.engineLink : null;
 const termsH = 'termsH' in c ? c.termsH : '';
 const terms = 'terms' in c ? c.terms : [];
@@ -110,6 +111,7 @@ const serviceSchema = {
             <div class="proof">
               {heroProof.map((l) => <p>{l}</p>)}
               {heroProofLink && <a href={heroProofLink.href} {...ext(heroProofLink.href)}>{heroProofLink.label} &rarr;</a>}
+              {reportLink && <a href={reportLink.href}>{reportLink.label} &rarr;</a>}
               {engineLink && <a href={engineLink.href}>{engineLink.label} &rarr;</a>}
             </div>
           )}

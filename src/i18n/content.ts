@@ -9,6 +9,8 @@
  * 이 사이트에서 재기술하지 않는다(정본은 miriboa.sizlon.io).
  */
 
+import phpKr from '../data/php-kr-2026-12.json';
+
 // ── 확정 근거 문장 (v3 §2) — 사이트 전체에서 이 문장만 쓴다 ──────────────
 const proof = {
   careerFull: '코리아뉴스와이어 재직 시 언론 모니터링 서비스 미디어비의 수집·검색 인프라 구축·운영 — 매체 7,000여 곳, 일평균 신규 기사 20만 건 인덱싱',
@@ -53,9 +55,172 @@ const nextH = '이 다음에 보통 필요한 것';
 // 09-14: '사람이 승인합니다' 삭제 — 요구사항 반영 검토는 사람 검수 없음, 미리보아는 자동 납품 스위치에 따라 다르다(스위치 양쪽에서 참인 문장만).
 const method = '규칙으로 닫히는 것은 규칙으로 판정하고, 언어 모델의 판단에는 원문 인용을 붙여 원문에서 확인되지 않으면 단정하지 않습니다. 사람 검토를 거치는지는 서비스마다 다르며 각 서비스 페이지에 적습니다.';
 
+// ── 공개 리포트: 국내 웹사이트 PHP 현황 2026-12 (2026-12-13, 지시서 ~/Projects/docs/plans/php-report-page-plan.md) ──
+// 숫자는 전부 src/data/php-kr-2026-12.json(= kr-php-survey 공개용 CSV, scripts/report/php-kr-data.mjs 가 생성)에서 읽는다.
+// 여기 문장에 숫자를 손으로 적지 말 것. 검수 표본 수(phpReport.method.checks)만 findings-2026-12.md §2 에서 옮겼다.
+// 절대 규칙: 개별 사이트·IP·대역·호스팅 업체 이름 금지, '도메인을 넣으면 결과' 기능 금지, 공포 표현 금지.
+const n = (v: number) => v.toLocaleString('ko-KR');
+const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
+const manCheon = (v: number) => `${Math.floor(v / 10000)}만 ${Math.floor((v % 10000) / 1000)}천`;
+const R = phpKr;
+const ov = R.overview;
+const E = R.eol;
+const g4 = R.ended.gnuboard4;
+const xe = R.ended.xe1;
+const c1 = R.clusters.first;
+const g4Old = g4['4.x'] + g4['5.x'];
+const g4Known = g4.total - g4.unknown;
+const xeKnown = xe.total - xe.unknown;
+const solName: Record<string, string> = { gnuboard5: '그누보드5', wordpress: '워드프레스', youngcart5: '영카트5', gnuboard4: '그누보드4', codeigniter: 'CodeIgniter', xe1: 'XE1', rhymix: '라이믹스' };
+
+const phpReport = {
+  path: '/reports/php-kr-2026-12/',
+  title: '국내 웹사이트 PHP 현황 2026년 12월',
+  description: `.kr 사이트 ${manCheon(ov.targets)} 곳의 PHP 버전과 솔루션 집계. 버전이 드러난 사이트의 ${pct(E.all.eol, E.all.denominator)}가 보안 지원이 끝난 PHP입니다.`,
+  published: '2026-12-13',
+  eyebrow: '공개 리포트 · 2026년 12월',
+  h1: '국내 웹사이트 PHP 현황 — 2026년 12월',
+  sub: `.kr 사이트 ${manCheon(ov.targets)} 곳 조사`,
+  lede: `공개 웹 크롤 데이터에 기록된 .kr 사이트 ${n(ov.targets)}곳의 응답 헤더와 HTML을 읽어, 어떤 PHP 버전과 어떤 솔루션 위에서 돌고 있는지 집계했습니다. 개별 사이트는 공개하지 않고 집계 숫자만 싣습니다.`,
+  summaryH: '요약',
+  summary: [
+    `PHP 버전이 응답 헤더에 드러난 ${n(E.all.denominator)}곳 중 ${n(E.all.eol)}곳(${pct(E.all.eol, E.all.denominator)})이 보안 지원이 끝난 버전입니다. 같은 서버 묶음을 한 곳으로 세면 ${pct(E.clusterDedup.eol, E.clusterDedup.denominator)}입니다.`,
+    `더 이상 업데이트되지 않는 솔루션 위에서 도는 사이트가 그누보드4 ${n(g4.total)}곳, XE1 ${n(xe.total)}곳입니다.`,
+    `그누보드5는 지금도 업데이트되는 솔루션이지만, PHP 버전이 드러난 그누보드5 ${n(R.g5Eol.versionKnown)}곳 중 ${n(R.g5Eol.eol)}곳(${pct(R.g5Eol.eol, R.g5Eol.versionKnown)})이 지원이 끝난 PHP 위에서 돕니다. 솔루션이 아니라 서버의 PHP가 오래된 경우입니다.`,
+    `공용 서버 한 곳에 PHP 4.4로 응답하는 사이트 ${n(c1.sites)}곳이 몰려 있습니다. PHP 4.4로 버전이 드러난 ${n(R.php44)}곳의 ${pct(c1.sites, R.php44)}입니다.`,
+  ],
+
+  method: {
+    h: '조사 방법',
+    items: [
+      `대상: Common Crawl 2026년 11월 크롤(${R.crawl.id}, 수집 ${R.crawl.from}~${R.crawl.to})에 기록된 .kr 호스트 ${n(ov.targets)}곳. 기록을 읽지 못한 ${n(ov.fetchFailed)}곳은 분모에서 빼고 ${n(ov.fetchOk)}곳을 집계했습니다.`,
+      '조사 대상 사이트에 직접 요청하지 않았습니다. 공개 크롤 데이터에 이미 저장된 응답 헤더와 HTML만 읽었습니다.',
+      `PHP 사용은 응답 헤더(X-Powered-By·Server)의 PHP 표기나 PHPSESSID 쿠키로 확인했습니다(${n(ov.phpConfirmed)}곳). PHP 버전은 헤더에 적힌 값만 썼고, 버전이 드러난 곳은 ${n(ov.phpVersionKnown)}곳입니다. 솔루션은 HTML과 쿠키에 남는 고유한 흔적으로 판별했습니다.`,
+      `쇼핑몰·홈페이지 빌더 같은 호스팅형 ${n(ov.hosted)}곳은 솔루션 집계에서 뺐습니다. 서버와 PHP 버전을 사이트 운영자가 고르지 않는 구조라서입니다.`,
+    ],
+    checksH: '판별 정확도 — 표본 검수',
+    checksLede: '저장된 헤더·HTML 원문을 하나씩 열어 판별 결과와 대조했습니다. 주요 항목은 표본에서 95% 이상 맞았고, 틀린 사례가 나온 규칙은 고친 뒤 집계했습니다.',
+    checksCols: ['항목', '표본에서 맞은 수', '비고'],
+    // 출처: kr-php-survey docs/findings-2026-12.md §2 (2026-12-13)
+    checks: [
+      { item: 'PHP 버전(헤더 읽기)', hit: '50 / 50', note: '' },
+      { item: '그누보드5', hit: '50 / 50', note: '' },
+      { item: '그누보드4', hit: '50 / 50', note: '' },
+      { item: '라이믹스', hit: '50 / 50', note: '' },
+      { item: 'CodeIgniter', hit: '50 / 50', note: '' },
+      { item: '워드프레스', hit: '48 / 50', note: '틀린 2건의 규칙을 고침' },
+      { item: '영카트5', hit: '46 / 50', note: '틀린 패턴 하나를 고침, 고친 뒤 다시 검수하지 않음' },
+      { item: 'XE1', hit: '8 / 9', note: '표본이 작아 참고치' },
+    ],
+  },
+
+  versions: {
+    h: 'PHP 버전 분포',
+    lede: `분모는 PHP 버전이 응답 헤더에 드러난 ${n(E.all.denominator)}곳입니다. 버전을 숨긴 사이트는 이 그래프에 없습니다.`,
+    stats: [
+      { value: pct(E.all.eol, E.all.denominator), label: '보안 지원이 끝난 버전', basis: `${n(E.all.eol)} / ${n(E.all.denominator)}곳 (버전이 드러난 사이트)` },
+      { value: pct(E.clusterDedup.eol, E.clusterDedup.denominator), label: '같은 서버 묶음을 한 곳으로 셀 때', basis: `${n(E.clusterDedup.eol)} / ${n(E.clusterDedup.denominator)}묶음` },
+    ],
+    groupLabel: { eol: '지원 종료', supported: '지원 중' } as Record<string, string>,
+    notes: [
+      '같은 서버 묶음 = 서버 IP 앞 세 자리(/24)와 X-Powered-By 값이 같은 사이트들. 공용 호스팅 서버 한 대에 수백 곳이 올라가 있으면 그 서버의 PHP 버전이 수백 번 세어지기 때문에, 묶음 하나를 한 번으로 센 값을 나란히 적습니다.',
+      `PHP 8.2의 보안 지원은 2026년 12월 31일에 끝납니다. 그 뒤로는 같은 분모에서 ${pct(E.after20261231.eol, E.after20261231.denominator)}가 됩니다.`,
+      `지원 종료 여부는 php.net의 지원 일정(기준일 ${R.eolAsOf})으로 판정했습니다. 지원 일정에 없는 버전으로 응답한 ${n(R.versionUnknownLine)}곳은 지원 종료로 세지 않았습니다.`,
+    ],
+    detailSummary: '마이너 버전별 전체 표',
+    detailCols: ['PHP', '사이트', '비율', '보안 지원'],
+    eolSource: { label: 'php.net 지원 버전 일정', href: 'https://www.php.net/supported-versions.php' },
+  },
+
+  solutions: {
+    h: '솔루션 분포',
+    lede: `분모는 호스팅형을 뺀 ${n(ov.nonHosted)}곳입니다. 한 사이트에 솔루션이 둘 잡히면(그누보드5 위의 영카트5 등) 각각 셌습니다.`,
+    names: solName,
+    cols: ['솔루션', '사이트', 'PHP 버전이 드러난 곳', '그중 지원 종료'],
+    notes: [
+      `세대를 가릴 수 없는 그누보드(방문 쿠키만 잡힌 곳) ${n(R.gnuboardUnknownGen.sites)}곳은 표에서 뺐습니다.`,
+      '판정은 흔적이 분명한 것(신뢰도 높음·중간)만 셌습니다. 흔적이 약한 것은 넣지 않았습니다.',
+    ],
+  },
+
+  ended: {
+    h: '개발이 끝난 솔루션',
+    lede: '아래 두 솔루션은 더 이상 공식 업데이트가 나오지 않습니다. 보안 문제가 새로 알려져도 공식 수정판이 나오지 않는다는 뜻입니다.',
+    items: [
+      { name: '그누보드4 (영카트4 포함)', sites: g4.total, src: { label: 'SIR 공식 배포 게시판: 그누보드 4.37.38', href: 'https://sir.kr/g4_pds/9376' }, body: '마지막 릴리스는 4.37.38(2015년 11월)입니다. PHP 7에서 mysql_* 함수가 빠졌기 때문에 코드를 고치지 않으면 PHP 7 이상에서 돌지 않습니다. 영카트4는 그누보드4 위에서 돌아 여기에 함께 셉니다.' },
+      { name: 'XE1 (XpressEngine 1.x)', sites: xe.total, src: { label: 'XE1 공식 저장소', href: 'https://github.com/xpressengine/xe-core' }, body: '공식 마지막 판은 1.11.6(2019년 10월)입니다. 공식판은 PHP 7.x까지 돌고, PHP 8에서는 비공식 패치나 포크로만 돌아갑니다.' },
+    ],
+    tableCaption: '두 솔루션의 PHP 버전 (사이트 수)',
+    cols: ['솔루션', 'PHP 4.x', '5.x', '7.x', '8 이상', '버전 미확인', '계'],
+    rows: [
+      { name: '그누보드4', ...g4 },
+      { name: 'XE1', ...xe },
+    ],
+    notes: [
+      `버전이 드러난 그누보드4 ${n(g4Known)}곳 중 ${n(g4Old)}곳(${pct(g4Old, g4Known)})이 PHP 4·5 위에 있습니다.`,
+      `버전이 드러난 XE1 ${n(xeKnown)}곳 중 ${n(xe['7.x'])}곳이 PHP 7.x(그중 7.4가 ${n(R.xe1Php74)}곳), PHP 8 이상은 ${n(xe['8.x'])}곳입니다. 공식판이 PHP 8에서 돌지 않는다는 한계와 맞는 분포입니다.`,
+      `두 솔루션 중 하나이면서 PHP 7 이하로 확인된 사이트는 ${n(R.highRisk)}곳입니다. PHP 버전이 보이지 않는 그누보드4 ${n(g4.unknown)}곳·XE1 ${n(xe.unknown)}곳은 이 수에 넣지 않았지만, 솔루션이 더 이상 업데이트되지 않는다는 점은 같습니다.`,
+    ],
+  },
+
+  clusters: {
+    h: '공용 서버 묶음',
+    lede: `PHP 4.4로 버전이 드러난 ${n(R.php44)}곳 중 ${n(c1.sites)}곳이 같은 서버 대역 한 곳에서 같은 PHP 버전 표기로 응답합니다. 국내 대형 호스팅사의 PHP 4 공용 서버 한 곳으로 보입니다(업체는 확인되지 않았습니다).`,
+    body: [
+      `이렇게 같은 서버에 몰린 묶음 상위 20개를 합치면 ${n(R.clusters.top20Sites)}곳으로, X-Powered-By에 PHP가 적히고 서버 IP가 기록된 ${n(R.clusters.denominator)}곳의 ${pct(R.clusters.top20Sites, R.clusters.denominator)}입니다. 상위 20개 묶음을 빼고 세어도 지원 종료 비율은 ${pct(E.withoutTop20.eol, E.withoutTop20.denominator)}입니다.`,
+      '공용 서버에서는 PHP 버전을 호스팅사가 정합니다. 사이트 운영자가 혼자 올릴 수 없고, 호스팅 상품을 바꾸거나 서버를 옮겨야 합니다. 옮긴 뒤에는 사이트 코드가 새 PHP에서 도는지 따로 확인해야 합니다.',
+      '가장 큰 묶음의 버전 표기 끝에는 업체 자체 패치판을 뜻할 수 있는 표시가 붙어 있습니다. 그래서 이 묶음을 패치 없는 PHP 4.4로 보면 위험을 실제보다 크게 볼 수 있습니다.',
+    ],
+    tableCaption: '큰 묶음 다섯 개 (대역은 싣지 않음)',
+    cols: ['순위', 'PHP', '사이트'],
+  },
+
+  upgrade: {
+    h: '솔루션별 업그레이드 경로',
+    lede: '각 솔루션이 공식으로 지원하는 PHP 범위와, 지원되는 PHP로 옮기는 데 드는 일의 크기입니다. 2026년 12월 13일에 공식 문서와 릴리스 노트로 확인했습니다.',
+    cols: ['솔루션', '지원 PHP', '경로', '난이도', '출처'],
+    rows: [
+      { name: '워드프레스', php: '7.0부터 최소 PHP 7.4, 권장 8.3 이상', path: '코어 업데이트 뒤 PHP 올리기', level: '쉬움', src: [{ label: 'wordpress.org', href: 'https://wordpress.org/about/requirements/' }] },
+      { name: '라이믹스', php: '2.1 이상 최소 PHP 7.4, 권장 8.2', path: '코어 업데이트 뒤 PHP 올리기', level: '쉬움', src: [{ label: 'GitHub', href: 'https://github.com/rhymix/rhymix' }] },
+      { name: '그누보드5 · 영카트5', php: '최신 5.6.44 기준 PHP 5.2.17~8.4에서 검증(8.5는 아직 근거 없음)', path: '최신 코어로 올린 뒤 커스텀 스킨·플러그인의 PHP 8 오류 수정', level: '쉬움', src: [{ label: '릴리스 노트', href: 'https://github.com/gnuboard/gnuboard5/releases' }] },
+      { name: 'XE1', php: '공식판은 PHP 7.x(1.11대)까지. PHP 8은 비공식 패치·포크로만', path: '라이믹스로 전환. DB는 유지할 수 있지만 서버를 먼저 PHP 7.4·MySQL 5.7 이상으로 올리고, 서드파티 모듈·스킨을 하나씩 확인', level: '중간', src: [{ label: 'README', href: 'https://github.com/xpressengine/xe-core' }, { label: '공식 포럼 답변', href: 'https://xe1.xpressengine.com/qna/23346187' }] },
+      { name: '그누보드4 · 영카트4', php: '공식으로는 PHP 5.x까지. PHP 7 이상은 코드 변환이나 mysql 확장 백포트가 필요', path: '그누보드5로 데이터 이전(그누보드5 내장 이전 도구). 사실상 새로 구축', level: '어려움', src: [{ label: '이전 안내', href: 'https://sir.kr/boards/g5_tip/2542' }] },
+      { name: 'CodeIgniter 3', php: '3.1.13부터 PHP 8.0·8.1. 8.2 이상은 커뮤니티 포크', path: '단기: 유지보수 포크. 장기: CodeIgniter 4(PHP 8.2 이상 필수)로 옮기면 사실상 다시 작성', level: '어려움', src: [{ label: 'CI4 요구사항', href: 'https://codeigniter4.github.io/userguide/intro/requirements.html' }, { label: '포크', href: 'https://packagist.org/packages/pocketarc/codeigniter' }] },
+    ],
+    note: 'PHP 4.x·5.x 서버는 운영체제·웹서버·DB도 함께 오래된 경우가 많아, PHP 버전만 올리는 것으로 끝나지 않는 일이 많습니다. 서버 이전까지 포함해 봐야 합니다.',
+  },
+
+  caveats: {
+    h: '이 숫자를 읽을 때 주의할 점',
+    items: [
+      'PHP 버전 비율은 PHP 버전을 헤더에 드러낸 사이트만의 비율입니다. 버전을 숨기지 않은 서버는 설정을 오래 손대지 않았을 가능성이 높고, 최신 배포판·관리형 호스팅은 기본으로 버전을 숨기는 경우가 많습니다. 그래서 오래된 사이트 쪽으로 치우쳤을 수 있고, 국내 PHP 사이트 전체의 비율로 읽으면 안 됩니다.',
+      '범위는 Common Crawl에 수집된 .kr 호스트입니다. .com 등을 쓰는 국내 사이트는 빠졌고, Common Crawl은 링크가 많은 사이트 위주로 수집합니다. 국내 전체가 아닙니다.',
+      `숫자는 ${R.crawl.from}~${R.crawl.to}에 수집된 기록 기준이라 지금과 다를 수 있습니다.`,
+      `기록을 읽지 못한 ${n(ov.fetchFailed)}곳은 분모에서 뺐습니다.`,
+      '판별 정확도는 표본 검수 결과입니다. 전체에서 오판이 하나도 없다는 뜻은 아닙니다.',
+    ],
+  },
+
+  next: {
+    h: '다음 업데이트',
+    body: '정기적으로 새 크롤로 다시 집계해 갱신할 예정입니다. 같은 방법으로 세기 때문에, 판이 쌓이면 버전이 얼마나 빨리 바뀌는지도 볼 수 있습니다.',
+  },
+
+  cta: {
+    h: '우리 사이트도 해당되는지 궁금하다면',
+    body: '사이트 주소와 아는 것(솔루션, 호스팅, 오류 메시지)을 보내 주시면 PHP 버전·솔루션·업그레이드 경로를 확인해 서면으로 답드립니다. 진단은 무료입니다.',
+    label: '무료 진단 요청',
+    href: '/contact/?service=php#form',
+    more: { label: 'PHP 유지보수 서비스 보기', href: '/services/php/' },
+  },
+
+  colophon: `집계: 시즐론 · 원자료: Common Crawl ${R.crawl.id} · 판별 규칙판 ${R.ruleset} · 지원 종료 기준일 ${R.eolAsOf}`,
+};
+
 export const content = {
   ko: {
     proof,
+    phpReport,
     // 2026-09-17 RTM 페이지 재구성(미리보기 브랜치 rtm-page-v2). 순서 = PM이 읽으며 떠올리는 질문 순서.
     // 범위는 docs/plans/rtm-intake/deliverable-coverage.md의 ✅ 줄 + 오너 결정으로 DB 정합 편입(09-17). 근거 조문은 같은 문서 §4.
     rtmPage: {
@@ -808,6 +973,8 @@ export const content = {
         heroProof: [proof.phpCareer],
         // 12-08 오너 결정: 저장소를 sizlon 조직으로 옮긴 뒤 공개 저장소 링크(공개 작업 /work/#php-eol-backports와 같은 저장소).
         heroProofLink: { label: '공개 저장소 github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' },
+        // 12-13 공개 리포트 진입 링크(오너 검토). 헤더·홈에는 걸지 않는다.
+        reportLink: { label: '국내 웹사이트 PHP 현황 리포트 (2026년 12월)', href: '/reports/php-kr-2026-12/' },
         faqH: '자주 묻는 것',
         faq: [
           { q: '업그레이드 없이 유지보수만 맡겨도 되나요?', a: '됩니다. 대부분 진단·넘겨받기부터 시작해 수정이나 월 관리로 이어집니다. 업그레이드와 현대화는 필요할 때 따로 합니다.' },
@@ -1096,6 +1263,8 @@ export const content = {
       eyebrow: '블로그',
       h1: '블로그',
       lede: '시즐론이 일하며 잰 것, 정리한 것, 생각한 것을 씁니다. 숫자가 있는 글은 재현 파일과, 양식이 있는 글은 파일과 함께 공개합니다.',
+      // 12-13 공개 리포트 카드(목록 맨 위). 리포트는 notes 컬렉션이 아니라 /reports/ 에 산다.
+      report: { meta: `${phpReport.published} · 공개 리포트`, title: phpReport.h1, href: phpReport.path, body: phpReport.description },
     },
 
     // ── 문의 (v3 §3.7) ─────────────────────────────────────────────────
