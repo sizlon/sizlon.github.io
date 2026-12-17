@@ -15,6 +15,9 @@ const topic = servicePages.find((s) => s.key === service)?.topic ?? service;
 const toolLine = 'toolLine' in c ? c.toolLine : '';
 // 작업 방식 한 줄(2026-12-10) — 사람 검수가 없는 rtm·미리보아에는 키가 없다.
 const methodNote = 'methodNote' in c ? c.methodNote : '';
+// 12-17 오너: 작업 방식 한 줄 옆 '일하는 방식 →' 링크와 30일 무상 수정 한 줄(php·data·search·aisearch만).
+const methodLink = 'methodLink' in c ? c.methodLink : null;
+const warrantyLine = 'warrantyLine' in c ? c.warrantyLine : '';
 const principles = 'principles' in c ? c.principles : [];
 const principlesH = 'principlesH' in c ? c.principlesH : '';
 const minLine = 'minLine' in c ? c.minLine : '';
@@ -207,7 +210,8 @@ const serviceSchema = {
           </li>
         ))}
       </ol>
-      {methodNote && <p class="tool">{methodNote}</p>}
+      {methodNote && <p class="tool">{methodNote}{methodLink && <> <a class="method-link" href={methodLink.href}>{methodLink.label} &rarr;</a></>}</p>}
+      {warrantyLine && <p class="tool">{warrantyLine}</p>}
       {toolLine && <p class="tool">{toolLine}</p>}
     </section>
   )}
@@ -370,6 +374,7 @@ const serviceSchema = {
   .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
   .steps li { background: var(--color-mist); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
   .tool { color: var(--color-slate); }
+  .method-link { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); white-space: nowrap; }
   .steps .sub { margin: 0.25rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
   .steps .sub li { background: none; padding: 0; display: list-item; }
   .steps .note { color: var(--color-slate); font-size: var(--step--1); }

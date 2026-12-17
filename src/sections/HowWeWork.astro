@@ -1,0 +1,54 @@
+---
+// 일하는 방식 (/how-we-work/, 2026-12-17 오너 결정) — 대표가 직접 AI 도구로 일한다는 데서 오는 걱정에 장치로 답한다.
+// 카피는 content.ko.howWeWork. 응답 시간·진단·작업 방식 문장은 서비스 페이지와 같은 상수(content.ts)를 읽는다.
+import Base from '../layouts/Base.astro';
+import { content } from '../i18n/content';
+
+const c = content.ko.howWeWork;
+---
+
+<Base title={c.title} description={c.description} lang="ko">
+  <section class="hero band-ink section">
+    <div class="wrap head">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+    </div>
+  </section>
+
+  <section class="section wrap body">
+    {c.sections.map((s) => (
+      <div class="block" id={s.id}>
+        <h2>{s.h}</h2>
+        {'p' in s && s.p.map((para) => <p>{para}</p>)}
+        {'items' in s && <ul>{s.items.map((it) => <li>{it}</li>)}</ul>}
+        {'link' in s && <a class="more" href={s.link.href}>{s.link.label} &rarr;</a>}
+      </div>
+    ))}
+
+    <div class="block">
+      <h2>{c.servicesH}</h2>
+      <ul class="links">
+        {c.services.map((l) => <li><a href={l.href}>{l.label} &rarr;</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-ink">
+    <div class="wrap head">
+      <p class="lede">{c.cta}</p>
+      <div><a class="btn btn-primary" href={c.ctaHref}>{c.ctaLabel} <span class="arrow">&rarr;</span></a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; flex-direction: column; gap: 1rem; max-width: var(--measure); }
+  .body { display: flex; flex-direction: column; gap: 2.5rem; max-width: var(--measure); }
+  .block { display: flex; flex-direction: column; gap: 0.75rem; scroll-margin-top: 5rem; }
+  .block h2 { font-size: var(--step-1); }
+  .block p, .block li { color: var(--color-slate); line-height: 1.7; margin: 0; }
+  .block ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .block ul.links { list-style: none; padding-left: 0; }
+  .more, .links a { align-self: flex-start; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); font-weight: 600; }
+</style>

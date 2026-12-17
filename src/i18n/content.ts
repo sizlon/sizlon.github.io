@@ -62,6 +62,13 @@ const method = '규칙으로 닫히는 것은 규칙으로 판정하고, 언어 
 const n = (v: number) => v.toLocaleString('ko-KR');
 // 진단 상품(2026-12-13 오너): PHP 유지보수와 연동·자동화 복구가 같은 진단을 입구로 쓴다 — 가격·기간·차감 조건은 여기 한 곳에서만.
 const diag = { price: '22만 원', days: '2~3일', credit: '30일 안에 본 작업을 맡기시면 진단비는 전액 차감합니다.' } as const;
+// 작업 방식 한 줄(12-10 오너) — 홈 methodLine·서비스 methodNote·/how-we-work/ 가 같은 문장을 쓴다(검색 페이지는 'AI' 금지라 앞부분을 뺀 판).
+const methodLine = 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.';
+// 월 관리 장애 첫 응답(12-10 오너) — PHP 월 관리·연동 월 유지보수 플랜과 /how-we-work/ 가 이 문장을 그대로 인용한다. 새 숫자를 만들지 말 것.
+const firstResponse = '첫 응답(원인 확인을 시작하고 상황을 알림)은 기본 다음 영업일 이내, 표준 영업시간 중 2시간 이내 — 평일 09–18 기준, 그 밖에 접수되면 다음 영업일 오전';
+// 일하는 방식 페이지(2026-12-17 오너) — 서비스 네 곳(php·data·search·aisearch) 진행 절 아래 한 줄 + 링크. rtm·miriboa 에는 넣지 않는다.
+const howWeWorkLink = { label: '일하는 방식', href: '/how-we-work/' } as const;
+const warrantyLine = '납품 뒤 30일 동안, 납품 범위 안의 결함은 무상으로 고칩니다. 새 기능, 고객 쪽 환경 변경, 외부 서비스 장애는 제외합니다.';
 const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
 const manCheon = (v: number) => `${Math.floor(v / 10000)}만 ${Math.floor((v % 10000) / 1000)}천`;
 const R = phpKr;
@@ -329,7 +336,7 @@ export const content = {
     },
     // v4(2026-09-11): 미리보아는 서비스(헤더·푸터·홈 카드), 검색 진단은 헤더에서 뺌(홈·푸터·'이 다음에'·노트에서 간다).
     // 09-14 오너: 엔진 이름 '문서 검증 엔진' → '요구사항 대조 엔진'('문서검증'은 시장에서 진위·위변조 판별(eKYC) 뜻, '검증'은 확정 권한처럼 읽힘).
-    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '연동·자동화 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개' },
+    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '연동·자동화 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개', howwework: '일하는 방식' },
     // 헤더 전용 짧은 라벨(2026-09-11) — 6항목이 821px에서 안 접히게. 푸터·노트·만든 것들은 nav의 긴 말을 쓴다.
     // 12-07 오너: 헤더 라벨을 홈 '하는 일' 세 칸 이름과 맞춤.
     navShort: { rtm: '요구사항 반영 검토', data: '연동·자동화 복구', search: '한국어 검색', aisearch: 'AI 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
@@ -379,7 +386,7 @@ export const content = {
         { v: 'P@10 0.906 → 0.986', note: '한국어 검색 실험 — 공고명 183,240건, 재현 저장소 공개', href: '/notes/korean-tokenizer/' },
       ],
       // 12-10 오너: 작업 방식 한 줄(전문은 /about '작업 방식').
-      methodLine: 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
+      methodLine,
       situationsH: '이런 상황이라면 연락 주세요',
       situations: [
         'PHP 버전을 올렸더니 사이트가 깨졌거나, 호스팅사에서 PHP 지원 종료 안내를 받았다',
@@ -481,6 +488,8 @@ export const content = {
         howH: '진행',
         // 12-10 오너: 진행 단계 아래 작업 방식 한 줄(홈 methodLine과 같은 문장). 이 페이지는 본문 'AI' 금지라 앞부분을 뺀다.
         methodNote: '모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
+        methodLink: howWeWorkLink,
+        warrantyLine,
         how: [
           { name: '1주 — 진단', text: '로그·설정 분석. 실패 질의 100건과 대조 질의 30건을 확정하고, 질의마다 나와야 하는 문서를 고객이 지정한 뒤 동결합니다.', note: '골든셋을 동결하고 재측정하는 방법은 미리보아 벤치마크와 같습니다 — 같은 잣대로 요구조건 추출 재현율 73.5% → 87.4%.', link: { label: '벤치마크 보기', href: 'https://miriboa.sizlon.io/benchmark/' } },
           { name: '2주 — 재설정', text: 'analyzer·사전·동의어·랭킹 재설정. 고객 클러스터 안의 재측정 인덱스에서 같은 문서·같은 쿼리로 before/after를 잽니다.' },
@@ -701,7 +710,7 @@ export const content = {
           includesH: '매달 하는 일',
           includes: [
             '모니터링 — 연동·수집·배치 작업이 제때 돌았는지, 건수가 평소와 다른지 매번 확인합니다',
-            '장애 대응 — 연동이 끊기거나 대상 사이트가 바뀌어 작업이 멈추면 고치고, 빠진 기간은 가능한 범위에서 다시 채웁니다. 첫 응답(원인 확인을 시작하고 상황을 알림)은 기본 다음 영업일 이내, 표준 영업시간 중 2시간 이내 — 평일 09–18 기준, 그 밖에 접수되면 다음 영업일 오전',
+            `장애 대응 — 연동이 끊기거나 대상 사이트가 바뀌어 작업이 멈추면 고치고, 빠진 기간은 가능한 범위에서 다시 채웁니다. ${firstResponse}`,
             '소규모 수정 — 수집·연동 항목 추가, 출력 형식 변경 같은 작은 수정. 기본 월 2시간, 표준 월 6시간 포함. 넘는 작업은 시간당 8만 원',
             '월간 작업 보고서 — 실행 기록, 실패·복구 이력, 바꾼 것',
           ],
@@ -732,7 +741,9 @@ export const content = {
         ],
         howH: '진행',
         // 12-10 오너: 진행 단계 아래 작업 방식 한 줄(홈 methodLine과 같은 문장).
-        methodNote: 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
+        methodNote: methodLine,
+        methodLink: howWeWorkLink,
+        warrantyLine,
         how: [
           // 10-07 오너: 진행 칸에서 비용을 뺀다. 가격은 이 페이지에 쓰지 않는다(10-07 그대로) — 코드를 보고 견적.
           // 12-13 오너: 진단 → 복구 → 재발 방지 → 인수인계 문서 → 선택 월 관리.
@@ -854,7 +865,9 @@ export const content = {
         ],
         howH: '진행',
         // 12-10 오너: 진행 단계 아래 작업 방식 한 줄(홈 methodLine과 같은 문장).
-        methodNote: 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
+        methodNote: methodLine,
+        methodLink: howWeWorkLink,
+        warrantyLine,
         how: [
           { name: '1 — 질문 세트 확정', text: '실패한 질문과 잘 되는 질문을 모아, 질문마다 나와야 하는 문서를 고객과 함께 정하고 고정합니다. 규모는 실패 질문 100개와 잘 되는 대조 질문 30개입니다. 실패 질문이 100개까지 모이지 않으면 모인 수로 고정합니다.' },
           { name: '2 — 진단', text: '질문마다 검색 단계가 그 문서를 가져오는지 재서, 실패를 유형별로 나눕니다 — 정확히 일치해야 하는 말, 표기 흔들림, 청크 경계, 조건과 숫자, 짧은 질문, 검색 밖(답 생성)의 문제.' },
@@ -932,7 +945,7 @@ export const content = {
           includesH: '매달 하는 일',
           includes: [
             '모니터링 — 사이트가 살아 있는지, 에러 로그, 백업이 제대로 쌓이는지 정기적으로 확인합니다',
-            '장애 대응 — 사이트가 멈추거나 깨지면 원인을 찾아 되살립니다. 첫 응답(원인 확인을 시작하고 상황을 알림)은 기본 다음 영업일 이내, 표준 영업시간 중 2시간 이내 — 평일 09–18 기준, 그 밖에 접수되면 다음 영업일 오전',
+            `장애 대응 — 사이트가 멈추거나 깨지면 원인을 찾아 되살립니다. ${firstResponse}`,
             '보안 패치 — PHP·라이브러리·솔루션 보안 업데이트를 확인하고 적용합니다',
             '소규모 수정 — 기본 월 2시간, 표준 월 6시간 포함. 넘는 작업은 시간당 8만 원',
             '월간 작업 보고서 — 그달 확인한 것, 고친 것, 바꾼 코드·설정과 되돌리는 방법',
@@ -958,7 +971,9 @@ export const content = {
         ],
         howH: '진행',
         // 12-10 오너: 진행 단계 아래 작업 방식 한 줄(홈 methodLine과 같은 문장).
-        methodNote: 'AI 도구로 빠르게 작업하고, 모든 변경은 테스트와 지표로 확인한 뒤 대표가 직접 검수·승인합니다.',
+        methodNote: methodLine,
+        methodLink: howWeWorkLink,
+        warrantyLine,
         how: [
           { name: '1 — 진단·넘겨받기', text: '서버 접속 정보를 계약 뒤 안전한 경로로 받고, 코드와 DB를 먼저 백업합니다. 실행·배포 방법과 구조, PHP 버전 호환성, 보안 상태를 파악해 인수인계 문서와 문제 목록, 단계별 견적으로 드립니다.' },
           { name: '2 — 수정·기능 추가', text: '깨진 기능 수정이나 작은 기능 추가를 맡습니다. 가능하면 복사본에서 먼저 확인한 뒤 반영하고, 바꾼 것과 되돌리는 방법을 기록으로 남깁니다.' },
@@ -1007,7 +1022,7 @@ export const content = {
             '작업일은 접속 정보를 받은 날부터 셉니다.',
             '진단 결과 직접 만든 코드가 많거나 더 이상 관리되지 않는 플러그인을 바꿔야 하면, 손대기 전에 알려 드리고 고정 견적을 드립니다. 계속할지는 고객이 정합니다.',
             '프레임워크나 솔루션 때문에 버전을 올릴 수 없는 사이트는 진단 뒤 보안 패치와 완화 조치를 견적합니다.',
-            '월 관리를 맡기지 않은 사이트의 수정·기능 추가는 건별로 견적합니다.',
+            '월 관리를 맡기지 않은 사이트의 수정·기능 추가는 건별로 견적합니다. 납품한 작업 범위 안의 결함은 납품 뒤 30일 동안 무상으로 고칩니다.',
           ],
         },
         heroProof: [proof.phpCareer],
@@ -1207,6 +1222,8 @@ export const content = {
         { h: '대표 이광연', p: [proof.phpCareer, proof.careerShort + '. 소프트웨어 엔지니어 20년.'] },
       ],
       founderCta: '대표 소개 보기',
+      // 12-17 오너: 일하는 방식(/how-we-work/) 링크.
+      howCta: '일하는 방식 보기 — 소유권·인수인계·AI 사용 원칙·30일 무상 수정',
       factsTitle: '회사 정보',
       facts: [
         { k: '법인명', v: '주식회사 시즐론 (Sizlon Inc.)' },
@@ -1216,6 +1233,79 @@ export const content = {
         { k: '전화', v: '02-702-5795 — 평일 09:00–18:00' },
         { k: '이메일', v: 'hello@sizlon.io' },
       ],
+    },
+
+    // ── 일하는 방식 /how-we-work/ (2026-12-17 오너 결정) ─────────────────────────
+    // 대표가 직접 AI 도구로 개발한다는 데서 오는 걱정(연락이 끊기면? 품질? 진행 상황? 책임?)에 장치로 답한다.
+    // 쓰지 말 것: '1인', '팀·저희 개발팀'(시즐론을 가리킬 때), 백업 개발자, 배상책임보험, 공제조합, 하자보수 증권(아직 없음),
+    //   확인되지 않은 보안 약속(예: "AI에 코드가 절대 안 나간다"), proof 밖의 경력 숫자, 새 응답 시간·가격.
+    // 12-17 오너: 쓰는 모델·도구 이름은 적지 않는다(12-10 결정 유지) — 'AI 도구'로만.
+    // 응답 시간은 firstResponse, 작업 방식 문장은 methodLine, 진단은 diag — 서비스 페이지와 같은 상수를 읽는다.
+    // 적용 범위는 PHP·연동·검색·AI 검색 넷(rtm·미리보아는 사람 검수가 없어 제외).
+    howWeWork: {
+      title: '일하는 방식',
+      description: '대표가 처음부터 끝까지 직접 수행합니다. 코드·계정은 고객 소유로, 인수인계 문서와 30일 무상 수정은 기본입니다.',
+      eyebrow: '회사 · 일하는 방식',
+      h1: '대표가 직접 하고, 코드와 권한과 기록은 고객에게 남깁니다',
+      lede: '연락이 끊기면 어떻게 되는지, 품질은 누가 확인하는지, 지금 어디까지 왔는지, 문제가 생기면 누가 고치는지 — 맡기기 전에 드는 걱정에 약속 대신 일하는 방식으로 답합니다. PHP 유지보수, 연동·자동화 복구, 한국어 검색 개선, AI 검색 작업에 모두 같은 방식이 적용됩니다.',
+      sections: [
+        { id: 'who', h: '누가 하나', p: [
+          '견적을 내는 사람과 코드를 쓰는 사람이 같습니다. 진단부터 수정, 운영 반영, 인수인계 문서까지 대표가 처음부터 끝까지 직접 수행합니다.',
+          proof.phpCareer,
+          proof.careerShort + '.',
+        ], link: { label: '대표 소개 보기', href: '/founder/' } },
+        { id: 'ownership', h: '소유권 — 코드와 계정은 고객 것', items: [
+          '코드는 고객 저장소에 둡니다. 아직 저장소가 없으면 작업용 저장소에서 작업하고, 납품할 때 고객 명의 저장소로 넘깁니다.',
+          '서버·도메인·API 키는 고객 명의 계정에 둡니다. 개인 계정·개인 PC에 묶여 있던 키와 작업은 회사 계정·회사 서버로 옮깁니다.',
+          '시즐론은 고객이 위임한 권한으로 작업합니다. 작업이 끝나면 시즐론에 준 계정과 권한을 회수·정리하는 방법을 안내합니다.',
+          '예외는 미리 밝힙니다. 정기 수집을 시즐론 쪽에서 돌리는 경우 서버·프록시 비용은 실비로 받고, 고객 서버로 옮기는 일은 따로 견적합니다. 검색 측정 도구는 실행 파일과 설정으로 드립니다.',
+        ] },
+        { id: 'handover', h: '인수인계 — 모든 작업에 기본으로', p: [
+          '작업마다 인수인계 문서를 드립니다. 손을 뗀 뒤에도 다른 개발자가 이어받을 수 있게 남기는 것이 목적입니다.',
+        ], items: [
+          '실행·배포 방법',
+          '구조 — 주요 파일, 어디서 무엇이 언제 도는지',
+          '멈췄을 때 볼 곳 — 로그, 실패 알림, 먼저 확인할 순서',
+          '키·권한이 있는 계정 — 키 값은 적지 않습니다',
+          '변경 내역 — 바꾼 코드·설정과 되돌리는 방법',
+        ] },
+        { id: 'progress', h: '진행을 보이게', items: [
+          '운영에 반영하기 전에 스테이징(복사본)에서 먼저 확인합니다. 복사본을 만들 수 없는 환경이면 그 사실과 대신 확인할 방법을 작업 전에 말씀드립니다.',
+          '변경마다 무엇을 바꿨는지와 테스트 결과를 공유합니다.',
+          '작업이 1주를 넘으면 주 1회 서면으로 진행 상황을 보고합니다 — 한 것, 다음에 할 것, 고객 확인이 필요한 것.',
+          '월 관리를 맡기시면 매달 월간 작업 보고서를 드립니다.',
+          `월 관리 중 장애가 나면 — ${firstResponse}.`,
+        ] },
+        { id: 'ai', h: 'AI 사용 원칙', items: [
+          methodLine,
+          'AI 도구는 입력한 내용이 모델 학습에 쓰이지 않는 설정으로 씁니다.',
+          // 12-17 오너: 검색 두 페이지의 '반출하지 않음' 약속과 맞춘다.
+          '한국어 검색 개선과 AI 검색 작업에서는 고객의 문서와 로그를 외부 AI 도구에 넣지 않습니다.',
+          '서버 접속 정보와 API 키는 계약 뒤 안전한 경로로 받고, 인수인계 문서와 작업 기록에는 키 값을 적지 않습니다.',
+          '사내 규정이나 고객과의 계약 때문에 외부 AI 도구를 쓰기 어려우면 계약 전에 알려 주세요. 범위와 일정을 다시 협의합니다. NDA도 맺을 수 있습니다.',
+        ] },
+        { id: 'warranty', h: '무상 수정 30일', items: [
+          '납품(운영 반영) 뒤 30일 동안, 납품 범위 안의 결함은 무상으로 고칩니다. 운영 반영을 고객이 직접 하는 작업은 결과물을 넘긴 날부터 셉니다.',
+          '제외 — 새 기능과 범위 밖 변경, 고객 쪽 환경 변경(서버·PHP 버전·솔루션 업데이트, 다른 사람의 코드 수정), 외부 서비스·플랫폼 장애와 수집 대상 사이트의 변경.',
+          '30일이 지난 뒤나 제외 항목은 월 관리 플랜 안에서 보거나 건별로 견적합니다.',
+        ] },
+        { id: 'contract', h: '계약·정산', items: [
+          '계약 상대는 법인 주식회사 시즐론이고, 세금계산서를 발행합니다.',
+          `PHP 유지보수와 연동·자동화 복구는 진단(${diag.price} · ${diag.days})부터 합니다. 진단 결과로 단계별 견적을 드리고, 단계마다 계속할지는 고객이 정합니다. ${diag.credit}`,
+          '한국어 검색 개선과 AI 검색은 진단과 개선 두 단계로 나뉜 고정가입니다. 가격과 청구 조건은 각 서비스 페이지에 있습니다.',
+          '고정가 프로젝트와 월 관리 외에 기간제 계약과 주 1일 자문도 가능합니다.',
+        ] },
+      ],
+      servicesH: '서비스별 조건',
+      services: [
+        { label: 'PHP 유지보수 — 가격표', href: '/services/php/#price' },
+        { label: '연동·자동화 복구 — 진행', href: '/services/data/#how' },
+        { label: '한국어 검색 개선', href: '/services/search/' },
+        { label: 'AI 검색(RAG)', href: '/services/ai-search/' },
+      ],
+      cta: '사이트 주소와 지금 불편한 점을 보내 주시면 어디서부터 시작할지 말씀드립니다.',
+      ctaLabel: '무료 진단 문의',
+      ctaHref: '/contact/#form',
     },
 
     // ── 대표 소개 (/founder, 2026-09-06) — 이름 검색에 걸리는 페이지. 회사 소개와 분리.
@@ -1482,7 +1572,7 @@ export const content = {
       vatNote: 'Prices exclude VAT.',
       fixedLine: 'Fixed price · deliverables named up front · built and run by the founder',
     },
-    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Integration & automation repair', search: 'Korean search tuning', aisearch: 'AI search & RAG', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder' },
+    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Integration & automation repair', search: 'Korean search tuning', aisearch: 'AI search & RAG', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder', howwework: 'How we work' },
     navShort: {} as Partial<Record<string, string>>,
     footer: {
       tagline: 'Measured, not claimed.',
@@ -1595,6 +1685,14 @@ export const content = {
         // 12-10 오너: 작업 방식 공개.
         ['AI-assisted, human-approved.', 'I use AI tools to move fast. Every change is checked against tests and metrics first, and I review and approve each one myself before it ships.'],
         ['NDA on request.', 'You own the code and data delivered.'],
+      ],
+      // 12-17 오너: /how-we-work/ 의 요지(소유권·인수인계·AI 정책·30일 무상 수정). 영문 별도 페이지는 만들지 않는다.
+      termsH: 'Ownership, handover, AI and the 30-day fix warranty',
+      terms: [
+        ['You own the code and the accounts.', 'Code lives in your repository, or is moved into one in your name at delivery. Servers, domains and API keys stay in accounts in your company’s name. I work with the access you delegate and, when the work ends, tell you how to revoke it.'],
+        ['Handover docs with every job.', 'How to run and deploy it, how it is structured, where to look when it stops (credentials named, never their values), and what changed and how to roll it back, so another developer can pick it up.'],
+        ['AI policy.', 'I use AI tools, set so that inputs are not used for model training. On search and AI-search work, your documents and logs are not put into external AI tools. Every change is checked against tests and metrics, and I review and approve each one before it ships. Credentials come through a secure channel after the contract starts. If external AI tools are a problem for you, tell me before we sign and we will rescope; NDA available.'],
+        ['30-day fix warranty.', 'For 30 days after delivery, defects within the delivered scope are fixed at no charge. New features, changes on your side and third-party outages are excluded.'],
       ],
       backgroundH: 'Background',
       backgroundIntro: 'Twenty years building and maintaining web systems: PHP web applications since 2004, and the data collection and search behind them.',

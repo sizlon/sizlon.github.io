@@ -71,6 +71,13 @@ const primaryLabel = site.upworkUrl ? c.upworkLabel : site.contactEmail;
     </ul>
   </section>
 
+  <section class="section wrap blocks" id="how-we-work" aria-labelledby="terms-h">
+    <h2 id="terms-h" class="sec-h">{c.termsH}</h2>
+    <ul class="how">
+      {c.terms.map(([h, p]) => <li><strong>{h}</strong> {p}</li>)}
+    </ul>
+  </section>
+
   <section class="section wrap blocks" aria-labelledby="bg-h">
     <h2 id="bg-h" class="sec-h">{c.backgroundH}</h2>
     <p>{c.backgroundIntro}</p>

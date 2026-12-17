@@ -88,6 +88,27 @@ RTM card is worded as another use of the engine, not a service for sale. `/servi
 (`/reports/php-kr-2026-12/`) → 미리보아 (miriboa.sizlon.io) → 요구사항 대조 엔진 → 공개 작업 → 블로그; the
 '연동·자동화 복구' (`/#pipeline`) item was removed there because the service column already lists it — don't re-add it.
 
+**2026-12-17 owner decision (일하는 방식 page):** `/how-we-work/` (`HowWeWork.astro`, `content.ko.howWeWork`, title
+'일하는 방식') answers the worries about a founder who builds with AI tools — through mechanisms, not promises. Sections: 누가 하나
+(대표가 처음부터 끝까지 직접 수행; career numbers from `proof` only) · 소유권 (code in the customer's repo or moved there at
+delivery; servers/domains/API keys in customer-named accounts; Sizlon works on delegated access and explains how to revoke it
+at the end) · 인수인계 (every job: run/deploy, structure, where to look when it stops, accounts holding keys without key values,
+change log) · 진행 (staging copy before production, changes shared with test results, weekly written report on jobs over a week,
+monthly report on care plans) · AI 사용 원칙 · 무상 수정 30일 (defects within delivered scope, 30 days after delivery; excludes new
+features, customer-side environment changes, third-party outages) · 계약·정산 (법인 주식회사 시즐론, 세금계산서, `diag` first
+then staged quotes). Shared constants in `content.ts` keep it in step with the service pages: `methodLine`, `firstResponse`
+(the monthly-plan first-response sentence — quote it, never write new response times), `diag`, `warrantyLine`,
+`howWeWorkLink`. The four lead services (php, data, search, aisearch) render `methodLink` ('일하는 방식 →') next to
+`methodNote` and `warrantyLine` under it; rtm and miriboa get neither. Linked from the footer 회사 column and `/about/`;
+**not** from the header (stays six links). `/en/` carries a short block (`page.termsH/terms`: ownership, handover, AI policy,
+30-day fix warranty) — no separate English page. **Never write on this page or elsewhere:** '1인', '팀'/'저희 개발팀' for
+Sizlon, 백업 개발자, 배상책임보험, 공제조합, 하자보수 증권 (none exist yet), or unverified security promises such as "AI에 코드가
+절대 안 나간다". The AI section says 'AI 도구' only — **no model or tool names** (the 12-10 decision stands; a draft naming
+Claude Code was turned down on 12-17) — states the no-training setting, and says that on search and AI-search work customer
+documents and logs are not put into external AI tools (this keeps the "not taken out" promises on those two pages true). The
+ownership section names its exceptions (recurring collection run on Sizlon's side: servers/proxies at cost, migration quoted;
+the search measurement tool is handed over as an executable plus settings).
+
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
 the frame is *pre-check for the party being audited* — find what the auditor or
