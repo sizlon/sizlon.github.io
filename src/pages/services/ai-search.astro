@@ -1,4 +1,6 @@
 ---
-import Service from '../../sections/Service.astro';
+// 12-18 대표 승인: 'AI 검색(RAG)'을 '검색 개선'으로 합침 — 옛 주소는 새 페이지의 RAG 갈래로 넘긴다.
+// RedirectStub: meta refresh + JS + canonical(프래그먼트 없이). noindex 는 달지 않는다(AGENTS.md 'Stubs carry canonical + sitemap exclusion, never noindex').
+import RedirectStub from '../../components/RedirectStub.astro';
 ---
-<Service service="aisearch" />
+<RedirectStub target="/services/search/#rag" />

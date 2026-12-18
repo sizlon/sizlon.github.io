@@ -22,7 +22,7 @@ const moved = lang === 'en' ? 'Moved:' : '이동했습니다:';
   <head>
     <meta charset="utf-8" />
     <title>{title}</title>
-    <script is:inline define:vars={{ target }}>location.replace(target + location.search);</script>
+    <script is:inline define:vars={{ target }}>{const i = target.indexOf('#'); location.replace(i < 0 ? target + location.search : target.slice(0, i) + location.search + target.slice(i));}</script>
     <meta http-equiv="refresh" content={`1;url=${target}`} />
     <link rel="canonical" href={canonical.href} />
   </head>
