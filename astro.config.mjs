@@ -18,6 +18,8 @@ const SITEMAP_EXCLUDE = [
   /\/ko(\/|$)/,
   // 12-18 D2: 감리 사전 검토 페이지는 남기되 숨김(noindex) — 스텁이 아니라 실제 페이지라 noindex 가 맞다.
   /^\/services\/rtm\/$/,
+  // 12-18: AI 검색(RAG)을 검색 개선으로 합침 — /services/ai-search/ 는 스텁.
+  /^\/services\/ai-search\/$/,
 ];
 
 export default defineConfig({

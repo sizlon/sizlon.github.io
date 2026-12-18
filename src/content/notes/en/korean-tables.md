@@ -2,7 +2,7 @@
 title: "When the table disappears, RAG states a wrong number with confidence — HWP and PDF table extraction measured on 213 Korean tender documents"
 description: "Tables in 213 Korean tender files: generic HWP extraction drops 85% of cells."
 date: "2026-09-06"
-service: aisearch
+service: search
 eyebrow: "Blog"
 metaTitle: "HWP and PDF table extraction measured on 213 Korean tenders"
 ---
@@ -79,7 +79,7 @@ After the fix, the same 213 documents were scored again. HWP went to 1.000 on al
 
 For Korean public documents, retrieval quality is decided at extraction, before the tokenizer. Losing characters is visible; losing structure is not, because the text volume stays normal and nothing is logged. Read the original format, decide the format by bytes, carry tables row by row, and re-measure on the same golden set. On this corpus that order took label–number pairing from 10% to 100%.
 
-When tables break in HWP or PDF extraction, a RAG system built on those documents answers numbers and conditions wrong. [AI search](/services/ai-search/) on the Korean site measures those failures on a fixed question set and fixes retrieval first; recurring collection with this table-preserving extraction runs under [integration & automation repair](/services/data/) — English is fine, email works. The first note in this series, on [tokenization](/en/notes/korean-tokenizer/), covers the step after extraction.
+When tables break in HWP or PDF extraction, a RAG system built on those documents answers numbers and conditions wrong. [AI search](/services/search/#rag) on the Korean site measures those failures on a fixed question set and fixes retrieval first; recurring collection with this table-preserving extraction runs under [integration & automation repair](/services/data/) — English is fine, email works. The first note in this series, on [tokenization](/en/notes/korean-tokenizer/), covers the step after extraction.
 
 ## Files
 

@@ -49,6 +49,9 @@ const effort = 'effortH' in c ? c : null;
 const plan = 'plan' in c ? c.plan : null;
 // 시연 사례(2026-12-18, automation) — 자체 제작 시연의 흐름·측정치·영상 링크. 영상은 content 의 demoVideo 가 null 이면 안 그린다.
 const demo = 'demo' in c ? c.demo : null;
+// 12-18: 검색 개선의 두 갈래 카드(#site, #rag) — 히어로 바로 아래.
+const tracks = 'tracks' in c ? c.tracks : [];
+const tracksNote = 'tracksNote' in c ? c.tracksNote : '';
 
 // Service + Offer JSON-LD (2026-09-06). 숫자는 content 의 offer(표시 price 와 같은 값) 에서만.
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -134,6 +137,24 @@ const serviceSchema = {
       )}
     </div>
   </section>
+
+  {tracks.length > 0 && (
+    <section class="section wrap block tracks" aria-label="두 갈래">
+      <div class="track-grid">
+        {tracks.map((t) => (
+          <article class="track" id={t.id}>
+            <span class="eyebrow">{t.stack}</span>
+            <h2>{t.name}</h2>
+            <p>{t.lead}</p>
+            <p class="track-price">{t.price}</p>
+            <p class="track-note">{t.priceNote}</p>
+            <a class="track-scan" href={t.scan.href}>{t.scan.label} &rarr;</a>
+          </article>
+        ))}
+      </div>
+      {tracksNote && <p class="tracks-note">{tracksNote}</p>}
+    </section>
+  )}
 
   {!brief && plan && (
     <section class="section wrap block" id="plan">
@@ -323,9 +344,10 @@ const serviceSchema = {
       <a class="btn btn-primary" href={scan.scanHref}>{scan.scanCta} <span class="arrow">&rarr;</span></a>
       <p class="min">{scan.scanSub}</p>
       {'scanRag' in scan && (
-        <div class="scan-rag">
+        <div class="scan-rag" id="scan-rag">
           <p>{scan.scanRag}</p>
           <a class="btn btn-ghost" href={scan.scanRagHref}>{scan.scanRagCta} <span class="arrow">&rarr;</span></a>
+          {'scanRagSub' in scan && <p class="min">{scan.scanRagSub}</p>}
         </div>
       )}
     </section>
@@ -394,6 +416,16 @@ const serviceSchema = {
   .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
   .block { display: flex; flex-direction: column; gap: 1rem; max-width: var(--measure); padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); }
   .block h2 { font-size: var(--step-2); }
+  .tracks { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 0; }
+  .track-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .track { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.5rem; border: 1px solid var(--hairline); border-radius: var(--radius); scroll-margin-top: 5rem; }
+  .track h2 { font-size: var(--step-1); }
+  .track p { color: color-mix(in srgb, var(--color-ink) 85%, var(--color-vellum)); line-height: 1.6; }
+  .track-price { font-family: var(--font-mono); font-size: var(--step-1); color: var(--color-ink) !important; }
+  .track-note { font-size: var(--step--1); }
+  .track-scan { align-self: flex-start; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); font-size: var(--step--1); }
+  .tracks-note { margin-top: 0.75rem; font-size: var(--step--1); color: var(--color-slate); }
+  #scan-rag { scroll-margin-top: 5rem; }
   .scope-line { font-weight: 600; color: var(--color-recovered); max-width: var(--measure); }
   .who-after { margin-top: 0.75rem; }
   .plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.5rem; }

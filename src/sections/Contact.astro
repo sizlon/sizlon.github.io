@@ -70,7 +70,7 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
         </label>
         <label>
           <span>{c.labels.service}</span>
-          <select name="topic" data-service required>
+          <select name="topic" data-service data-aliases={JSON.stringify(c.serviceParamAliases)} required>
             <option value="">{c.servicePlaceholder}</option>
             {serviceOptions.map((o) => (
               <option value={o.topic} data-key={o.key}>{o.label}</option>
@@ -193,8 +193,11 @@ const serviceOptions: Opt[] = c.serviceOrder.map((key) => {
   const serviceParam = new URLSearchParams(location.search).get('service');
   const serviceSel = form?.querySelector<HTMLSelectElement>('[data-service]');
   // 선택지는 data-key(aisearch 처럼 백엔드 키와 다른 이름 포함)로 찾는다.
-  if (serviceSel && serviceParam) {
-    const idx = [...serviceSel.options].findIndex((o) => o.dataset.key === serviceParam);
+  // 12-18: 합쳐진 서비스의 옛 이름(?service=aisearch)은 새 선택지로(contact.serviceParamAliases).
+  const paramAliases: Record<string, string> = JSON.parse(serviceSel?.dataset.aliases || '{}');
+  const serviceKey = serviceParam ? (paramAliases[serviceParam] ?? serviceParam) : null;
+  if (serviceSel && serviceKey) {
+    const idx = [...serviceSel.options].findIndex((o) => o.dataset.key === serviceKey);
     if (idx > 0) serviceSel.selectedIndex = idx;
   }
   // 무료 스캔(?scan=1): 안내 표시, 검색어 템플릿 프리필, textarea 확장. 백엔드는 모른다 — message 앞에 태그만.

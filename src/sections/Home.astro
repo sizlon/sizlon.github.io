@@ -61,6 +61,7 @@ const hrefOf = (key: string) => servicePages.find((s) => s.key === key)?.href ??
       {c.systems.filter((sys) => (g.items as readonly string[]).includes(sys.key)).map((sys) => (
         <article class:list={['system', { featured: 'featured' in sys && sys.featured }]} id={sys.key}>
           <div class="sys-head">
+            {'alias' in sys && sys.alias && <span id={sys.alias} class="alias-anchor" aria-hidden="true"></span>}
             <span class="eyebrow no">{sys.no}</span>
             <h4>{'href' in sys ? <a href={sys.href}>{sys.name}</a> : sys.name}</h4>
             <p class="sys-text">{sys.text}</p>
