@@ -577,7 +577,7 @@ export const content = {
         nextH,
         next: [
           { label: '사내 문서 검색(RAG)의 답이 엉뚱하다면', line: '사내 문서 검색 전용 진단 — 같은 질문 세트로 개선 전후를 잽니다.', href: '/services/ai-search/' },
-          { label: '색인할 외부 데이터가 필요하면', line: '공공 공고·HWP 첨부·PDF 표를 매달 정제해 색인 가능한 형태로 넣습니다.', href: '/services/data/' },
+          { label: '색인할 외부 데이터가 필요하면', line: '공공 공고·HWP 첨부·PDF 표를 정기적으로 정제해 색인 가능한 형태로 넣습니다.', href: '/services/data/' },
           { label: '키워드로 안 잡히는 질의가 남으면', line: 'BM25 + kNN 하이브리드 설계. 진단 뒤 별도 견적.', href: '/contact/?service=search#form' },
           // 12-13 오너: /services/rtm/ 대신 PHP 유지보수로.
           { label: '검색이 붙은 사이트가 PHP로 돌아간다면', line: '넘겨받아 고치고, 버전을 올리고, 매달 관리합니다.', href: '/services/php/' },
@@ -800,7 +800,7 @@ export const content = {
           h: '하는 것',
           groups: [
             { label: 'API 연동 복구', items: ['카페24·네이버 스마트스토어·쿠팡·아임웹·고도몰 같은 쇼핑몰, 이카운트 같은 ERP, 구글 시트, 카카오 알림톡 사이 연동', '주문·재고·배송 데이터가 넘어가지 않거나 알림이 안 나가는 문제', '토큰 만료, 계정·권한 변경, API 버전 변경으로 멈춘 연동'] },
-            { label: '데이터 수집 복구', items: ['멈춘 크롤러(Scrapy·Playwright·requests 등), cron 작업, 데이터 파이프라인', 'DB 적재·정제 스크립트, Elasticsearch 색인 작업', '만들다 만 수집·자동화 프로젝트 마무리', '정기 수집이 새로 필요하면 구축 — 대상 분석, 수집 규칙, 스키마, 과거분 백필, 검증, 납품 경로. 가격은 진단 뒤 고정가 견적'] },
+            { label: '데이터 수집 복구', items: ['멈춘 크롤러(Scrapy·Playwright·requests 등), cron 작업, 데이터 파이프라인', 'DB 적재·정제 스크립트, Elasticsearch 색인 작업', '만들다 만 수집·자동화 프로젝트 마무리', '정기 수집이 새로 필요하면 구축 — 대상 분석, 수집 규칙, 스키마, 과거분 백필, 검증, 납품 경로. 가격은 진단 뒤 고정가 견적', '첨부 문서 추출 — HWP·HWPX·PDF·DOCX·XLSX 첨부를 표째 추출해 정기 수집에 포함 (나라장터 첨부 500건 표 보존율 99.4%)'] },
             { label: '만든 방식과 상관없이', items: ['Google Apps Script, Python, PHP cron, Node.js, n8n·Make 같은 자동화 도구', '서버, 개인 PC, 구글 계정, 클라우드 함수 — 어디서 돌든 먼저 찾습니다'] },
             { label: '재발 방지·인수인계', items: ['실패 알림, 토큰 자동 갱신, 실행 로그', '개인 계정·개인 PC에 묶인 키와 작업을 회사 소유로 이전', '인수인계 문서'] },
           ],
