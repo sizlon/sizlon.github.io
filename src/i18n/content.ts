@@ -1007,8 +1007,7 @@ export const content = {
           ],
         },
         heroProof: [proof.phpCareer],
-        // 12-08 오너 결정: 저장소를 sizlon 조직으로 옮긴 뒤 공개 저장소 링크(공개 작업 /work/#php-eol-backports와 같은 저장소).
-        heroProofLink: { label: '공개 저장소 github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' },
+        // 12-19 대표 결정: php-eol-backports 저장소 링크 삭제(보안 문구 수위 낮춤). 저장소는 /work/에만 사실대로 둔다.
         // 12-13 공개 리포트 진입 링크(오너 검토). 헤더·홈에는 걸지 않는다.
         reportLink: { label: '국내 웹사이트 PHP 현황 리포트 (2026년 12월)', href: '/reports/php-kr-2026-12/' },
         faqH: '자주 묻는 것',
@@ -1786,8 +1785,7 @@ export const content = {
         {
           group: 'maint', h: 'Legacy PHP upgrades & security',
           p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply fixes for known security vulnerabilities.',
-          // 12-08 오너 결정: 백포트 공개 저장소 링크(sizlon 조직).
-          link: { label: 'open source on GitHub', href: 'https://github.com/sizlon/php-eol-backports' },
+          // 12-19 대표 결정: php-eol-backports 링크 삭제(보안 문구 수위 낮춤).
           more: { label: 'Legacy PHP upgrade: process, price, FAQ', href: '/en/php-upgrade/' },
         },
         {
@@ -1900,7 +1898,6 @@ export const content = {
         proofH: 'Why me',
         proof: [
           { text: `${pct(E.all.eol, E.all.denominator)} of .kr websites that reveal their PHP version in response headers run a PHP version that no longer gets security updates (${E.all.eol.toLocaleString('en-US')} of ${E.all.denominator.toLocaleString('en-US')} sites, December 2026 scan).`, link: { label: 'Report (in Korean)', href: '/reports/php-kr-2026-12/' } },
-          { text: 'I maintain security backports for PHP 7.0–7.3, published as open source.', link: { label: 'php-eol-backports on GitHub', href: 'https://github.com/sizlon/php-eol-backports' } },
           { text: 'Building, taking over and fixing PHP web applications since 2004.', link: null },
         ],
         // 전후 비교표 자리 — 자체 데모(오픈소스 구버전 PHP 앱을 Docker로 7.x → 8.x)를 실제로 돌리기 전까지 null. null이면 절을 그리지 않는다.
