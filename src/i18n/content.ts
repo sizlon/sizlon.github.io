@@ -48,11 +48,12 @@ const proof = {
   },
   en: 'Built and ran ingestion & search infra for a media-monitoring service: 7,000 news sources, ~200K new articles/day (prior role at Korea Newswire)',
   // AI 업무 자동화 자체 제작 시연(2026-12-18 대표 제공 수치). 고객 사례가 아니다 — 쓸 때마다 '자체 제작 시연'이라고 밝힌다.
-  // 샘플: 공개 라이선스 사진 + 직접 촬영 사진. TODO(대표 확인): 측정 기록 파일 위치를 여기 적을 것(~/Projects/docs/experiments/…).
+  // 측정 기록: ~/Projects/docs/experiments/site-photo-ledger-demo-2026-12-18.md (샘플 48장 = 공개 라이선스 43 + 직접 촬영 5, 공종 10개).
+  // 처리 시간 44초 = 첫 사진 저장 → 48장 분류 완료(실행 기록 시각). 사진 1장당 AI 비용은 측정 기록이 없어 쓰지 않는다(12-18, 초안의 '약 25원' 삭제).
   photoDemo: {
     photos: 48, classes: 10, top1: 44, top3Pct: '100%',
     autoThreshold: '0.85', autoCount: 22, autoErrors: 0,
-    seconds: '약 40초', costPerPhoto: '약 25원', costPerPhotoEn: 'about KRW 25',
+    seconds: '44초', secondsEn: '44 seconds',
   },
 } as const;
 
@@ -84,6 +85,9 @@ const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
 // 자체 제작 시연 수치 문장(홈 칸·서비스 페이지·FAQ가 같은 값을 쓴다).
 const pd = proof.photoDemo;
 const pdTop1 = `${pct(pd.top1, pd.photos)}(${pd.top1}/${pd.photos})`;
+// AI 업무 자동화 월 관리(12-18 오너): 연동·자동화 복구 월 유지보수 플랜을 그대로 적용. AI API 사용료는 고객 명의 계정에서 고객이 AI 제공사에 직접 내고, 월 관리비에 들어가지 않는다.
+const autoPlanLine = '연동·자동화 복구의 월 유지보수 플랜을 그대로 적용합니다 — 월 30만 원(기본) · 월 60만 원(표준), 부가세 별도. 자동화 흐름 하나가 1개입니다.';
+const autoApiFee = 'AI API 사용료는 고객 명의 계정으로 고객이 AI 제공사에 직접 내며, 개발비와 월 관리비에 들어가지 않습니다.';
 const manCheon = (v: number) => `${Math.floor(v / 10000)}만 ${Math.floor((v % 10000) / 1000)}천`;
 const R = phpKr;
 const ov = R.overview;
@@ -418,8 +422,8 @@ export const content = {
       groups: [
         { key: 'maint', h: '유지보수', lead: '돌아가는 시스템을 넘겨받아 고치고, 매달 지킵니다.', price: '월 관리 월 30만 원부터 · 최소 3개월 · 부가세 별도', items: ['php', 'pipeline'] },
         { key: 'searchai', h: '검색·AI', lead: '못 찾는 검색과 엉뚱한 답을 같은 질문 세트로 재서 고칩니다.', price: '한국어 검색 개선 250만 원 · AI 검색 300만 원 · 모두 고정가 · 부가세 별도', items: ['search', 'aisearch'] },
-        // 12-18: 셋째 묶음 — 고치는 일이 아니라 새로 만드는 일. 가격 줄은 금액 없이(근거 있는 금액이 없음, TODO 대표 확인).
-        { key: 'automate', h: '새로 만드는 자동화', lead: '사람이 손으로 옮겨 적던 반복 업무를 AI가 정리하고, 확정은 담당자가 합니다.', price: '무료 진단 · 고객 샘플로 시연한 뒤 서면 견적', items: ['automation'] },
+        // 12-18: 셋째 묶음 — 고치는 일이 아니라 새로 만드는 일. 가격 줄: 진단 무료·구축 견적·월 관리는 연동 복구 월 플랜과 같은 값(12-18 오너).
+        { key: 'automate', h: '새로 만드는 자동화', lead: '사람이 손으로 옮겨 적던 반복 업무를 AI가 정리하고, 확정은 담당자가 합니다.', price: '무료 진단 · 시연 뒤 서면 견적 · 월 관리 월 30만 원부터 · 부가세 별도', items: ['automation'] },
       ],
       usesLabel: '이 시스템으로 하는 일',
       systems: [
@@ -1078,7 +1082,9 @@ export const content = {
       // 근거는 자체 제작 시연(proof.photoDemo) 하나 — 고객 사례처럼 쓰지 말 것. 첫 고객 사례가 생기면 heroProof에 한 줄 더한다.
       // AI 모델·도구 이름은 쓰지 않는다(12-10·12-17 오너 결정과 같은 규칙). '1인'·'팀' 표현 금지, 회사는 '시즐론'.
       // 가격: 근거 있는 금액이 없어 '무료 진단 · 업무 범위에 따라 견적'만. offer 키를 두지 않으므로 JSON-LD Offer도 나가지 않는다.
-      // TODO(대표 확인): 시연 버전·본 구축의 시작가를 넣을지, 시연 버전을 유료로 할지. 넣으면 price·priceTable·offer·홈 groups 가격 줄을 같이.
+      // 12-18 오너: 진단만 '무료', 시연 버전·본 구축은 '견적'(금액 없음). 이 서비스만 무료 진단인 것은 의도된 차이(PHP·연동 복구는 유료 진단 diag).
+      // 월 관리는 연동·자동화 복구 월 플랜 그대로(30/60만), AI API 사용료는 고객이 직접 지불·월 관리비 미포함(autoPlanLine·autoApiFee).
+      // 화면 가격이 '견적'뿐이라 offer 키(JSON-LD Offer)는 두지 않는다 — 월 플랜 가격의 Offer는 /services/data/ 쪽 몫.
       // 문의 topic은 'other'(백엔드 키) — contact.topicAliases.automation, 구분은 message의 [서비스] 줄.
       automation: {
         title: 'AI 업무 자동화',
@@ -1087,7 +1093,7 @@ export const content = {
         h1: 'AI 업무 자동화 — 옮겨 적는 일은 AI가, 확정은 담당자가',
         sub: '매일 메일 첨부를 열어 분류하고 엑셀 양식에 옮겨 붙이는 일을 자동화합니다. AI가 분류·정리 후보를 내고, 담당자는 검수만 합니다. 지금 쓰는 엑셀·문서 양식은 그대로 둡니다.',
         price: '무료 진단 · 업무 범위에 따라 견적',
-        priceNote: '지금 업무 흐름과 샘플 몇 건을 보고, 고객 샘플로 만든 시연 버전을 보신 뒤 서면 견적을 드립니다. 처리 건당 AI 비용도 함께 계산해 드립니다.',
+        priceNote: '새로 만드는 자동화는 무료 진단으로 시작합니다. 지금 업무 흐름과 샘플 몇 건을 보고, 고객 샘플로 만든 시연 버전을 보신 뒤 서면 견적을 드립니다. 처리 건당 AI 비용도 함께 계산해 드립니다 — AI API 사용료는 고객 명의 계정에서 AI 제공사에 직접 내시는 비용입니다.',
         priceLink: { href: '#price', label: '진행 단계와 비용 보기' },
         heroProof: [
           `자체 제작 시연(고객 사례 아님) — 건설 현장사진 ${pd.photos}장, 공종 ${pd.classes}개: 1순위 일치 ${pdTop1}, 정답이 상위 3개 후보 안 ${pd.top3Pct}, 신뢰도 ${pd.autoThreshold} 이상 자동 승인 ${pd.autoCount}장 중 오류 ${pd.autoErrors}건.`,
@@ -1110,9 +1116,8 @@ export const content = {
           { name: '1 — 무료 진단', text: '지금 업무가 어떻게 흘러가는지(어디로 들어오고, 누가 무엇을 보고, 어느 양식에 옮기는지)와 샘플 몇 건을 받아, 자동화할 부분과 사람이 계속 볼 부분을 나눕니다. 결과는 서면으로 드립니다.' },
           { name: '2 — 고객 샘플로 시연 버전', text: '받은 샘플로 실제 흐름을 돌립니다. 정확도(1순위 일치율, 정답이 상위 후보 안에 드는 비율, 자동 승인 구간의 오류)와 처리 건당 AI 비용을 재서 보여 드리고, 본 구축의 목표 정확도와 자동 승인 기준을 이 수치로 합의합니다.' },
           { name: '3 — 본 구축', text: '자료 수집(메일·폴더) → AI 분류·추출 → 담당자 검수 화면 → 기존 양식 출력까지 만들어 운영에 반영합니다. 검수에서 고친 내용은 누가 언제 무엇을 바꿨는지 이력으로 남습니다.' },
-          // TODO(대표 확인): 연동·자동화 복구의 월 플랜(월 30만/60만, 흐름 기본 5개·표준 15개)을 그대로 적용할지, AI API 사용료를 플랜에 넣을지. 지금은 금액 없이 '이어서 맡는다'만.
           { name: '4 — 월 관리', text: '원하시면 만든 자동화를 월 단위로 맡습니다 — 처리가 제때 돌았는지 모니터링, 멈추면 복구, 정확도 점검, 소규모 수정, 월간 작업 보고서.',
-            note: '기존 월 유지보수 플랜과 같은 틀로 이어집니다.', link: { label: '월 유지보수 플랜 보기', href: '/services/data/#plan' } },
+            note: `${autoPlanLine} ${autoApiFee}`, link: { label: '월 유지보수 플랜 보기', href: '/services/data/#plan' } },
         ],
         scopeH: '하는 것과 하지 않는 것',
         scopeDo: {
@@ -1140,7 +1145,7 @@ export const content = {
           '지금 쓰는 엑셀·문서 양식을 그대로 씁니다. 자동화를 양식에 맞추고, 업무를 자동화에 맞추게 하지 않습니다.',
           '자체 모델을 학습시키지 않고 검증된 AI API를 씁니다. 나중에 다른 API로 바꿀 수 있게 만듭니다.',
           '정확도는 착수 초기에 고객 샘플로 재고, 그 수치로 목표를 합의합니다.',
-          '처리 건당 AI 비용을 미리 계산해 견적과 함께 드립니다.',
+          '처리 건당 AI 비용을 미리 계산해 견적과 함께 드립니다. AI API 사용료는 고객 명의 계정에서 고객이 직접 냅니다.',
         ],
         // 자체 제작 시연(#demo) — Service.astro의 demo 블록. 수치는 proof.photoDemo에서만.
         demo: {
@@ -1154,10 +1159,9 @@ export const content = {
             { v: pdTop1, note: '1순위 후보가 정답과 일치' },
             { v: pd.top3Pct, note: '정답이 상위 3개 후보 안에 있음' },
             { v: `${pd.autoCount}장 중 오류 ${pd.autoErrors}건`, note: `신뢰도 ${pd.autoThreshold} 이상 자동 승인 — 나머지 ${pd.photos - pd.autoCount}장은 검수로` },
-            { v: pd.seconds, note: `${pd.photos}장 처리 시간` },
-            { v: pd.costPerPhoto, note: '사진 1장당 AI 비용' },
+            { v: pd.seconds, note: `${pd.photos}장 처리 시간 — 첫 사진 저장부터 AI 분류 완료까지` },
           ],
-          basis: `샘플 ${pd.photos}장의 작은 시연이라, 고객 자료에서는 결과가 다를 수 있습니다. 그래서 본 구축 전에 고객 샘플로 다시 잽니다.`,
+          basis: `샘플 ${pd.photos}장의 작은 시연이라, 고객 자료에서는 결과가 다를 수 있습니다. 그래서 본 구축 전에 고객 샘플로 다시 잽니다. 사진 1장당 AI 비용은 이 시연에서 재지 않았습니다 — 고객 샘플로 만드는 시연 버전에서 재서 견적과 함께 드립니다.`,
           video: demoVideo,
         },
         deliverH: '결과물',
@@ -1177,22 +1181,21 @@ export const content = {
             ['진단', '무료', '샘플을 받은 뒤', '지금 업무 흐름과 샘플 몇 건을 보고, 자동화할 부분과 사람이 볼 부분을 나눠 서면으로 드립니다.'],
             ['시연 버전', '견적', '진단 때 안내', '고객 샘플로 실제 흐름을 돌려 정확도와 처리 건당 AI 비용을 잽니다. 이 수치로 목표 정확도와 자동 승인 기준을 합의합니다.'],
             ['본 구축', '견적', '시연 뒤 확정', '자료 수집 → AI 분류·추출 → 검수 화면 → 기존 양식 출력, 운영 반영, 인수인계 문서.'],
-            ['월 관리', '견적', '매달', '모니터링, 멈추면 복구, 정확도 점검, 소규모 수정, 월간 작업 보고서.'],
+            ['월 관리', '월 30만 원 / 60만 원', '매달', '연동·자동화 복구의 월 유지보수 플랜 그대로 — 모니터링, 멈추면 복구, 정확도 점검, 소규모 수정(기본 월 2시간, 표준 월 6시간), 월간 작업 보고서. 자동화 흐름 기본 5개, 표준 15개까지. AI API 사용료는 들어가지 않습니다.'],
           ],
           notes: [
             '견적은 진단 뒤 서면으로 드립니다. 시연 결과를 보고 본 구축으로 갈지는 고객이 정합니다.',
-            // TODO(대표 확인): AI API 사용료를 고객 명의 계정에서 직접 결제하게 할지, 시즐론이 실비로 받을지.
-            '처리 건당 AI 비용(AI API 사용료)은 개발비와 따로, 시연에서 잰 값으로 계산해 적습니다.',
+            `처리 건당 AI 비용은 시연에서 잰 값으로 계산해 견적에 따로 적습니다. ${autoApiFee}`,
           ],
         },
         faqH: '자주 묻는 것',
         faq: [
           { q: 'AI가 틀리면요?', a: '그래서 확정은 담당자가 합니다. AI는 후보와 신뢰도를 내고, 신뢰도가 낮은 건은 검수로 보냅니다. 자동 승인은 시연에서 잰 결과를 보고 고객과 합의한 신뢰도 구간에만 켭니다. 검수에서 고친 내용은 이력으로 남습니다.' },
           { q: '정확도는 얼마나 나오나요?', a: `업무와 자료에 따라 다릅니다. 그래서 착수 초기에 고객 샘플로 재서 보여 드리고, 그 수치로 목표를 합의합니다. 참고로 자체 제작 시연(현장사진 ${pd.photos}장, 공종 ${pd.classes}개)에서는 1순위 일치 ${pdTop1}였습니다.` },
-          { q: 'AI 비용은 얼마나 드나요?', a: `자료 종류와 양에 따라 다릅니다. 시연 버전에서 건당 비용을 재고, 예상 월 처리량을 곱한 비용을 견적과 함께 드립니다. 자체 제작 시연에서는 사진 1장당 ${pd.costPerPhoto}이었습니다.` },
+          { q: 'AI 비용은 얼마나 드나요?', a: `자료 종류와 양에 따라 다릅니다. 시연 버전에서 건당 비용을 재고, 예상 월 처리량을 곱한 비용을 견적과 함께 드립니다. AI API 사용료는 고객 명의 계정으로 고객이 AI 제공사에 직접 내며, 시즐론의 개발비·월 관리비에 들어가지 않습니다.` },
           { q: '어떤 AI를 쓰나요?', a: '자체 모델을 학습시키지 않고 검증된 AI API를 씁니다. 어느 API를 쓸지는 시연에서 정확도와 비용을 보고 정하고, 나중에 다른 API로 바꿀 수 있게 만듭니다.' },
-          // TODO(대표 확인): 자료 처리 경로 문구. /how-we-work/ 'AI 사용 원칙'(학습에 쓰이지 않는 설정)과 맞춘 것 — 이 서비스는 처리 자체가 AI API로 자료를 보내는 일이라 따로 밝힌다.
-          { q: '자료가 외부로 나가나요?', a: '분류·추출을 위해 자료는 AI API로 보내집니다. 입력한 내용이 모델 학습에 쓰이지 않는 조건의 API만 씁니다. 자동화 프로그램은 고객 서버나 고객 명의 클라우드 계정에서 돌리는 것이 기본이고, AI API 계정과 키도 고객 명의로 둡니다. 외부로 보낼 수 없는 자료가 있으면 진단 때 알려 주세요. 그 부분은 범위에서 빼거나 방법을 다시 협의합니다.' },
+          // 자료 처리 경로 — /how-we-work/ 'AI 사용 원칙'의 AI 업무 자동화 줄과 같은 내용(12-18 오너).
+          { q: '자료가 외부로 나가나요?', a: '분류·추출을 위해 자료는 AI API로 보내집니다. 입력한 내용이 모델 학습에 쓰이지 않는 조건의 API만 씁니다. 자동화 프로그램은 고객 서버나 고객 명의 클라우드 계정에서 돌리는 것이 기본이고, AI API 계정과 키도 고객 명의로 두고, 사용료는 그 계정에서 고객이 직접 냅니다. 외부로 보낼 수 없는 자료가 있으면 진단 때 알려 주세요. 그 부분은 범위에서 빼거나 방법을 다시 협의합니다.' },
           { q: '지금 쓰는 엑셀 양식을 바꿔야 하나요?', a: '아닙니다. 지금 쓰는 양식 파일을 받아 그 칸에 그대로 채웁니다.' },
           { q: '이미 만든 자동화가 있는데 멈췄어요.', a: '그건 연동·자동화 복구에서 봅니다. 어디서 도는지부터 찾아 고칩니다.' },
         ],
@@ -1413,7 +1416,7 @@ export const content = {
       description: '대표가 처음부터 끝까지 직접 수행합니다. 코드·계정은 고객 소유로, 인수인계 문서와 30일 무상 수정은 기본입니다.',
       eyebrow: '회사 · 일하는 방식',
       h1: '대표가 직접 하고, 코드와 권한과 기록은 고객에게 남깁니다',
-      lede: '연락이 끊기면 어떻게 되는지, 품질은 누가 확인하는지, 지금 어디까지 왔는지, 문제가 생기면 누가 고치는지 — 맡기기 전에 드는 걱정에 약속 대신 일하는 방식으로 답합니다. PHP 유지보수, 연동·자동화 복구, 한국어 검색 개선, AI 검색 작업에 모두 같은 방식이 적용됩니다.',
+      lede: '연락이 끊기면 어떻게 되는지, 품질은 누가 확인하는지, 지금 어디까지 왔는지, 문제가 생기면 누가 고치는지 — 맡기기 전에 드는 걱정에 약속 대신 일하는 방식으로 답합니다. PHP 유지보수, 연동·자동화 복구, 한국어 검색 개선, AI 검색, AI 업무 자동화 작업에 모두 같은 방식이 적용됩니다.',
       sections: [
         { id: 'who', h: '누가 하나', p: [
           '견적을 내는 사람과 코드를 쓰는 사람이 같습니다. 진단부터 수정, 운영 반영, 인수인계 문서까지 대표가 처음부터 끝까지 직접 수행합니다.',
@@ -1447,6 +1450,8 @@ export const content = {
           'AI 도구는 입력한 내용이 모델 학습에 쓰이지 않는 설정으로 씁니다.',
           // 12-17 오너: 검색 두 페이지의 '반출하지 않음' 약속과 맞춘다.
           '한국어 검색 개선과 AI 검색 작업에서는 고객의 문서와 로그를 외부 AI 도구에 넣지 않습니다.',
+          // 12-18 오너: AI 업무 자동화는 설계상 고객 자료를 AI API로 보낸다 — 위 검색 두 서비스의 약속과 범위가 다르다는 것을 밝힌다.
+          'AI 업무 자동화는 분류·추출 자체가 AI가 하는 일이라, 설계상 고객 자료를 외부 AI API로 보냅니다. 입력한 내용을 모델 학습에 쓰지 않는다고 약관에 정한 API만 쓰고, AI API 계정과 키는 고객 명의로 둡니다. 보낼 수 없는 자료는 진단 때 범위에서 뺍니다.',
           '서버 접속 정보와 API 키는 계약 뒤 안전한 경로로 받고, 인수인계 문서와 작업 기록에는 키 값을 적지 않습니다.',
           '사내 규정이나 고객과의 계약 때문에 외부 AI 도구를 쓰기 어려우면 계약 전에 알려 주세요. 범위와 일정을 다시 협의합니다. NDA도 맺을 수 있습니다.',
         ] },
@@ -1459,6 +1464,7 @@ export const content = {
           '계약 상대는 법인 주식회사 시즐론이고, 세금계산서를 발행합니다.',
           `PHP 유지보수와 연동·자동화 복구는 진단(${diag.price} · ${diag.days})부터 합니다. 진단 결과로 단계별 견적을 드리고, 단계마다 계속할지는 고객이 정합니다. ${diag.credit}`,
           '한국어 검색 개선과 AI 검색은 진단과 개선 두 단계로 나뉜 고정가입니다. 가격과 청구 조건은 각 서비스 페이지에 있습니다.',
+          'AI 업무 자동화는 무료 진단으로 시작하고, 고객 샘플로 만든 시연 버전을 보신 뒤 본 구축을 서면으로 견적합니다. AI API 사용료는 고객 명의 계정에서 고객이 직접 냅니다.',
           '고정가 프로젝트와 월 관리 외에 기간제 계약과 주 1일 자문도 가능합니다.',
         ] },
       ],
@@ -1468,6 +1474,7 @@ export const content = {
         { label: '연동·자동화 복구 — 진행', href: '/services/data/#how' },
         { label: '한국어 검색 개선', href: '/services/search/' },
         { label: 'AI 검색(RAG)', href: '/services/ai-search/' },
+        { label: 'AI 업무 자동화 — 진행 단계와 비용', href: '/services/ai-automation/#price' },
       ],
       cta: '사이트 주소와 지금 불편한 점을 보내 주시면 어디서부터 시작할지 말씀드립니다.',
       ctaLabel: '무료 진단 문의',
@@ -1826,7 +1833,7 @@ export const content = {
         },
         {
           group: 'automate', h: 'AI workflow automation, with a person signing off',
-          p: `If someone on your staff opens email attachments every day, sorts them and pastes the results into a spreadsheet template (site photo logs, receipts and expense evidence, inbound email triage, document summaries), I automate it. The AI proposes candidates with a confidence score and a person confirms; only high-confidence items are auto-approved and the rest go to review. Your existing Excel and document templates stay exactly as they are. No custom model training: proven AI APIs that can be swapped later. Accuracy is measured on your own samples at the start and the target is agreed from those numbers, and the AI cost per item is calculated up front. In a demo I built myself (not a client project) that sorts construction site photos by trade into a photo log: the top candidate was right for ${pd.top1} of ${pd.photos} photos (${pct(pd.top1, pd.photos)}), the right trade was in the top three for all of them, and the ${pd.autoCount} photos auto-approved at confidence ${pd.autoThreshold} or above had ${pd.autoErrors} errors. ${pd.photos} photos took about 40 seconds, at ${pd.costPerPhotoEn} per photo in AI cost.`,
+          p: `If someone on your staff opens email attachments every day, sorts them and pastes the results into a spreadsheet template (site photo logs, receipts and expense evidence, inbound email triage, document summaries), I automate it. The AI proposes candidates with a confidence score and a person confirms; only high-confidence items are auto-approved and the rest go to review. Your existing Excel and document templates stay exactly as they are. No custom model training: proven AI APIs that can be swapped later. Accuracy is measured on your own samples at the start and the target is agreed from those numbers, and the AI cost per item is calculated up front. In a demo I built myself (not a client project) that sorts construction site photos by trade into a photo log: the top candidate was right for ${pd.top1} of ${pd.photos} photos (${pct(pd.top1, pd.photos)}), the right trade was in the top three for all of them, and the ${pd.autoCount} photos auto-approved at confidence ${pd.autoThreshold} or above had ${pd.autoErrors} errors. ${pd.photos} photos took ${pd.secondsEn} from the first photo saved to the last one classified. AI API usage is billed to your own account by the AI provider, separate from my fees.`,
         },
       ],
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
