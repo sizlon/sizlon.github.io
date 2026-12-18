@@ -34,7 +34,7 @@ from an HTML mock with Noto Sans CJK KR); `og-v10.png` kept for rollback.
 AI search over internal documents (RAG), the extension of Korean search; it may say "AI" (the ban is
 on the `/services/search` body only). The shared chrome labels it 'AI 검색' (nav: 'AI 검색(RAG)') — same-day
 follow-up owner decision: header/footer labels are exempt from the search-page ban (a first pass used
-'사내 문서 검색' to keep "AI" off that page entirely). Header is now six links. Unknown prices/terms are `{{TODO: …}}` placeholders;
+'사내 문서 검색' to keep "AI" off that page entirely). Header is now six links. (Merged into `/services/search/#rag` on 2026-12-18 — see below.) Unknown prices/terms are `{{TODO: …}}` placeholders;
 `scripts/check-dist-todo.mjs` (part of `npm run build`) warns locally and **fails the build in GitHub
 Actions**, so `main` cannot deploy with one left. /about and /en/ state the working method: AI tools,
 every change checked with tests and metrics, approved by the founder.
@@ -44,7 +44,7 @@ contract-ready 측정 조건/청구 조건 (+10%p on 100 failing questions, cont
 FAQ answer is copied into contracts verbatim, so change both together. The tokenizer experiment is
 introduced as a *method-validation* experiment, never as a RAG case, and its P@10 is labelled as a
 different metric. No unmeasured "대부분/usually" claims. Service pages carry `methodNote` under 진행
-(php, data, search, aisearch — never rtm/miriboa, which have no human review; search used a version without "AI" until the 2026-12-18 lift). Korean
+(php, data, search — never rtm/miriboa, which have no human review; search used a version without "AI" until the 2026-12-18 lift). Korean
 particles attach to Latin/digits with no space ("RAG를", "P@10이", "7.0~7.3용"); amounts are written "N만 원".
 
 **2026-12-10 owner decision (home on two axes):** the home page reads as the whole company, not a PHP shop.
@@ -52,11 +52,11 @@ Hero lede names all four (PHP first, so the core subscription stays visible); a 
 (`home.proofs`: since 2004 · 7,000 outlets/200K a day at 전 코리아뉴스와이어 · P@10 experiment) sits under
 the hero; the main CTA is a neutral free diagnosis to `/contact/#form` (the form's service select is
 `required`); the checklist is five items, one each for PHP, data jobs, departed developer, site search, AI/RAG;
-services are grouped by `home.groups` — 유지보수 (php, pipeline) and 검색·AI (search, aisearch), each with
+services are grouped by `home.groups` — 유지보수 (php, pipeline) and 검색·AI (search), each with
 one price line taken from the service pages (this lifts the 10-07 no-prices rule for those lines). Card ids
 (`#php`, `#pipeline`, `#search`, `#aisearch`) stay for old links. `/en/` mirrors it with `doGroups`
 (Keep it running / Search & AI search). The org JSON-LD description (Base.astro) was rewritten to the same
-scope — it had still carried the September audit framing. Both guarantee FAQs (search, aisearch) name the
+scope — it had still carried the September audit framing. The guarantee FAQ names the
 measurer: Sizlon measures and hands over the question set, the measurement tool as an executable plus
 settings (not source), and the per-question results.
 
@@ -98,7 +98,7 @@ monthly report on care plans) · AI 사용 원칙 · 무상 수정 30일 (defect
 features, customer-side environment changes, third-party outages) · 계약·정산 (법인 주식회사 시즐론, 세금계산서, `diag` first
 then staged quotes). Shared constants in `content.ts` keep it in step with the service pages: `methodLine`, `firstResponse`
 (the monthly-plan first-response sentence — quote it, never write new response times), `diag`, `warrantyLine`,
-`howWeWorkLink`. The four lead services (php, data, search, aisearch) render `methodLink` ('일하는 방식 →') next to
+`howWeWorkLink`. The lead services (php, data, search) render `methodLink` ('일하는 방식 →') next to
 `methodNote` and `warrantyLine` under it; rtm and miriboa get neither. Linked from the footer 회사 column and `/about/`;
 **not** from the header (stays six links). `/en/` carries a short block (`page.termsH/terms`: ownership, handover, AI policy,
 30-day fix warranty) — no separate English page. **Never write on this page or elsewhere:** '1인', '팀'/'저희 개발팀' for
@@ -108,6 +108,18 @@ Claude Code was turned down on 12-17) — states the no-training setting, and sa
 documents and logs are not put into external AI tools (this keeps the "not taken out" promises on those two pages true). The
 ownership section names its exceptions (recurring collection run on Sizlon's side: servers/proxies at cost, migration quoted;
 the search measurement tool is handed over as an executable plus settings).
+
+**2026-12-18 owner decision (one search service):** '사이트 검색 개선' and 'AI 검색(RAG)' are one service,
+**'검색 개선'** (`services.search`, `/services/search/`), with two branches shown as cards under the hero —
+사이트·쇼핑몰 검색 `#site` (250만 · 2주, 100만 + 150만) and 사내 문서 AI 검색(RAG) `#rag` (300만 · 3주, 100만 + 200만).
+Process, guarantee, deliverables, scope, FAQ and 'RAG를 만드는 개발사와 일할 때' appear once; only duration, the
+unbilled stage amount and the re-measurement environment are written per branch. Both free scans stay (`#scan`,
+`#scan-rag`). There is one guarantee FAQ now — it is copied into contracts verbatim and must match kodict
+`search-quality-framework.md` §5.1. `/services/ai-search/` is a `RedirectStub` to `/services/search/#rag` (sitemap-excluded,
+no noindex). Header services are four (PHP 유지보수 · 연동·자동화 복구 · 검색 개선 · AI 자동화), six links with 블로그·회사.
+The contact form has one search option ('검색 개선(사이트 검색·사내 문서 AI 검색)', topic `search`); old
+`?service=aisearch` links select it through `contact.serviceParamAliases`. The home page has one 검색 개선 card;
+the old `#aisearch` anchor is kept inside it (`alias`).
 
 **What it sells (v4 reframe 2026-09-11, plan at
 `~/Projects/docs/plans/sizlon-site-restructure-plan-v4.md`; v3 of 2026-09-05 underneath):**
@@ -176,7 +188,7 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   the `proof.rtmEffort` / `services.rtm.effort*` data stays but nothing renders it now.)
 - **Forbidden words**: on `/services/search` — "LLM", "결정론적" (buyers'
   language only) — **in that page's own copy**. "AI" was on this list until 2026-12-18, when the
-  owner lifted it (the page now points RAG readers to "AI 검색" and uses the full `methodLine`). Site-wide —
+  owner lifted it (the page now carries the RAG branch itself and uses the full `methodLine`). Site-wide —
   "크롤러 플랫폼", "에디션", "셀프호스팅/매니지드", "외주 없이" (the last one was
   removed 2026-08-06 because it reads as a ban on partners; say "대표가 직접 수행").
   Scope of the "크롤러 플랫폼" ban (clarified 2026-09-06): *selling it as a product*
@@ -228,7 +240,7 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   `content.ko.services.*.offer` (keep them equal to the displayed `price` line).
   A service with no `offer` key emits `Service` only — the data-feed page since
   2026-10-07, when its prices left the page.
-- **OG image is `public/og-v14.png` since 2026-12-18 (source mock: `scripts/og/og-v14.html`, render command in its first line — Chrome headless 1200×630, Noto Sans CJK KR; footer line 'PHP·자동화 유지보수 · 사이트 검색 · AI 검색', the only change from `og-v13.png` of 2026-12-10, which had '한국어 검색' and is kept for rollback; `og-v12.png` 2026-12-07, v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
+- **OG image is `public/og-v15.png` since 2026-12-18 (source mock: `scripts/og/og-v15.html`, render command in its first line — Chrome headless 1200×630, Noto Sans CJK KR; footer line 'PHP·자동화 유지보수 · 검색 개선', the only change from `og-v14.png` ('사이트 검색 · AI 검색'), which with `og-v13.png` ('한국어 검색', 2026-12-10) is kept for rollback; `og-v12.png` 2026-12-07, v11 lived one hour; was `og-v10.png`)** (path in `OG_IMAGE_PATH`, `src/config/site.ts`; blog posts also put it in their
   JSON-LD `image` and pass their title as `og:image:alt`, plus `og:type=article` with published/modified times
   from frontmatter `date` and `lastmod.ts`, 2026-10-07) (1200×630, Korean hero line "검색 시스템을 고칩니다. …", 2026-10-07; rendered with
   `google-chrome --headless --window-size=1200,630 --screenshot` from an HTML mock, Noto Sans CJK KR;
@@ -347,9 +359,8 @@ select order). Adding a key means adding it to the backend table too — `tests/
 checks this repo's keys against it. Since 2026-12-10 the form also asks for site URL, symptom, repo access and urgency; those are not
 sent as fields (the backend ignores unknown ones) but as labelled lines at the top of `message` —
 `[서비스] [사이트] [저장소] [긴급도] [전화]` one per line, then `[증상]` and `[내용]` blocks (labels in
-`contact.msgTags`; change a label and any parser reading the mail changes with it). The AI search
-option has no backend key yet: `contact.topicAliases.aisearch` sends topic `search` and the
-`[서비스]` line tells them apart. The form
+`contact.msgTags`; change a label and any parser reading the mail changes with it). Since 2026-12-18 there is
+no separate AI search option; `?service=aisearch` maps to `search` through `contact.serviceParamAliases`. The form
 prefixes the message with `[서비스] …` and `[전화] …` itself, so a topic is
 never silently lost even if the backend table lags. Never remove keys from the
 backend table — miriboa-site posts to the same endpoint.
