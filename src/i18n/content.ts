@@ -20,7 +20,7 @@ const proof = {
   // 12-18(T3): '자동 복구' 삭제 — 아래 '정기 수집을 돌리는 시스템'(실패 격리 → 규칙 수정 → 재처리)과 같은 뜻으로.
   tool: 'API가 있으면 API로, 없으면 자체 크롤러로 수집합니다. 대상 사이트가 바뀌면 멈추지 않고 실패를 격리해 알리고, 규칙을 고친 뒤 빠진 기간을 다시 채웁니다.',
   // 2026-11-09 오너 진술: 이전 회사에서 약 15년 개발자(기획·제작·수정·유지보수 전담), PHP 직접 작성. /services/php 전용.
-  phpCareer: '대표가 2004년부터 회사에서 PHP 서비스를 만들고 넘겨받고 고쳐 왔고, 공식 지원이 끝난 PHP 7.0~7.3용 보안 패치를 직접 만들고 있습니다.',
+  phpCareer: '대표가 2004년부터 회사에서 PHP 서비스를 만들고 넘겨받고 고쳐 왔습니다. 공식 지원이 끝난 PHP 버전을 쓰는 사이트에는 주요 보안 취약점 대응 패치를 적용합니다.',
   // 수집 시스템 자동 테스트 수 — sizlon-platform app·tests의 test_ 함수 수(2026-09-11 집계). 재집계는 docs/tools/asset-check.sh.
   crawlerTests: '자동 테스트 2,411건(2026-09-11, 테스트 함수 수 집계)',
   // 평가 문턱(정본 miriboa/docs/VERIFY_POSITIONING.md, 미리보아 첫 화면과 같은 값) — /services/miriboa 전용.
@@ -456,7 +456,7 @@ export const content = {
           // 12-10 오너: 홈에도 월 관리 플랜(포함 항목·시작가·계약 단위). 10-07 '홈 가격 없음'을 이 칸만 푼다.
           plan: { label: '월 관리 플랜', items: '모니터링 · 장애 대응 · 보안 패치 · 소규모 수정 · 월간 작업 보고서', price: '월 30만 원부터 · 부가세 별도', unit: '최소 3개월 · 이후 월 단위 자동 연장', href: '/services/php/#plan' },
           facts: [
-            { v: 'PHP 7.0~7.3 보안 패치', note: '공식 지원이 끝난 버전용 패치를 직접 만들고 있음' },
+            { v: '지원 끝난 PHP 보안 대응', note: '버전을 올리기 어려운 사이트에 주요 보안 취약점 대응 패치 적용' },
           ],
           uses: [],
         },
@@ -959,7 +959,7 @@ export const content = {
           { name: '1 — 진단·넘겨받기', text: '서버 접속 정보를 계약 뒤 안전한 경로로 받고, 코드와 DB를 먼저 백업합니다. 실행·배포 방법과 구조, PHP 버전 호환성, 보안 상태를 파악해 인수인계 문서와 문제 목록, 단계별 견적으로 드립니다.' },
           { name: '2 — 수정·기능 추가', text: '깨진 기능 수정이나 작은 기능 추가를 맡습니다. 가능하면 복사본에서 먼저 확인한 뒤 반영하고, 바꾼 것과 되돌리는 방법을 기록으로 남깁니다.' },
           { name: '3 — 월 관리', text: '모니터링과 장애 대응, 보안 패치, 백업 확인, 월 정해진 시간 안의 소규모 수정을 맡습니다. 매달 월간 작업 보고서를 드립니다.' },
-          { name: '4 — 필요할 때: 업그레이드·현대화', text: '스테이징 복사본에서 PHP 8.x로 올리고, 핵심 화면·기능을 옛 버전과 나란히 비교한 뒤 반영합니다. 그다음 오래된 jQuery 화면 코드를 정리하고, 자주 고치는 부분부터 구조를 바꿉니다. 한 번에 다시 만들지 않고 조금씩 바꿉니다. 프레임워크 때문에 버전을 못 올리면 지원 종료 버전용 보안 패치와 완화 조치로 막습니다.' },
+          { name: '4 — 필요할 때: 업그레이드·현대화', text: '스테이징 복사본에서 PHP 8.x로 올리고, 핵심 화면·기능을 옛 버전과 나란히 비교한 뒤 반영합니다. 그다음 오래된 jQuery 화면 코드를 정리하고, 자주 고치는 부분부터 구조를 바꿉니다. 한 번에 다시 만들지 않고 조금씩 바꿉니다. 프레임워크 때문에 버전을 못 올리면 주요 보안 취약점 대응 패치 적용과 완화 조치로 막습니다.' },
         ],
         scopeH: '하는 것과 하지 않는 것',
         scopeDo: {
@@ -967,7 +967,7 @@ export const content = {
           groups: [
             { label: '진단·넘겨받기·수정', items: ['문서 없는 코드 파악, 실행·배포 방법 정리', '깨진 기능 수정, 작은 기능 추가', '바꾼 것과 되돌리는 방법 기록', '추가 작업(별도 견적): DB에 쌓인 문의·후기·주문 메모를 AI로 유형별로 나눠 관리자 화면에 붙이기 — 이름·전화번호 같은 개인정보는 가리거나 뺀 뒤 AI에 넣습니다'] },
             { label: '월 관리', items: ['모니터링, 장애 대응', '보안 패치, 백업 확인', '월 정해진 시간 안의 소규모 수정', '월간 작업 보고서'] },
-            { label: '업그레이드·현대화', items: ['PHP 8.x 호환성 진단, 스테이징 업그레이드, 비교 테스트, 반영', '오래된 jQuery·플러그인 정리, 단순한 코드는 표준 자바스크립트로', '자주 고치는 부분부터 단계적 구조 개선(Laravel 등)', '버전을 못 올리는 사이트의 완화 조치와 지원 종료 버전용 보안 패치'] },
+            { label: '업그레이드·현대화', items: ['PHP 8.x 호환성 진단, 스테이징 업그레이드, 비교 테스트, 반영', '오래된 jQuery·플러그인 정리, 단순한 코드는 표준 자바스크립트로', '자주 고치는 부분부터 단계적 구조 개선(Laravel 등)', '버전을 못 올리는 사이트의 완화 조치와 주요 보안 취약점 대응 패치 적용'] },
           ],
         },
         scopeDont: {
@@ -1007,8 +1007,7 @@ export const content = {
           ],
         },
         heroProof: [proof.phpCareer],
-        // 12-08 오너 결정: 저장소를 sizlon 조직으로 옮긴 뒤 공개 저장소 링크(공개 작업 /work/#php-eol-backports와 같은 저장소).
-        heroProofLink: { label: '공개 저장소 github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' },
+        // 12-19 대표 결정: php-eol-backports 저장소 링크 삭제(보안 문구 수위 낮춤). 저장소는 /work/에만 사실대로 둔다.
         // 12-13 공개 리포트 진입 링크(오너 검토). 헤더·홈에는 걸지 않는다.
         reportLink: { label: '국내 웹사이트 PHP 현황 리포트 (2026년 12월)', href: '/reports/php-kr-2026-12/' },
         faqH: '자주 묻는 것',
@@ -1020,7 +1019,7 @@ export const content = {
           { q: '작업 중에 사이트가 멈추나요?', a: '가능하면 복사본에서 먼저 확인하고, 운영 반영은 미리 협의한 시간에 합니다. 반영 전에 원래대로 되돌리는 방법을 준비합니다.' },
           { q: '서버 접속 권한이 꼭 필요한가요?', a: '코드만 받아도 파악과 진단은 일부 가능합니다. 수정 반영·패치·업그레이드에는 접속 권한이 필요합니다.' },
           { q: '백업은 따로 해야 하나요?', a: '작업 전에 저희도 백업을 뜨지만, 고객 쪽 백업도 따로 두시길 권합니다.' },
-          { q: '버전을 올릴 수 없으면 어떻게 하나요?', a: '올릴 수 있으면 업그레이드가 근본 해결입니다. 프레임워크나 솔루션 때문에 당장 못 올리면 지원 종료 버전용 보안 패치와 완화 조치로 시간을 법니다. 진단에서 같이 정합니다.' },
+          { q: '버전을 올릴 수 없으면 어떻게 하나요?', a: '올릴 수 있으면 업그레이드가 근본 해결입니다. 프레임워크나 솔루션 때문에 당장 못 올리면 주요 보안 취약점 대응 패치 적용과 완화 조치로 시간을 법니다. 진단에서 같이 정합니다.' },
           { q: '이미 해킹된 것 같습니다.', a: '사고 조사와 복구는 가격표 밖의 일입니다. 전화로 상황을 알려 주시면 범위를 따로 정합니다.' },
         ],
         cta: '사이트 주소와 지금 불편한 점을 알려 주시면 어디서부터 시작할지 바로 말씀드립니다.',
@@ -1327,7 +1326,7 @@ export const content = {
       lede: '시즐론은 서울 용산의 소프트웨어 회사입니다. 만든 사람이 떠난 뒤에도 계속 돌아가야 하는 시스템 — PHP 사이트, 멈춘 연동·자동화, 사이트 검색과 사내 문서 AI 검색 — 을 넘겨받아 고치고, 업그레이드하고, 매달 관리합니다. 처음부터 다시 만들자고 하지 않습니다. 고객 시스템에 들어가는 모든 변경은 대표가 직접 검수·승인합니다.',
       sections: [
         { h: '무엇을 하는가 (시즐론, 2026.4~)', p: [
-          '첫째는 PHP 유지보수입니다. 문서도 Git도 없이 남겨진 PHP 사이트를 넘겨받아 구조를 문서로 남기고, 깨진 기능을 고치고, 구버전 PHP를 8.x로 올리고, 오래된 코드는 한 번에 갈아엎지 않고 조금씩 현대화합니다. 올릴 수 없는 사이트에는 지원이 끝난 PHP용 보안 패치로 시간을 법니다.',
+          '첫째는 PHP 유지보수입니다. 문서도 Git도 없이 남겨진 PHP 사이트를 넘겨받아 구조를 문서로 남기고, 깨진 기능을 고치고, 구버전 PHP를 8.x로 올리고, 오래된 코드는 한 번에 갈아엎지 않고 조금씩 현대화합니다. 올릴 수 없는 사이트에는 주요 보안 취약점 대응 패치를 적용해 시간을 법니다.',
           '둘째는 연동·자동화 복구입니다. 쇼핑몰·ERP·구글 시트·카카오 알림톡 사이 API 연동이나 언제부턴가 조용히 멈춘 크롤러, cron 작업, 데이터 파이프라인을 — 누가 어떤 방식으로 만들었든 — 어디서 도는지부터 찾아 되살리고, 정기 수집이 필요하면 자체 크롤러로 받아 매일 갱신합니다. 사이트가 바뀌면 멈추지 않고 실패를 알리고, 규칙을 고친 뒤 빠진 기간을 다시 채웁니다.',
           '셋째는 검색 개선입니다. 고객이 운영하는 Elasticsearch·OpenSearch 사이트·쇼핑몰 검색과, 사내 문서로 만든 AI 검색(RAG)이 못 찾는 이유를 형태소 분석·사용자 사전·동의어·검색 설정에서 찾아 실패한 검색어·질문으로 재고, 고친 뒤 전후를 숫자로 넘깁니다. AI 챗봇이 엉뚱한 답을 하면 답을 만들기 전 단계인 문서 검색부터 봅니다.',
           // 12-18 정합성(T10): 넷째·다섯째(12-18 검색 둘을 합쳐 넷째가 AI 업무 자동화) — 각 서비스 페이지 첫 문단을 줄인 것.
@@ -1440,7 +1439,7 @@ export const content = {
     },
 
     // ── 대표 소개 (/founder, 2026-09-06) — 이름 검색에 걸리는 페이지. 회사 소개와 분리.
-    //    출처는 이력서(2026-09-03 판)와 오너 진술(PHP 2004~, EOL PHP 보안 패치 = proof.phpCareer)만.
+    //    출처는 이력서(2026-09-03 판)와 오너 진술(PHP 2004~, EOL PHP 사이트 보안 취약점 대응 = proof.phpCareer; 12-19 '패치 직접 제작' 표현 낮춤)만.
     //    개인 연락처·월 단위 재직기간·입학연도는 쓰지 않는다.
     //    12-07 오너: 포지셔닝 전환(오래된 운영 시스템 복구)에 맞춰 PHP 유지보수 → 운영 → 자동화·수집 → 검색 순서로.
     //    전 직장 서비스명(미디어비)은 이 페이지에 쓰지 않는다(10월 오너 진술).
@@ -1455,7 +1454,7 @@ export const content = {
           h: '경력',
           p: [],
           list: [
-            '시즐론 대표 (2026~) — PHP 유지보수(인수인계·수정·업그레이드·보안·월 관리) · 연동·자동화 복구 · 검색 개선(사이트 검색·사내 문서 AI 검색) · AI 업무 자동화. 공식 지원이 끝난 PHP 7.0~7.3용 보안 패치를 직접 만들고, 나라장터 개찰 데이터 파이프라인을 만들어 운영',
+            '시즐론 대표 (2026~) — PHP 유지보수(인수인계·수정·업그레이드·보안·월 관리) · 연동·자동화 복구 · 검색 개선(사이트 검색·사내 문서 AI 검색) · AI 업무 자동화. 버전을 올리기 어려운 PHP 사이트에 주요 보안 취약점 대응 패치를 적용하고, 나라장터 개찰 데이터 파이프라인을 만들어 운영',
             '코리아뉴스와이어 수석 엔지니어 (2013~2025) — 언론 기사를 수집(Python·Scrapy·Playwright)·정제·마이닝·색인하는 시스템과, 그 데이터로 기자별 담당 분야를 찾아 보도자료를 맞춤 발송하는 시스템을 구축·운영',
             '위키넷 웹개발 팀장 (2011~2013) — 비즈니스 SNS 링크나우 개발·운영, Sphinx 검색 인덱싱 튜닝',
             'u-헬스케어 제품 기획 (2008~2010) — 체외진단기기와 키오스크를 연결한 시스템의 제품 기획',
@@ -1469,7 +1468,7 @@ export const content = {
           list: [
             '절차형 코드부터 객체지향·프레임워크 기반 코드까지 다루는 PHP',
             '문서·주석 없이 남겨진 코드를 읽고 구조를 파악해 넘겨받기',
-            '공식 지원이 끝난 PHP 7.0~7.3용 보안 패치 직접 제작',
+            '공식 지원이 끝난 PHP 사이트의 주요 보안 취약점 대응 패치 적용',
             '프론트엔드는 jQuery와 표준 자바스크립트(바닐라 JS) — 라이브러리에 기대지 않고 필요한 화면 기능을 직접 만들어 쓰는 작업을 꽤 해 왔음',
           ],
         },
@@ -1785,9 +1784,8 @@ export const content = {
       blocks: [
         {
           group: 'maint', h: 'Legacy PHP upgrades & security',
-          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply security backports for end-of-life PHP versions — I maintain backports for PHP 7.0–7.3 myself.',
-          // 12-08 오너 결정: 백포트 공개 저장소 링크(sizlon 조직).
-          link: { label: 'open source on GitHub', href: 'https://github.com/sizlon/php-eol-backports' },
+          p: '5.x/7.x → 8.x upgrades, custom themes and plugins that break on PHP 8, PHP-FPM and server security updates, taking over code with no docs, no Composer and no Git, and cleaning up old jQuery front-ends step by step. When a framework blocks the upgrade, I apply fixes for known security vulnerabilities.',
+          // 12-19 대표 결정: php-eol-backports 링크 삭제(보안 문구 수위 낮춤).
           more: { label: 'Legacy PHP upgrade: process, price, FAQ', href: '/en/php-upgrade/' },
         },
         {
@@ -1890,7 +1888,7 @@ export const content = {
           ['Release, then watch for 7 days.', 'I release at a time you choose, with a way to roll back, and watch the error logs for 7 days afterwards.'],
         ],
         blockedH: 'When the framework blocks the upgrade',
-        blocked: 'Some sites cannot move to PHP 8 yet because the framework or platform they are built on does not support it. Then I keep them safe where they are: security backports for end-of-life PHP versions (I maintain backports for PHP 7.0–7.3 myself) plus server-side mitigations, quoted after the diagnosis.',
+        blocked: 'Some sites cannot move to PHP 8 yet because the framework or platform they are built on does not support it. Then I reduce the risk where they are: applying fixes for known security vulnerabilities plus server-side mitigations, quoted after the diagnosis.',
         priceH: 'Price',
         prices: [
           ['Basic site upgrade', 'USD 300 within PHP 8.x · USD 600 from PHP 7.x or earlier to 8.x', 'Sites with little custom code (WordPress, Gnuboard and similar). 4 days within 8.x, 7 days from 7.x or earlier, counted from the day I get access.'],
@@ -1900,7 +1898,6 @@ export const content = {
         proofH: 'Why me',
         proof: [
           { text: `${pct(E.all.eol, E.all.denominator)} of .kr websites that reveal their PHP version in response headers run a PHP version that no longer gets security updates (${E.all.eol.toLocaleString('en-US')} of ${E.all.denominator.toLocaleString('en-US')} sites, December 2026 scan).`, link: { label: 'Report (in Korean)', href: '/reports/php-kr-2026-12/' } },
-          { text: 'I maintain security backports for PHP 7.0–7.3, published as open source.', link: { label: 'php-eol-backports on GitHub', href: 'https://github.com/sizlon/php-eol-backports' } },
           { text: 'Building, taking over and fixing PHP web applications since 2004.', link: null },
         ],
         // 전후 비교표 자리 — 자체 데모(오픈소스 구버전 PHP 앱을 Docker로 7.x → 8.x)를 실제로 돌리기 전까지 null. null이면 절을 그리지 않는다.
@@ -1909,7 +1906,7 @@ export const content = {
         faq: [
           { q: 'We have no documentation and no Git. Is that a problem?', a: 'No. That is the usual starting point. The diagnosis produces a handover document (how the site runs and deploys, how it is structured, where to look when it breaks), and the code goes into a repository in your name.' },
           { q: 'Will the site go down during the upgrade?', a: 'The upgrade is done and checked on a staging copy while your live site keeps running. The release happens at a time you choose, with a way to roll back.' },
-          { q: 'Our framework does not support PHP 8. Can you still help?', a: 'Yes. I keep the site on its current PHP version with security backports for end-of-life PHP (7.0–7.3) and server-side mitigations, quoted after the diagnosis.' },
+          { q: 'Our framework does not support PHP 8. Can you still help?', a: 'Yes. I keep the site on its current PHP version, applying fixes for known security vulnerabilities plus server-side mitigations, quoted after the diagnosis.' },
           { q: 'The site has already been hacked. Is cleanup included?', a: 'No. Cleaning up a compromised site is separate work, quoted separately. Tell me up front so I can scope it before the upgrade.' },
         ],
         ctaH: 'Start with your error message',
