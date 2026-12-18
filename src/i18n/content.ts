@@ -407,7 +407,7 @@ export const content = {
       proofs: [
         { v: '2004년부터 · 20년 넘게', note: '서비스 기획·개발·운영을 직접 맡음' },
         { v: '매체 7,000곳 · 하루 20만 건', note: '전 코리아뉴스와이어 — 수집·색인 인프라 구축·운영' },
-        { v: 'P@10 0.906 → 0.986', note: '한국어 검색 실험 — 공고명 183,240건, 재현 저장소 공개', href: '/notes/korean-tokenizer/' },
+        { v: 'P@10 0.906 → 0.986', note: '한국어 검색 실험(loose 판정 기준) — 공고명 183,240건, 재현 저장소 공개', href: '/notes/korean-tokenizer/' },
       ],
       // 12-10 오너: 작업 방식 한 줄(전문은 /about '작업 방식').
       methodLine,
@@ -528,7 +528,7 @@ export const content = {
         methodLink: howWeWorkLink,
         warrantyLine,
         how: [
-          { name: '1주 — 진단', text: '로그·설정 분석. 실패 질의 100건과 대조 질의 30건을 확정하고, 질의마다 나와야 하는 문서를 고객이 지정한 뒤 동결합니다.', note: '골든셋을 동결하고 재측정하는 방법은 미리보아 벤치마크와 같습니다 — 같은 잣대로 요구조건 추출 재현율 73.5% → 87.4%.', link: { label: '벤치마크 보기', href: 'https://miriboa.sizlon.io/benchmark/' } },
+          { name: '1주 — 진단', text: '로그·설정 분석. 실패 질의 100건과 대조 질의 30건을 확정하고, 질의마다 나와야 하는 문서를 고객이 지정한 뒤 동결합니다.', note: '같은 방식(골든셋 동결 → 재측정)으로 요구사항 대조 엔진을 개선해 왔습니다.', link: { label: '벤치마크 보기', href: 'https://miriboa.sizlon.io/benchmark/' } },
           { name: '2주 — 재설정', text: 'analyzer·사전·동의어·랭킹 재설정. 고객 클러스터 안의 재측정 인덱스에서 같은 문서·같은 쿼리로 before/after를 잽니다.' },
         ],
         deliverH: '결과물',
@@ -583,7 +583,7 @@ export const content = {
         notesH: '블로그',
         notes: [
           { label: '검색 관련성, 한국어 검색에서는 무엇이 다른가', href: '/notes/korean-search-relevance/', line: 'Nori 사전·동의어부터 BM25 점수, 판정셋 측정, 바꾼 것을 검증하는 순서까지.' },
-          { label: '검색이 못 찾으면 RAG는 답할 수 없다 — 한국어는 토크나이저부터 본다', href: '/notes/korean-tokenizer/', line: '공고명 183,240건, Nori 기본 vs 코퍼스 사전. P@10 0.906→0.986.' },
+          { label: '검색이 못 찾으면 RAG는 답할 수 없다 — 한국어는 토크나이저부터 본다', href: '/notes/korean-tokenizer/', line: '공고명 183,240건, Nori 기본 vs 코퍼스 사전. P@10 0.906→0.986(loose 기준).' },
         ],
         // CTA 밴드 제목 — 버튼 문구와 같은 말이 두 번 나오던 것을 문장형으로(2026-09-07).
         cta: '실패하는 검색어만 있으면 시작할 수 있습니다.',
@@ -880,7 +880,7 @@ export const content = {
         // 분할 금액의 합은 위 price 300만과 같아야 한다.
         priceNote: '1단계 진단(1주 · 질문 세트 확정과 실패 원인 측정) 100만 원 / 2단계 개선(2주 · 사전·문서 나누기·검색 설정 재조정과 재측정) 200만 원. 같은 질문 세트에서 실패 질문의 적중률@10이 10%p 이상 오르지 않으면 2단계분 200만 원은 청구하지 않습니다. 자세한 조건은 아래 "무엇을 보장하나요?"에 있습니다.',
         heroProof: [
-          '방법 검증 실험 — 사내 문서 RAG 사례가 아니라, 한국어 검색 품질을 같은 질문 세트로 재고 개선하는 방법을 검증한 실험입니다. 나라장터 공고명 183,240건, 고정한 질의 50개로 Nori 기본 설정과 코퍼스 사용자 사전을 비교해 P@10 0.906 → 0.986. P@10은 보장에 쓰는 적중률@10과 다른 지표입니다.',
+          '방법 검증 실험 — 사내 문서 RAG 사례가 아니라, 한국어 검색 품질을 같은 질문 세트로 재고 개선하는 방법을 검증한 실험입니다. 나라장터 공고명 183,240건, 고정한 질의 50개로 Nori 기본 설정과 코퍼스 사용자 사전을 비교해 P@10 0.906 → 0.986(loose 판정 기준). P@10은 보장에 쓰는 적중률@10과 다른 지표입니다.',
           // 첫 RAG 사례가 생기면 여기 한 줄 — 문서 종류, 질문 세트 크기, 개선 전후 수치(12-10 오너: 그때까지 비움).
         ],
         heroProofLink: { label: '실험 기록 보기', href: '/notes/korean-tokenizer/' },
@@ -896,7 +896,7 @@ export const content = {
         systemH: '왜 검색부터 보나',
         system: [
           'RAG는 질문에 맞는 문서를 먼저 찾고, 그 문서로 답을 만듭니다. 찾은 문서가 틀리면 모델이 아무리 좋아도 답이 틀립니다.',
-          '한국어는 조사·어미가 붙고 복합명사가 많아서, 형태소 분석과 사용자 사전에 따라 같은 문서를 찾기도 하고 놓치기도 합니다. 이 측정 방법을 검증한 실험(나라장터 공고명 183,240건, 고정 질의 50개)에서는 사용자 사전 하나로 P@10이 0.906에서 0.986으로 바뀌었습니다. P@10은 상위 10개 가운데 정답 문서가 차지한 비율로, 보장에 쓰는 적중률@10과는 다른 지표입니다.',
+          '한국어는 조사·어미가 붙고 복합명사가 많아서, 형태소 분석과 사용자 사전에 따라 같은 문서를 찾기도 하고 놓치기도 합니다. 이 측정 방법을 검증한 실험(나라장터 공고명 183,240건, 고정 질의 50개)에서는 사용자 사전 하나로 P@10이 0.906에서 0.986으로 바뀌었습니다(loose 판정 기준). P@10은 상위 10개 가운데 정답 문서가 차지한 비율로, 보장에 쓰는 적중률@10과는 다른 지표입니다.',
           '그래서 감으로 고치지 않습니다. 실패한 질문으로 질문 세트를 만들어 고정하고, 고치기 전과 후를 같은 세트로 잽니다.',
         ],
         howH: '진행',
@@ -953,7 +953,7 @@ export const content = {
         ],
         notesH: '블로그',
         notes: [
-          { label: '검색이 못 찾으면 RAG는 답할 수 없다 — 한국어는 토크나이저부터 본다', href: '/notes/korean-tokenizer/', line: '공고명 183,240건, Nori 기본 vs 코퍼스 사전. P@10 0.906→0.986.' },
+          { label: '검색이 못 찾으면 RAG는 답할 수 없다 — 한국어는 토크나이저부터 본다', href: '/notes/korean-tokenizer/', line: '공고명 183,240건, Nori 기본 vs 코퍼스 사전. P@10 0.906→0.986(loose 기준).' },
           { label: '표가 사라지면 RAG는 틀린 숫자를 자신 있게 말한다', href: '/notes/korean-tables/', line: '공고문 213건으로 잰 HWP·PDF 표 추출.' },
         ],
         cta: '실패한 질문 몇 개만 있으면 시작할 수 있습니다.',
@@ -1830,7 +1830,7 @@ export const content = {
         },
         {
           group: 'searchai', h: 'Search & RAG retrieval that misbehaves (Elasticsearch / OpenSearch)',
-          p: 'When site search returns the wrong results or a RAG system gives wrong answers, I check retrieval first, before blaming the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: in a published experiment that tested this method on Korean search over 183,240 tender titles (not a RAG deployment), a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries).',
+          p: 'When site search returns the wrong results or a RAG system gives wrong answers, I check retrieval first, before blaming the model. I freeze a set of failing queries, fix analyzers, dictionaries, synonyms and ranking (BM25, kNN or hybrid), and measure again on the same queries. Korean is a specialty: in a published experiment that tested this method on Korean search over 183,240 tender titles (not a RAG deployment), a corpus-built user dictionary raised P@10 from 0.906 to 0.986 (50 frozen queries, loose relevance judging).',
         },
         {
           // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
@@ -1846,7 +1846,7 @@ export const content = {
       workH: 'Selected work',
       work: [
         { img: '/work/procurement-feed.webp', alt: 'Public procurement data feed overview', h: 'Public procurement data feed', p: 'Daily feed of tender notices, bid results and their HWP/PDF attachments, from a public API plus a crawler that detects page changes, isolates failures and backfills after the rules are fixed, running daily since September 2026.' },
-        { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,240-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
+        { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,240-document index. P@10 0.906 → 0.986 on 50 frozen queries (loose relevance judging); method and limits published.' },
         { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
       ],
       // 12-10 오너: 월 유지보수를 전면에(한국어 페이지와 같은 포함 항목). Upwork 가격은 국내가와 따로 — USD 300/월부터, 월 2시간 포함, 추가는 Upwork 시간 단가(12-10 오너).
