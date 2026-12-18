@@ -233,7 +233,7 @@ const serviceSchema = {
         </div>
         <div class="scope-col dont">
           <h3>{scope.scopeDont.h}</h3>
-          <ul class="plain">{scope.scopeDont.items.map((it) => <li>{it}</li>)}</ul>
+          <ul class="plain">{scope.scopeDont.items.map((it) => <li>{typeof it === 'string' ? it : <>{it.text} <a href={it.link.href}>{it.link.label} &rarr;</a></>}</li>)}</ul>
         </div>
       </div>
       {minLine && <p class="min">{minLine}</p>}

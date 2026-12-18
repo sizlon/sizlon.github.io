@@ -17,6 +17,7 @@ const lang = entry.id.startsWith('en/') ? 'en' : 'ko';
 const slug = lang === 'en' ? entry.id.slice(3) : entry.id;
 const tr = content[lang];
 const svc = servicePages.find((s) => s.key === d.service)!;
+const tailLink = ('tailLinkBy' in tr.notes && tr.notes.tailLinkBy?.[d.service]) || { label: tr.nav[d.service], href: svc.href };
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const hreflang = twin ? { ko: `/notes/${slug}/`, en: `/en/notes/${slug}/` } : undefined;
 // 수정일은 sitemap 과 같은 출처(lastmod.ts) — 없으면 발행일(2026-10-07 SEO 보강).
@@ -54,7 +55,7 @@ const article = {
 
   <section class="section wrap tail">
     {lang === 'ko'
-      ? <p>{('tailLineBy' in tr.notes && tr.notes.tailLineBy?.[d.service]) || tr.notes.tailLine} <a href={svc.href} {...ext(svc.href)}>{tr.nav[d.service]} &rarr;</a></p>
+      ? <p>{('tailLineBy' in tr.notes && tr.notes.tailLineBy?.[d.service]) || tr.notes.tailLine} <a href={tailLink.href} {...ext(tailLink.href)}>{tailLink.label} &rarr;</a></p>
       : <p>{('tailLineBy' in tr.notes && tr.notes.tailLineBy?.[d.service]) || tr.notes.tailLine} <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}
   </section>
 </Base>

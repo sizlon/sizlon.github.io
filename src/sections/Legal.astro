@@ -13,7 +13,10 @@ const c = tr.legal[doc];
     <span class="eyebrow">{tr.footer.legal}</span>
     <h1>{c.title}</h1>
     <p class="lede">{c.lede}</p>
-    <p class="meta">{tr.legal.updatedLabel}: {tr.legal.updated}</p>
+    <p class="meta">
+      {('postedLabel' in c ? c.postedLabel : tr.legal.updatedLabel)}: {tr.legal.updated} · {tr.legal.effectiveLabel}: {c.effective}
+      {'effectiveNote' in c && <><br />{c.effectiveNote}</>}
+    </p>
 
     {c.sections.map((s) => (
       <div class="block">

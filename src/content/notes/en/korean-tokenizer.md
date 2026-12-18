@@ -1,6 +1,6 @@
 ---
 title: "If retrieval misses, RAG can't answer — in Korean, start with the tokenizer"
-description: "Nori on 183,240 Korean tender titles: a corpus dictionary took P@10 to 0.986."
+description: "Nori on 183,240 Korean tender titles: a corpus dictionary took P@10 to 0.986 (loose judging)."
 date: "2026-09-06"
 service: search
 eyebrow: "Blog"
@@ -65,7 +65,7 @@ Changing the decompound mode alone did nothing. Without a dictionary there is no
 
 ## Results
 
-50 queries: 15 built from Finding 2 words, 20 from Finding 1 words, and 15 controls that the default configuration already handled well. Relevance was judged automatically by substring, not by a person: a title is relevant if every word of the query appears in it.
+50 queries: 15 built from Finding 2 words, 20 from Finding 1 words, and 15 controls that the default configuration already handled well. Relevance was judged automatically by substring, not by a person: a title is relevant if every word of the query appears in it (the loose criterion; every number below uses it).
 
 | Configuration | P@10 | R@50 | MRR |
 |---|---|---|---|
@@ -105,9 +105,9 @@ Pairs that are merely close in meaning (유지보수↔유지관리, 리모델�
 
 ## Summary
 
-The first place Korean search goes wrong is the tokenizer, and that failure leaves no trace in logs. The order of repair: collect failing queries and freeze a golden set, extract a dictionary from the corpus, have a person fix the lossy entries, separate the index and search analyzers, then re-measure on the same golden set. On this corpus that order took P@10 from 0.906 to 0.986.
+The first place Korean search goes wrong is the tokenizer, and that failure leaves no trace in logs. The order of repair: collect failing queries and freeze a golden set, extract a dictionary from the corpus, have a person fix the lossy entries, separate the index and search analyzers, then re-measure on the same golden set. On this corpus that order took P@10 from 0.906 to 0.986 (loose judging).
 
-The [search-quality diagnostic](/services/search/) on the Korean site is this procedure applied to your corpus and your failing queries in two weeks — English is fine, email works.
+The [Korean search tuning](/services/search/) service on the Korean site is this procedure applied to your corpus and your failing queries in two weeks — English is fine, email works.
 
 ## Files
 
