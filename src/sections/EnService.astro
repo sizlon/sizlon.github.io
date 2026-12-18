@@ -1,0 +1,150 @@
+---
+// 영문 서비스 페이지(2026-12-18 대표 승인) — /en/php-upgrade/, /en/automation-repair/. Upwork 주력 두 서비스.
+// 카피는 content.en.services.<key>. 한국어 짝이 없으므로 hreflang 은 넘기지 않는다(Base 규칙).
+// 맨 아래 버튼은 /en/ 과 같은 Upwork 링크(site.upworkUrl, 비면 이메일).
+import { ext } from '../i18n/utils';
+import Base from '../layouts/Base.astro';
+import { site, ORG_ID } from '../config/site';
+import { content } from '../i18n/content';
+
+interface Props { service: keyof typeof content.en.services }
+const { service } = Astro.props;
+const c = content.en.services[service];
+const page = content.en.page;
+const primaryHref = site.upworkUrl || `mailto:${site.contactEmail}`;
+const primaryLabel = site.upworkUrl ? page.upworkLabel : site.contactEmail;
+const planLine = 'planLine' in c ? c.planLine : null;
+const sample = c.sample;
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: c.title,
+    serviceType: c.title,
+    description: c.description,
+    url,
+    provider: { '@id': ORG_ID },
+    inLanguage: 'en',
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: c.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base title={c.title} description={c.description} lang="en" schema={schema}>
+  <section class="hero band-ink">
+    <div class="wrap head">
+      <a class="eyebrow crumb" href="/en/">Sizlon &rsaquo; {c.eyebrow.replace('Service · ', '')}</a>
+      <h1>{c.h1}</h1>
+      <ul class="quotes">
+        {c.quotes.map((q) => <li>{q}</li>)}
+      </ul>
+      <p class="lede">{c.lede}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={primaryHref} {...ext(primaryHref)}>{primaryLabel} <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#price">{c.priceH} <span class="arrow">&darr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap blocks" aria-labelledby="steps-h">
+    <h2 id="steps-h" class="sec-h">{c.stepsH}</h2>
+    <ol class="steps">
+      {c.steps.map(([h, p]) => <li><strong>{h}</strong> {p}</li>)}
+    </ol>
+    <div class="block">
+      <h3>{c.blockedH}</h3>
+      <p>{c.blocked}</p>
+    </div>
+    {planLine && <p>{planLine.text} <a href={planLine.link.href}>{planLine.link.label} &rarr;</a></p>}
+  </section>
+
+  {sample && (
+    <section class="section wrap blocks" aria-labelledby="sample-h">
+      <h2 id="sample-h" class="sec-h">{sample.h}</h2>
+      <p>{sample.lead}</p>
+      <table class="data">
+        <thead><tr>{sample.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{sample.rows.map((r) => <tr>{r.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </section>
+  )}
+
+  <section class="section wrap blocks" id="price" aria-labelledby="price-h">
+    <h2 id="price-h" class="sec-h">{c.priceH}</h2>
+    <ul class="prices">
+      {c.prices.map(([name, price, note]) => (
+        <li>
+          <span class="p-name">{name}</span>
+          <span class="p-price">{price}</span>
+          <span class="p-note">{note}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="small-note">{c.priceNote}</p>
+  </section>
+
+  <section class="section wrap blocks" aria-labelledby="proof-h">
+    <h2 id="proof-h" class="sec-h">{c.proofH}</h2>
+    <ul class="how">
+      {c.proof.map((r) => (
+        <li>{r.text}{r.link && <> <a href={r.link.href} {...ext(r.link.href)}>{r.link.label} &rarr;</a></>}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap blocks" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="sec-h">{c.faqH}</h2>
+    {c.faq.map((f) => (
+      <div class="block">
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="section band-ink">
+    <div class="wrap head">
+      <h2>{c.ctaH}</h2>
+      <p class="lede">{c.ctaLine}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={primaryHref} {...ext(primaryHref)}>{primaryLabel} <span class="arrow">&rarr;</span></a>
+      </div>
+      <p class="small">{site.contactEmail}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 2rem + 5vw, 5.5rem); }
+  .head { display: flex; flex-direction: column; gap: 1rem; max-width: var(--measure); align-items: flex-start; }
+  .crumb { text-decoration: none; }
+  .quotes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--step-1); font-style: italic; }
+  .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .blocks { display: flex; flex-direction: column; gap: 1.5rem; max-width: var(--measure); }
+  .sec-h { font-size: var(--step-2); }
+  .block { display: flex; flex-direction: column; gap: 0.6rem; }
+  .block h3 { font-size: var(--step-1); }
+  .block p, .how li, .steps li, .blocks > p, .p-note { color: color-mix(in srgb, var(--color-ink) 85%, var(--color-vellum)); line-height: 1.7; }
+  .blocks a { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
+  .steps { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .how { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .how strong, .steps strong { color: var(--color-ink); }
+  .prices { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+  .prices li { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.25rem; border: 1px solid var(--hairline); border-radius: var(--radius); }
+  .p-name { font-weight: 700; }
+  .p-price { font-family: var(--font-mono); font-size: var(--step-1); color: var(--color-ink); }
+  .small-note { font-size: var(--step--1); }
+  .data { border-collapse: collapse; width: 100%; }
+  .data th, .data td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--hairline); }
+  .small { font-size: var(--step--1); color: var(--slate-on-dark); }
+</style>
