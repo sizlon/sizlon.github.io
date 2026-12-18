@@ -5,7 +5,7 @@ Guidance for anyone (human or agent) working on this repo. Aliased as `CLAUDE.md
 ## What this is
 
 The Sizlon company site: a **static** Astro site, **Korean-first** (Korean at the
-root, one English page at `/en/`), deployed to GitHub Pages at
+root, an English surface for Upwork clients at `/en/`), deployed to GitHub Pages at
 [sizlon.io](https://sizlon.io). No SSR, no database — output is plain HTML/CSS
 with a little inline JS. See `README.md` for the file-tree overview.
 
@@ -150,11 +150,14 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
 **All copy lives in `src/i18n/content.ts`.** Markup stays language-free.
 
 - **Page bodies are Korean-only and read `content.ko.*` directly** (Home,
-  Service, Work, About, Contact, Legal). Do not add English twins of these
-  pages — the English surface is `/en/` (`En.astro`, reading
-  `content.en.page`), written for Upwork clients, plus English **notes**
-  (`/en/notes/<slug>/`, see below) — evidence articles are the one thing worth
-  translating because the numbers are the same in both markets.
+  Service, Work, About, Contact, Legal). Do not add English translations of
+  Korean pages. The English surface is for Upwork clients: `/en/` (`En.astro`,
+  reading `content.en.page`), plus dedicated English pages for the lead Upwork
+  services, `/en/php-upgrade/` and `/en/automation-repair/` (`EnService.astro`,
+  reading `content.en.services`; 2026-12-18 owner decision). A new English page
+  needs the owner's approval first. English **notes** (`/en/notes/<slug>/`, see
+  below) are the one thing translated, because the numbers are the same in both
+  markets.
 - **Chrome (Nav/Footer/Base) reads `t(lang)`** and needs the same key shape in
   both locales: `common`, `nav`, `footer`, `legalNav`, `notFound`. Add a chrome
   key to both or the typed `as const` object fails the build. Page keys exist in
