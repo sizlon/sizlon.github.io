@@ -62,6 +62,8 @@ export const nav = [
   { href: '/services/search/', key: 'search' },
   // 12-10 오너: AI 검색·사내 문서 검색(RAG) — 한국어 검색 개선의 확장. 헤더 링크 6개(821~900px 줄바꿈 실측 필요).
   { href: '/services/ai-search/', key: 'aisearch' },
+  // 12-18: AI 업무 자동화 — 헤더 링크 7개(821~960px 줄바꿈 여부는 빌드 화면에서 확인, Nav.astro 간격 참고).
+  { href: '/services/ai-automation/', key: 'automation' },
   { href: '/notes/', key: 'notes' },
   { href: '/about/', key: 'about' },
 ] as const;
@@ -74,6 +76,8 @@ export const servicePages = [
   { href: '/services/search/', key: 'search', topic: 'search' },
   // topic 'search' — 백엔드 TOPIC_LABELS 에 'aisearch' 가 생기면 바꾼다(content.ko.contact.topicAliases).
   { href: '/services/ai-search/', key: 'aisearch', topic: 'search' },
+  // 12-18: topic 'other' — 백엔드 TOPIC_LABELS 에 'automation' 이 생기면 바꾼다(content.ko.contact.topicAliases).
+  { href: '/services/ai-automation/', key: 'automation', topic: 'other' },
   // 12-13 오너: 요구사항 반영 검토·미리보아는 주력이 아니다 — 푸터 서비스 열에서 뺌(footer: false). 페이지·URL·문의 topic은 그대로.
   { href: '/services/rtm/', key: 'rtm', topic: 'rtm', footer: false },
   { href: '/services/miriboa/', key: 'miriboa', topic: 'pilot', footer: false },

@@ -47,7 +47,18 @@ const proof = {
     ],
   },
   en: 'Built and ran ingestion & search infra for a media-monitoring service: 7,000 news sources, ~200K new articles/day (prior role at Korea Newswire)',
+  // AI 업무 자동화 자체 제작 시연(2026-12-18 대표 제공 수치). 고객 사례가 아니다 — 쓸 때마다 '자체 제작 시연'이라고 밝힌다.
+  // 샘플: 공개 라이선스 사진 + 직접 촬영 사진. TODO(대표 확인): 측정 기록 파일 위치를 여기 적을 것(~/Projects/docs/experiments/…).
+  photoDemo: {
+    photos: 48, classes: 10, top1: 44, top3Pct: '100%',
+    autoThreshold: '0.85', autoCount: 22, autoErrors: 0,
+    seconds: '약 40초', costPerPhoto: '약 25원', costPerPhotoEn: 'about KRW 25',
+  },
 } as const;
+
+// AI 업무 자동화 시연 영상(유튜브 일부 공개, 2026-12-18). 사이트에서 이 링크가 나오는 곳은 /services/ai-automation/ #demo 한 곳뿐.
+// 대표 검토에서 빼기로 하면 이 값을 null 로 바꾸면 된다(Service.astro 가 null 이면 링크를 그리지 않는다).
+const demoVideo: { label: string; href: string } | null = { label: '시연 영상 보기 (YouTube)', href: 'https://youtu.be/zWdXGjTnagM' };
 
 // 서비스 페이지 하단 '이 다음에 보통 필요한 것' 블록 제목 — 세 서비스가 서로를 파는 자리(2026-09-07, 개선 작업 A).
 const nextH = '이 다음에 보통 필요한 것';
@@ -70,6 +81,9 @@ const firstResponse = '첫 응답(원인 확인을 시작하고 상황을 알림
 const howWeWorkLink = { label: '일하는 방식', href: '/how-we-work/' } as const;
 const warrantyLine = '납품 뒤 30일 동안, 납품 범위 안의 결함은 무상으로 고칩니다. 새 기능, 고객 쪽 환경 변경, 외부 서비스 장애는 제외합니다.';
 const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
+// 자체 제작 시연 수치 문장(홈 칸·서비스 페이지·FAQ가 같은 값을 쓴다).
+const pd = proof.photoDemo;
+const pdTop1 = `${pct(pd.top1, pd.photos)}(${pd.top1}/${pd.photos})`;
 const manCheon = (v: number) => `${Math.floor(v / 10000)}만 ${Math.floor((v % 10000) / 1000)}천`;
 const R = phpKr;
 const ov = R.overview;
@@ -336,10 +350,10 @@ export const content = {
     },
     // v4(2026-09-11): 미리보아는 서비스(헤더·푸터·홈 카드), 검색 진단은 헤더에서 뺌(홈·푸터·'이 다음에'·노트에서 간다).
     // 09-14 오너: 엔진 이름 '문서 검증 엔진' → '요구사항 대조 엔진'('문서검증'은 시장에서 진위·위변조 판별(eKYC) 뜻, '검증'은 확정 권한처럼 읽힘).
-    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '연동·자동화 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개', howwework: '일하는 방식' },
+    nav: { engine: '요구사항 대조 엔진', rtm: '요구사항 반영 사전 검토', miriboa: '입찰 서류 검증', data: '연동·자동화 복구', search: '한국어 검색 개선', aisearch: 'AI 검색(RAG)', automation: 'AI 업무 자동화', php: 'PHP 유지보수', notes: '블로그', work: '공개 작업', about: '회사 소개', contact: '문의', founder: '대표 소개', howwework: '일하는 방식' },
     // 헤더 전용 짧은 라벨(2026-09-11) — 6항목이 821px에서 안 접히게. 푸터·노트·만든 것들은 nav의 긴 말을 쓴다.
     // 12-07 오너: 헤더 라벨을 홈 '하는 일' 세 칸 이름과 맞춤.
-    navShort: { rtm: '요구사항 반영 검토', data: '연동·자동화 복구', search: '한국어 검색', aisearch: 'AI 검색', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
+    navShort: { rtm: '요구사항 반영 검토', data: '연동·자동화 복구', search: '한국어 검색', aisearch: 'AI 검색', automation: 'AI 자동화', php: 'PHP 유지보수', about: '회사' } as Partial<Record<string, string>>,
     footer: {
       // v4(2026-09-11): 차별 한 줄은 '잰다' — 경쟁 30곳 중 잣대와 함께 수치를 공개한 곳이 없었다. '결정론'은 판정 안쪽 얘기라 전면에서 뺌.
       tagline: 'Measured, not claimed.',
@@ -375,7 +389,8 @@ export const content = {
       description: '운영 중인 PHP 사이트, 멈춘 연동·자동화, 한국어 검색과 사내 문서 AI 검색을 다시 만들지 않고 고치고, 업그레이드하고, 지켜드립니다.',
       heroLines: ['만든 사람은 떠났어도,', '시스템은 계속 돌아가야 합니다.'],
       // 12-10 오너(홈 두 축 개편): 부제는 회사 전체 범위 — PHP는 맨 앞에 남겨 핵심 상품이 보이게.
-      heroLede: 'PHP 사이트, 멈춘 연동·자동화, 한국어 검색과 사내 문서 AI 검색. 지금 돌아가는 시스템을 넘겨받아 고치고, 업그레이드하고, 매달 지킵니다. 처음부터 다시 만들자고 하지 않습니다.',
+      // 12-18: 끝에 AI 업무 자동화 한 문장(헤드라인은 그대로).
+      heroLede: 'PHP 사이트, 멈춘 연동·자동화, 한국어 검색과 사내 문서 AI 검색. 지금 돌아가는 시스템을 넘겨받아 고치고, 업그레이드하고, 매달 지킵니다. 처음부터 다시 만들자고 하지 않습니다. 손으로 옮겨 적던 반복 업무는 AI로 새로 자동화합니다.',
       // 무료 진단 — 서비스를 고르지 않은 채 폼으로(폼에서 서비스 유형이 필수). 서비스별 스캔은 각 칸에.
       heroScan: { label: '무료 진단 요청', href: '/contact/#form', note: '오류 메시지, 사이트 주소, 저장소 중 아는 것을 보내 주시면 영업일 1일 안에 원인과 견적을 서면으로 드립니다. 서비스 유형은 폼에서 고르시면 됩니다.' },
       heroMore: { label: '하는 일 보기', href: '#services' },
@@ -394,6 +409,8 @@ export const content = {
         '만든 개발자가 퇴사했고 문서도 Git도 없다',
         '사이트 검색이 엉뚱한 결과를 보여준다',
         '사내 문서로 AI 챗봇을 만들었는데 엉뚱한 답을 한다',
+        // 12-18: AI 업무 자동화 한 줄(서비스마다 한 줄).
+        '매일 메일 첨부를 열어 분류하고, 엑셀 양식에 손으로 옮겨 붙이고 있다',
       ],
       systemsEyebrow: '하는 일',
       systemsH2: '고치고, 올리고, 지킵니다',
@@ -401,6 +418,8 @@ export const content = {
       groups: [
         { key: 'maint', h: '유지보수', lead: '돌아가는 시스템을 넘겨받아 고치고, 매달 지킵니다.', price: '월 관리 월 30만 원부터 · 최소 3개월 · 부가세 별도', items: ['php', 'pipeline'] },
         { key: 'searchai', h: '검색·AI', lead: '못 찾는 검색과 엉뚱한 답을 같은 질문 세트로 재서 고칩니다.', price: '한국어 검색 개선 250만 원 · AI 검색 300만 원 · 모두 고정가 · 부가세 별도', items: ['search', 'aisearch'] },
+        // 12-18: 셋째 묶음 — 고치는 일이 아니라 새로 만드는 일. 가격 줄은 금액 없이(근거 있는 금액이 없음, TODO 대표 확인).
+        { key: 'automate', h: '새로 만드는 자동화', lead: '사람이 손으로 옮겨 적던 반복 업무를 AI가 정리하고, 확정은 담당자가 합니다.', price: '무료 진단 · 고객 샘플로 시연한 뒤 서면 견적', items: ['automation'] },
       ],
       usesLabel: '이 시스템으로 하는 일',
       systems: [
@@ -451,6 +470,16 @@ export const content = {
           scan: { href: '/contact/?service=aisearch&scan=rag#form', label: 'RAG 무료 스캔 — 실패 사례 10~30건으로 원인 가설 1쪽' },
           text: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 하면, 답을 만들기 전 단계 — 문서를 찾는 검색부터 잽니다. 한국어 형태소 분석·사용자 사전·검색 품질 측정으로 그 검색을 고치고, 같은 질문 세트로 전후를 재서 보여 드립니다.',
           facts: [],
+          uses: [],
+        },
+        {
+          // 12-18: AI 업무 자동화. 수치는 자체 제작 시연(proof.photoDemo) — 고객 사례가 아님을 note에 밝힌다.
+          key: 'automation', no: '05', name: 'AI 업무 자동화',
+          sysLink: { href: '/services/ai-automation/', label: 'AI 업무 자동화 바로가기' },
+          text: '메일 첨부를 열어 분류하고 엑셀 양식에 옮겨 붙이는 일 — 현장사진 사진대장, 증빙·영수증 정리, 문의 메일 분류, 문서 요약 — 을 AI로 자동화합니다. AI가 후보와 신뢰도를 내고 담당자는 검수만 합니다. 쓰던 양식은 그대로 둡니다.',
+          facts: [
+            { v: `1순위 일치 ${pdTop1}`, note: `자체 제작 시연(고객 사례 아님) — 건설 현장사진 ${pd.photos}장, 공종 ${pd.classes}개`, href: '/services/ai-automation/#demo' },
+          ],
           uses: [],
         },
       ],
@@ -1044,6 +1073,143 @@ export const content = {
         ],
         cta: '사이트 주소와 지금 불편한 점을 알려 주시면 어디서부터 시작할지 바로 말씀드립니다.',
       },
+      // ── AI 업무 자동화 /services/ai-automation/ (2026-12-18 신설 — 대표 검토 전, 커밋만 하고 배포하지 않음) ──────────
+      // 고치는 서비스들과 달리 반복 업무를 AI로 '새로' 자동화하는 일(메일 첨부·사진·엑셀·문서 → 분류·추출·요약 → 기존 양식, 사람은 검수).
+      // 근거는 자체 제작 시연(proof.photoDemo) 하나 — 고객 사례처럼 쓰지 말 것. 첫 고객 사례가 생기면 heroProof에 한 줄 더한다.
+      // AI 모델·도구 이름은 쓰지 않는다(12-10·12-17 오너 결정과 같은 규칙). '1인'·'팀' 표현 금지, 회사는 '시즐론'.
+      // 가격: 근거 있는 금액이 없어 '무료 진단 · 업무 범위에 따라 견적'만. offer 키를 두지 않으므로 JSON-LD Offer도 나가지 않는다.
+      // TODO(대표 확인): 시연 버전·본 구축의 시작가를 넣을지, 시연 버전을 유료로 할지. 넣으면 price·priceTable·offer·홈 groups 가격 줄을 같이.
+      // 문의 topic은 'other'(백엔드 키) — contact.topicAliases.automation, 구분은 message의 [서비스] 줄.
+      automation: {
+        title: 'AI 업무 자동화',
+        description: '메일 첨부·사진·문서를 AI가 분류해 쓰던 엑셀 양식에 정리하고, 확정은 담당자가 검수합니다. 정확도는 고객 샘플로 먼저 잽니다.',
+        eyebrow: '서비스 · AI 업무 자동화',
+        h1: 'AI 업무 자동화 — 옮겨 적는 일은 AI가, 확정은 담당자가',
+        sub: '매일 메일 첨부를 열어 분류하고 엑셀 양식에 옮겨 붙이는 일을 자동화합니다. AI가 분류·정리 후보를 내고, 담당자는 검수만 합니다. 지금 쓰는 엑셀·문서 양식은 그대로 둡니다.',
+        price: '무료 진단 · 업무 범위에 따라 견적',
+        priceNote: '지금 업무 흐름과 샘플 몇 건을 보고, 고객 샘플로 만든 시연 버전을 보신 뒤 서면 견적을 드립니다. 처리 건당 AI 비용도 함께 계산해 드립니다.',
+        priceLink: { href: '#price', label: '진행 단계와 비용 보기' },
+        heroProof: [
+          `자체 제작 시연(고객 사례 아님) — 건설 현장사진 ${pd.photos}장, 공종 ${pd.classes}개: 1순위 일치 ${pdTop1}, 정답이 상위 3개 후보 안 ${pd.top3Pct}, 신뢰도 ${pd.autoThreshold} 이상 자동 승인 ${pd.autoCount}장 중 오류 ${pd.autoErrors}건.`,
+        ],
+        heroProofLink: { label: '시연 사례 보기', href: '#demo' },
+        whoH: '이런 일을 하고 있다면',
+        who: [
+          '매일 메일 첨부를 열어 내용을 확인하고, 분류해서 엑셀 양식에 옮겨 붙이고 있다',
+          '현장 사진을 받아 공종별로 나누고 공사 사진대장을 손으로 만들고 있다',
+          '증빙·영수증 파일을 모아 항목별로 정리하고 정산 양식에 옮겨 적고 있다',
+          '들어오는 문의 메일을 읽고 유형·담당자별로 나눠 넘기고 있다',
+          '긴 문서를 읽고 정해진 형식으로 요약해 보고하고 있다',
+          '양식은 이미 정해져 있어서, 바꾸지 않고 그대로 쓰고 싶다',
+        ],
+        howH: '진행',
+        methodNote: methodLine,
+        methodLink: howWeWorkLink,
+        warrantyLine,
+        how: [
+          { name: '1 — 무료 진단', text: '지금 업무가 어떻게 흘러가는지(어디로 들어오고, 누가 무엇을 보고, 어느 양식에 옮기는지)와 샘플 몇 건을 받아, 자동화할 부분과 사람이 계속 볼 부분을 나눕니다. 결과는 서면으로 드립니다.' },
+          { name: '2 — 고객 샘플로 시연 버전', text: '받은 샘플로 실제 흐름을 돌립니다. 정확도(1순위 일치율, 정답이 상위 후보 안에 드는 비율, 자동 승인 구간의 오류)와 처리 건당 AI 비용을 재서 보여 드리고, 본 구축의 목표 정확도와 자동 승인 기준을 이 수치로 합의합니다.' },
+          { name: '3 — 본 구축', text: '자료 수집(메일·폴더) → AI 분류·추출 → 담당자 검수 화면 → 기존 양식 출력까지 만들어 운영에 반영합니다. 검수에서 고친 내용은 누가 언제 무엇을 바꿨는지 이력으로 남습니다.' },
+          // TODO(대표 확인): 연동·자동화 복구의 월 플랜(월 30만/60만, 흐름 기본 5개·표준 15개)을 그대로 적용할지, AI API 사용료를 플랜에 넣을지. 지금은 금액 없이 '이어서 맡는다'만.
+          { name: '4 — 월 관리', text: '원하시면 만든 자동화를 월 단위로 맡습니다 — 처리가 제때 돌았는지 모니터링, 멈추면 복구, 정확도 점검, 소규모 수정, 월간 작업 보고서.',
+            note: '기존 월 유지보수 플랜과 같은 틀로 이어집니다.', link: { label: '월 유지보수 플랜 보기', href: '/services/data/#plan' } },
+        ],
+        scopeH: '하는 것과 하지 않는 것',
+        scopeDo: {
+          h: '하는 것',
+          groups: [
+            { label: '들어오는 자료', items: ['메일 본문과 첨부 — 사진, PDF, 엑셀, 문서 파일', '공유 폴더·드라이브에 올라오는 파일'] },
+            { label: 'AI가 하는 일', items: ['분류 — 정해 둔 항목(공종, 비용 항목, 문의 유형 등) 가운데 후보와 신뢰도', '추출·요약 — 날짜, 금액, 거래처, 작업 내용 같은 칸 채우기와 정해진 형식의 요약'] },
+            { label: '담당자가 하는 일', items: ['검수 화면에서 후보 확정·수정 — 고친 내용은 이력으로 남음', '자동 승인 기준(신뢰도) 확인과 조정'] },
+            { label: '나가는 결과', items: ['지금 쓰는 엑셀·문서 양식 그대로 — 사진대장, 정산표, 접수 대장 등', '구글 시트·ERP 입력까지 이어야 하면 진단에서 범위를 정해 견적합니다'] },
+          ],
+        },
+        scopeDont: {
+          h: '하지 않는 것',
+          items: [
+            'AI 혼자 확정하는 자동화 — 자동 승인은 시연에서 잰 결과를 보고, 고객과 합의한 신뢰도 구간에만 켭니다',
+            '자체 AI 모델 학습 — 검증된 AI API를 쓰고, 다른 API로 바꿀 수 있게 만듭니다',
+            '정확도를 미리 약속하는 일 — 목표 정확도는 고객 샘플로 잰 뒤 그 수치로 합의합니다',
+          ],
+        },
+        // 원칙 — Service.astro의 systemH/system 블록으로 렌더.
+        systemH: '이렇게 만듭니다',
+        system: [
+          'AI는 후보를 제시하고, 확정은 담당자가 합니다. 후보마다 신뢰도를 함께 보여 줍니다.',
+          '신뢰도가 높은 것만 자동 승인하고, 나머지는 검수로 보냅니다. 자동 승인 기준은 고객 샘플에서 잰 결과로 정합니다.',
+          '지금 쓰는 엑셀·문서 양식을 그대로 씁니다. 자동화를 양식에 맞추고, 업무를 자동화에 맞추게 하지 않습니다.',
+          '자체 모델을 학습시키지 않고 검증된 AI API를 씁니다. 나중에 다른 API로 바꿀 수 있게 만듭니다.',
+          '정확도는 착수 초기에 고객 샘플로 재고, 그 수치로 목표를 합의합니다.',
+          '처리 건당 AI 비용을 미리 계산해 견적과 함께 드립니다.',
+        ],
+        // 자체 제작 시연(#demo) — Service.astro의 demo 블록. 수치는 proof.photoDemo에서만.
+        demo: {
+          h: '시연 사례 — 건설 현장사진 분류와 공사 사진대장',
+          tag: '자체 제작 시연',
+          lead: '시즐론이 직접 만든 시연이며 고객 사례가 아닙니다. 샘플은 공개 라이선스 사진과 직접 촬영한 사진으로 구성했습니다.',
+          flowH: '흐름',
+          flow: ['이메일로 온 사진 자동 수집', '현장 매칭', 'AI 공종 분류 — 후보·신뢰도·작업 내용', '담당자 검수·수정 이력', '기존 양식 엑셀 사진대장 자동 생성'],
+          factsH: `측정 — 샘플 ${pd.photos}장, 공종 ${pd.classes}개`,
+          facts: [
+            { v: pdTop1, note: '1순위 후보가 정답과 일치' },
+            { v: pd.top3Pct, note: '정답이 상위 3개 후보 안에 있음' },
+            { v: `${pd.autoCount}장 중 오류 ${pd.autoErrors}건`, note: `신뢰도 ${pd.autoThreshold} 이상 자동 승인 — 나머지 ${pd.photos - pd.autoCount}장은 검수로` },
+            { v: pd.seconds, note: `${pd.photos}장 처리 시간` },
+            { v: pd.costPerPhoto, note: '사진 1장당 AI 비용' },
+          ],
+          basis: `샘플 ${pd.photos}장의 작은 시연이라, 고객 자료에서는 결과가 다를 수 있습니다. 그래서 본 구축 전에 고객 샘플로 다시 잽니다.`,
+          video: demoVideo,
+        },
+        deliverH: '결과물',
+        deliverables: [
+          '진단 결과 — 자동화할 부분과 사람이 계속 볼 부분, 다음 단계 견적',
+          '시연 결과표 — 고객 샘플 건마다 AI 후보·신뢰도·정답, 정확도와 건당 AI 비용',
+          '자동화 프로그램과 검수 화면 — 고객 서버나 고객 명의 계정에 설치',
+          '인수인계 문서 — 실행·배포 방법, 자동 승인 기준과 AI API를 바꾸는 법, 멈췄을 때 볼 곳',
+        ],
+        optionH: '',
+        options: [],
+        priceTableH: '진행 단계와 비용',
+        priceTable: {
+          caption: '업무 흐름 1개 기준 · 부가세 별도',
+          head: ['단계', '비용', '기간', '포함'],
+          rows: [
+            ['진단', '무료', '샘플을 받은 뒤', '지금 업무 흐름과 샘플 몇 건을 보고, 자동화할 부분과 사람이 볼 부분을 나눠 서면으로 드립니다.'],
+            ['시연 버전', '견적', '진단 때 안내', '고객 샘플로 실제 흐름을 돌려 정확도와 처리 건당 AI 비용을 잽니다. 이 수치로 목표 정확도와 자동 승인 기준을 합의합니다.'],
+            ['본 구축', '견적', '시연 뒤 확정', '자료 수집 → AI 분류·추출 → 검수 화면 → 기존 양식 출력, 운영 반영, 인수인계 문서.'],
+            ['월 관리', '견적', '매달', '모니터링, 멈추면 복구, 정확도 점검, 소규모 수정, 월간 작업 보고서.'],
+          ],
+          notes: [
+            '견적은 진단 뒤 서면으로 드립니다. 시연 결과를 보고 본 구축으로 갈지는 고객이 정합니다.',
+            // TODO(대표 확인): AI API 사용료를 고객 명의 계정에서 직접 결제하게 할지, 시즐론이 실비로 받을지.
+            '처리 건당 AI 비용(AI API 사용료)은 개발비와 따로, 시연에서 잰 값으로 계산해 적습니다.',
+          ],
+        },
+        faqH: '자주 묻는 것',
+        faq: [
+          { q: 'AI가 틀리면요?', a: '그래서 확정은 담당자가 합니다. AI는 후보와 신뢰도를 내고, 신뢰도가 낮은 건은 검수로 보냅니다. 자동 승인은 시연에서 잰 결과를 보고 고객과 합의한 신뢰도 구간에만 켭니다. 검수에서 고친 내용은 이력으로 남습니다.' },
+          { q: '정확도는 얼마나 나오나요?', a: `업무와 자료에 따라 다릅니다. 그래서 착수 초기에 고객 샘플로 재서 보여 드리고, 그 수치로 목표를 합의합니다. 참고로 자체 제작 시연(현장사진 ${pd.photos}장, 공종 ${pd.classes}개)에서는 1순위 일치 ${pdTop1}였습니다.` },
+          { q: 'AI 비용은 얼마나 드나요?', a: `자료 종류와 양에 따라 다릅니다. 시연 버전에서 건당 비용을 재고, 예상 월 처리량을 곱한 비용을 견적과 함께 드립니다. 자체 제작 시연에서는 사진 1장당 ${pd.costPerPhoto}이었습니다.` },
+          { q: '어떤 AI를 쓰나요?', a: '자체 모델을 학습시키지 않고 검증된 AI API를 씁니다. 어느 API를 쓸지는 시연에서 정확도와 비용을 보고 정하고, 나중에 다른 API로 바꿀 수 있게 만듭니다.' },
+          // TODO(대표 확인): 자료 처리 경로 문구. /how-we-work/ 'AI 사용 원칙'(학습에 쓰이지 않는 설정)과 맞춘 것 — 이 서비스는 처리 자체가 AI API로 자료를 보내는 일이라 따로 밝힌다.
+          { q: '자료가 외부로 나가나요?', a: '분류·추출을 위해 자료는 AI API로 보내집니다. 입력한 내용이 모델 학습에 쓰이지 않는 조건의 API만 씁니다. 자동화 프로그램은 고객 서버나 고객 명의 클라우드 계정에서 돌리는 것이 기본이고, AI API 계정과 키도 고객 명의로 둡니다. 외부로 보낼 수 없는 자료가 있으면 진단 때 알려 주세요. 그 부분은 범위에서 빼거나 방법을 다시 협의합니다.' },
+          { q: '지금 쓰는 엑셀 양식을 바꿔야 하나요?', a: '아닙니다. 지금 쓰는 양식 파일을 받아 그 칸에 그대로 채웁니다.' },
+          { q: '이미 만든 자동화가 있는데 멈췄어요.', a: '그건 연동·자동화 복구에서 봅니다. 어디서 도는지부터 찾아 고칩니다.' },
+        ],
+        // 무료 진단 진입 — Service.astro의 scan 블록을 재사용(폼은 ?service=automation으로 미리 선택, scan 파라미터 없음).
+        scanH: '무료 진단',
+        scan: '지금 손으로 하는 업무가 어떻게 흘러가는지와 샘플 몇 건(메일 첨부, 사진, 양식 파일 등)을 보내 주시면, 자동화할 수 있는 부분과 사람이 계속 볼 부분을 나눠 서면으로 답을 드립니다.',
+        scanSub: '민감한 내용은 가려서 보내셔도 됩니다. 결과는 이메일로 갑니다.',
+        scanCta: '무료 진단 요청',
+        scanHref: '/contact/?service=automation#form',
+        scanLink: '무료 진단부터',
+        nextH,
+        next: [
+          { label: '이미 만든 자동화·연동이 멈췄다면', line: '연동·자동화 복구 — 어디서 도는지부터 찾아 고칩니다.', href: '/services/data/' },
+          { label: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 한다면', line: 'AI 검색 — 같은 질문 세트로 검색부터 잽니다.', href: '/services/ai-search/' },
+        ],
+        cta: '지금 손으로 하는 업무 흐름과 샘플 몇 건이면 시작할 수 있습니다.',
+      },
     },
 
     // ── 입찰 서류 검증 관문 /services/miriboa/ (v4, 2026-09-11 오너 결정) ──────────
@@ -1429,10 +1595,11 @@ export const content = {
       topics: { php: 'PHP 유지보수', datafeed: '연동·자동화 복구', search: '한국어 검색 개선', rtm: '감리 대비 — 요구사항 반영 사전 검토', pilot: '입찰 서류 검증 — 미리보아', other: '그 밖의 문의' },
       // 백엔드 TOPIC_LABELS에 없는 선택지 → 있는 키로 보낸다(12-10 오너: AI 검색은 우선 'search' 로, 구분은 message의 [서비스] 줄).
       // 백엔드에 'aisearch' 키를 넣으면 여기서 빼고 topics로 옮긴다. ?service=aisearch로 미리 선택된다.
-      topicAliases: { aisearch: { topic: 'search', label: 'AI 검색 · 사내 문서 검색(RAG)' } },
+      // 12-18: AI 업무 자동화는 백엔드 키가 없어 'other'로 보낸다(구분은 [서비스] 줄). 백엔드에 키가 생기면 topics로 옮긴다.
+      topicAliases: { aisearch: { topic: 'search', label: 'AI 검색 · 사내 문서 검색(RAG)' }, automation: { topic: 'other', label: 'AI 업무 자동화' } },
       // 선택지 화면 순서(topics·topicAliases의 키).
       // 12-13 오너: '감리 대비'(rtm)·'입찰 서류 검증'(pilot) 선택지를 뺌. topics 키는 백엔드 대조 테스트 때문에 그대로 둔다.
-      serviceOrder: ['php', 'datafeed', 'search', 'aisearch', 'other'],
+      serviceOrder: ['php', 'datafeed', 'search', 'aisearch', 'automation', 'other'],
       messageDefault: '통화 요청',
       // 무료 스캔(2026-09-07, 개선 작업 B): ?service=search&scan=1이면 안내·템플릿을 띄우고 message 앞에 scanTag를 붙인다. 백엔드·topic 키 무변경.
       scanNote: '무료 스캔 — 검색 엔진·버전과 실패하는 검색어 20~50개만 적어 보내시면, 영업일 1일 안에 Nori 기본 설정 기준 형태소 분절·미등록어 진단 결과 1쪽을 이메일로 보냅니다. 형태소 분석기가 Nori가 아니면(Mecab·seunjeon 등) 그 사실을 먼저 알려 드립니다.',
@@ -1572,7 +1739,7 @@ export const content = {
       vatNote: 'Prices exclude VAT.',
       fixedLine: 'Fixed price · deliverables named up front · built and run by the founder',
     },
-    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Integration & automation repair', search: 'Korean search tuning', aisearch: 'AI search & RAG', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder', howwework: 'How we work' },
+    nav: { engine: 'Requirements comparison engine', rtm: 'Audit RTM', miriboa: 'Bid document check', data: 'Integration & automation repair', search: 'Korean search tuning', aisearch: 'AI search & RAG', automation: 'AI workflow automation', php: 'PHP maintenance & upgrades', notes: 'Blog', work: 'Open work', about: 'About', contact: 'Contact', founder: 'Founder', howwework: 'How we work' },
     navShort: {} as Partial<Record<string, string>>,
     footer: {
       tagline: 'Measured, not claimed.',
@@ -1630,6 +1797,8 @@ export const content = {
       doGroups: [
         { key: 'maint', h: 'Keep it running' },
         { key: 'searchai', h: 'Search & AI search' },
+        // 12-18: 셋째 묶음 — 한국어 /services/ai-automation/ 과 같은 메시지. 시연 영상 링크는 한국어 페이지 한 곳에만.
+        { key: 'automate', h: 'Automate repetitive work with AI' },
       ],
       blocks: [
         {
@@ -1654,6 +1823,10 @@ export const content = {
           // 12-10 오너: AI 검색·사내 문서 검색(RAG) 확장 — 한국어 /services/ai-search/ 와 같은 메시지.
           group: 'searchai', h: 'AI search over internal documents (RAG)',
           p: 'Built a chatbot on your company documents and it gives confident wrong answers? I check retrieval first: whether the right passages were fetched at all. I freeze a question set with the documents each question should find, measure where retrieval fails (exact terms, spelling variants, chunk boundaries, numbers and conditions), fix tokenization, dictionaries and hybrid keyword + vector search, then measure again on the same questions. Korean documents are a specialty, where morphological analysis and user dictionaries decide what gets found.',
+        },
+        {
+          group: 'automate', h: 'AI workflow automation, with a person signing off',
+          p: `If someone on your staff opens email attachments every day, sorts them and pastes the results into a spreadsheet template (site photo logs, receipts and expense evidence, inbound email triage, document summaries), I automate it. The AI proposes candidates with a confidence score and a person confirms; only high-confidence items are auto-approved and the rest go to review. Your existing Excel and document templates stay exactly as they are. No custom model training: proven AI APIs that can be swapped later. Accuracy is measured on your own samples at the start and the target is agreed from those numbers, and the AI cost per item is calculated up front. In a demo I built myself (not a client project) that sorts construction site photos by trade into a photo log: the top candidate was right for ${pd.top1} of ${pd.photos} photos (${pct(pd.top1, pd.photos)}), the right trade was in the top three for all of them, and the ${pd.autoCount} photos auto-approved at confidence ${pd.autoThreshold} or above had ${pd.autoErrors} errors. ${pd.photos} photos took about 40 seconds, at ${pd.costPerPhotoEn} per photo in AI cost.`,
         },
       ],
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
