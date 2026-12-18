@@ -49,11 +49,14 @@ const proof = {
   en: 'Built and ran ingestion & search infra for a media-monitoring service: 7,000 news sources, ~200K new articles/day (prior role at Korea Newswire)',
   // AI 업무 자동화 자체 제작 시연(2026-12-18 대표 제공 수치). 고객 사례가 아니다 — 쓸 때마다 '자체 제작 시연'이라고 밝힌다.
   // 측정 기록: ~/Projects/docs/experiments/site-photo-ledger-demo-2026-12-18.md (샘플 48장 = 공개 라이선스 43 + 직접 촬영 5, 공종 10개).
-  // 처리 시간 44초 = 첫 사진 저장 → 48장 분류 완료(실행 기록 시각). 사진 1장당 AI 비용은 측정 기록이 없어 쓰지 않는다(12-18, 초안의 '약 25원' 삭제).
+  // 처리 시간 44초 = 첫 사진 저장 → 48장 분류 완료(실행 기록 시각).
+  // AI 사용료(12-18 오너): 1차 실행 실측 입력 129,025 · 출력 9,856 토큰 ≈ $0.71 / 48장 ≈ $0.0148, 1달러 약 1,450원 가정 → 장당 약 21원.
+  //   출처는 해당 실행 세션 보고(토큰 합계가 파일에 저장되지 않음). 2차 실행(91.7%)의 토큰은 따로 재지 않았다 — 그래서 '약 20원대 · 1차 실측'으로만 쓴다.
   photoDemo: {
     photos: 48, classes: 10, top1: 44, top3Pct: '100%',
     autoThreshold: '0.85', autoCount: 22, autoErrors: 0,
     seconds: '44초', secondsEn: '44 seconds',
+    costPerPhoto: '장당 약 20원대', costPerPhotoEn: 'about USD 0.015',
   },
 } as const;
 
@@ -1160,8 +1163,9 @@ export const content = {
             { v: pd.top3Pct, note: '정답이 상위 3개 후보 안에 있음' },
             { v: `${pd.autoCount}장 중 오류 ${pd.autoErrors}건`, note: `신뢰도 ${pd.autoThreshold} 이상 자동 승인 — 나머지 ${pd.photos - pd.autoCount}장은 검수로` },
             { v: pd.seconds, note: `${pd.photos}장 처리 시간 — 첫 사진 저장부터 AI 분류 완료까지` },
+            { v: pd.costPerPhoto, note: 'AI 사용료 — 1차 실측, 환율·모델에 따라 달라짐' },
           ],
-          basis: `샘플 ${pd.photos}장의 작은 시연이라, 고객 자료에서는 결과가 다를 수 있습니다. 그래서 본 구축 전에 고객 샘플로 다시 잽니다. 사진 1장당 AI 비용은 이 시연에서 재지 않았습니다 — 고객 샘플로 만드는 시연 버전에서 재서 견적과 함께 드립니다.`,
+          basis: `샘플 ${pd.photos}장의 작은 시연이라, 고객 자료에서는 결과가 다를 수 있습니다. 그래서 본 구축 전에 고객 샘플로 다시 잽니다. AI 사용료는 첫 실행(48장)에서 잰 토큰 사용량을 1달러 약 1,450원으로 환산한 값이며, 고객 자료로 만드는 시연 버전에서 다시 재서 견적과 함께 드립니다.`,
           video: demoVideo,
         },
         deliverH: '결과물',
@@ -1192,7 +1196,7 @@ export const content = {
         faq: [
           { q: 'AI가 틀리면요?', a: '그래서 확정은 담당자가 합니다. AI는 후보와 신뢰도를 내고, 신뢰도가 낮은 건은 검수로 보냅니다. 자동 승인은 시연에서 잰 결과를 보고 고객과 합의한 신뢰도 구간에만 켭니다. 검수에서 고친 내용은 이력으로 남습니다.' },
           { q: '정확도는 얼마나 나오나요?', a: `업무와 자료에 따라 다릅니다. 그래서 착수 초기에 고객 샘플로 재서 보여 드리고, 그 수치로 목표를 합의합니다. 참고로 자체 제작 시연(현장사진 ${pd.photos}장, 공종 ${pd.classes}개)에서는 1순위 일치 ${pdTop1}였습니다.` },
-          { q: 'AI 비용은 얼마나 드나요?', a: `자료 종류와 양에 따라 다릅니다. 시연 버전에서 건당 비용을 재고, 예상 월 처리량을 곱한 비용을 견적과 함께 드립니다. AI API 사용료는 고객 명의 계정으로 고객이 AI 제공사에 직접 내며, 시즐론의 개발비·월 관리비에 들어가지 않습니다.` },
+          { q: 'AI 비용은 얼마나 드나요?', a: `자료 종류와 양에 따라 다릅니다. 시연 버전에서 건당 비용을 재고, 예상 월 처리량을 곱한 비용을 견적과 함께 드립니다. 자체 제작 시연의 1차 실측에서는 사진 1장당 약 20원대였습니다(환율·모델에 따라 달라짐). AI API 사용료는 고객 명의 계정으로 고객이 AI 제공사에 직접 내며, 시즐론의 개발비·월 관리비에 들어가지 않습니다.` },
           { q: '어떤 AI를 쓰나요?', a: '자체 모델을 학습시키지 않고 검증된 AI API를 씁니다. 어느 API를 쓸지는 시연에서 정확도와 비용을 보고 정하고, 나중에 다른 API로 바꿀 수 있게 만듭니다.' },
           // 자료 처리 경로 — /how-we-work/ 'AI 사용 원칙'의 AI 업무 자동화 줄과 같은 내용(12-18 오너).
           { q: '자료가 외부로 나가나요?', a: '분류·추출을 위해 자료는 AI API로 보내집니다. 입력한 내용이 모델 학습에 쓰이지 않는 조건의 API만 씁니다. 자동화 프로그램은 고객 서버나 고객 명의 클라우드 계정에서 돌리는 것이 기본이고, AI API 계정과 키도 고객 명의로 두고, 사용료는 그 계정에서 고객이 직접 냅니다. 외부로 보낼 수 없는 자료가 있으면 진단 때 알려 주세요. 그 부분은 범위에서 빼거나 방법을 다시 협의합니다.' },
@@ -1833,7 +1837,7 @@ export const content = {
         },
         {
           group: 'automate', h: 'AI workflow automation, with a person signing off',
-          p: `If someone on your staff opens email attachments every day, sorts them and pastes the results into a spreadsheet template (site photo logs, receipts and expense evidence, inbound email triage, document summaries), I automate it. The AI proposes candidates with a confidence score and a person confirms; only high-confidence items are auto-approved and the rest go to review. Your existing Excel and document templates stay exactly as they are. No custom model training: proven AI APIs that can be swapped later. Accuracy is measured on your own samples at the start and the target is agreed from those numbers, and the AI cost per item is calculated up front. In a demo I built myself (not a client project) that sorts construction site photos by trade into a photo log: the top candidate was right for ${pd.top1} of ${pd.photos} photos (${pct(pd.top1, pd.photos)}), the right trade was in the top three for all of them, and the ${pd.autoCount} photos auto-approved at confidence ${pd.autoThreshold} or above had ${pd.autoErrors} errors. ${pd.photos} photos took ${pd.secondsEn} from the first photo saved to the last one classified. AI API usage is billed to your own account by the AI provider, separate from my fees.`,
+          p: `If someone on your staff opens email attachments every day, sorts them and pastes the results into a spreadsheet template (site photo logs, receipts and expense evidence, inbound email triage, document summaries), I automate it. The AI proposes candidates with a confidence score and a person confirms; only high-confidence items are auto-approved and the rest go to review. Your existing Excel and document templates stay exactly as they are. No custom model training: proven AI APIs that can be swapped later. Accuracy is measured on your own samples at the start and the target is agreed from those numbers, and the AI cost per item is calculated up front. In a demo I built myself (not a client project) that sorts construction site photos by trade into a photo log: the top candidate was right for ${pd.top1} of ${pd.photos} photos (${pct(pd.top1, pd.photos)}), the right trade was in the top three for all of them, and the ${pd.autoCount} photos auto-approved at confidence ${pd.autoThreshold} or above had ${pd.autoErrors} errors. ${pd.photos} photos took ${pd.secondsEn} from the first photo saved to the last one classified, and AI usage on the first measured run came to ${pd.costPerPhotoEn} per photo. AI API usage is billed to your own account by the AI provider, separate from my fees.`,
         },
       ],
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
