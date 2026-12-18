@@ -182,8 +182,9 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   install-later path (the paragraph naming the in-house system "사내 이름 Crawler
   Platform", the rehearsal/test-count line and the bid-opening tech paragraph were
   removed 2026-10-07, owner decision) — still no editions, price
-  bands or product page. The name stays in the legal trademark line, and the legal
-  pages describe the license model generically ("소프트웨어를 납품하는 경우") —
+  bands or product page. Since 2026-12-18 (owner decision D1) the name is out of the legal
+  trademark line, and the legal pages say customer-system work belongs to the customer on full
+  payment while only Sizlon's own tools (the engine, the search measurement executable) are licensed —
   the owner intends to productize Crawler Platform once data-feed engagements
   have repeated and stabilized; when that happens, revive `/products/crawler-platform/`
   (drop its stub and the `SITEMAP_EXCLUDE` entry) rather than minting a new URL.
