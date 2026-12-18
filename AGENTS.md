@@ -44,7 +44,7 @@ contract-ready 측정 조건/청구 조건 (+10%p on 100 failing questions, cont
 FAQ answer is copied into contracts verbatim, so change both together. The tokenizer experiment is
 introduced as a *method-validation* experiment, never as a RAG case, and its P@10 is labelled as a
 different metric. No unmeasured "대부분/usually" claims. Service pages carry `methodNote` under 진행
-(php, data, search without "AI", aisearch — never rtm/miriboa, which have no human review). Korean
+(php, data, search, aisearch — never rtm/miriboa, which have no human review; search used a version without "AI" until the 2026-12-18 lift). Korean
 particles attach to Latin/digits with no space ("RAG를", "P@10이", "7.0~7.3용"); amounts are written "N만 원".
 
 **2026-12-10 owner decision (home on two axes):** the home page reads as the whole company, not a PHP shop.
@@ -171,9 +171,9 @@ URL 301 with the expected `Location` (those 301s come from Cloudflare, see
   daily wage). Keep the word 추정 and the basis line wherever it appears.
   (2026-10-07, owner decision: the estimate block was removed from `/services/rtm/`;
   the `proof.rtmEffort` / `services.rtm.effort*` data stays but nothing renders it now.)
-- **Forbidden words**: on `/services/search` — "AI", "LLM", "결정론적" (buyers'
-  language only) — **in that page's own copy**. Shared chrome is exempt: the footer tagline and,
-  since 2026-12-10, the header/footer label 'AI 검색' for `/services/ai-search/`. Site-wide —
+- **Forbidden words**: on `/services/search` — "LLM", "결정론적" (buyers'
+  language only) — **in that page's own copy**. "AI" was on this list until 2026-12-18, when the
+  owner lifted it (the page now points RAG readers to "AI 검색" and uses the full `methodLine`). Site-wide —
   "크롤러 플랫폼", "에디션", "셀프호스팅/매니지드", "외주 없이" (the last one was
   removed 2026-08-06 because it reads as a ban on partners; say "대표가 직접 수행").
   Scope of the "크롤러 플랫폼" ban (clarified 2026-09-06): *selling it as a product*
