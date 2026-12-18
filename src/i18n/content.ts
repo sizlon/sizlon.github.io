@@ -507,7 +507,8 @@ export const content = {
         h1: '한국어 검색 개선 — Elasticsearch · OpenSearch · RAG',
         sub: '"검색이 이상하다"를 수치로 바꾸고, 2주 안에 고친 설정을 드립니다.',
         // 10-07 오너: 히어로에서 가격·부가세 줄·예약/전화 버튼·무료 스캔 링크·경력 줄과 링크 둘을 뺀다(본문 블록은 그대로).
-        heroBare: true,
+        // 12-18 정합성(T4): 홈에 '250만 원 · 고정가'가 있는데 이 페이지엔 없어서 AI 검색 페이지와 같은 형식으로 히어로 가격을 다시 보인다.
+        heroBare: false,
         price: '250만 원 · 2주 · 고정가',
         // JSON-LD Offer용 숫자(KRW, 부가세 별도) — 위 price 문구와 같은 값이어야 한다.
         offer: { minPrice: 2500000, maxPrice: 2500000 },
