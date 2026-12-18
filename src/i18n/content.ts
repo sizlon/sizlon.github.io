@@ -17,7 +17,8 @@ const proof = {
   careerShort: '매체 7,000곳 · 일 20만 건 수집·색인 인프라 구축·운영 (前 코리아뉴스와이어)',
   current: '나라장터 개찰 데이터 6개월분 수집·첨부 파싱·집계 — 협상에 의한 계약 응찰 73,373건·업체 13,220곳 (시즐론)',
   engine: '미리보아 요구조건 추출·대조 엔진 — 동결 골든셋 2,013항목(공고 3건 전수, 유효 1,985항목) 기준 요구조건 추출 recall 87.4%, "확실" 판정 precision 96.5%',
-  tool: 'API가 있으면 API로, 없으면 자체 자동 복구 크롤러로 수집합니다.',
+  // 12-18(T3): '자동 복구' 삭제 — 아래 '정기 수집을 돌리는 시스템'(실패 격리 → 규칙 수정 → 재처리)과 같은 뜻으로.
+  tool: 'API가 있으면 API로, 없으면 자체 크롤러로 수집합니다. 대상 사이트가 바뀌면 멈추지 않고 실패를 격리해 알리고, 규칙을 고친 뒤 빠진 기간을 다시 채웁니다.',
   // 2026-11-09 오너 진술: 이전 회사에서 약 15년 개발자(기획·제작·수정·유지보수 전담), PHP 직접 작성. /services/php 전용.
   phpCareer: '대표가 2004년부터 20년 넘게 회사에서 PHP 서비스를 직접 기획·개발·유지보수해 왔고, 공식 지원이 끝난 PHP 7.0~7.3용 보안 패치를 직접 만들고 있습니다.',
   // 수집 시스템 자동 테스트 수 — sizlon-platform app·tests의 test_ 함수 수(2026-09-11 집계). 재집계는 docs/tools/asset-check.sh.
@@ -1377,7 +1378,7 @@ export const content = {
       sections: [
         { h: '무엇을 하는가 (시즐론, 2026.4~)', p: [
           '첫째는 PHP 유지보수입니다. 문서도 Git도 없이 남겨진 PHP 사이트를 넘겨받아 구조를 문서로 남기고, 깨진 기능을 고치고, 구버전 PHP를 8.x로 올리고, 오래된 코드는 한 번에 갈아엎지 않고 조금씩 현대화합니다. 올릴 수 없는 사이트에는 지원이 끝난 PHP용 보안 패치로 시간을 법니다.',
-          '둘째는 연동·자동화 복구입니다. 쇼핑몰·ERP·구글 시트·카카오 알림톡 사이 API 연동이나 언제부턴가 조용히 멈춘 크롤러, cron 작업, 데이터 파이프라인을 — 누가 어떤 방식으로 만들었든 — 어디서 도는지부터 찾아 되살리고, 정기 수집이 필요하면 사이트가 바뀌어도 스스로 복구하는 자체 크롤러로 받아 매일 갱신합니다.',
+          '둘째는 연동·자동화 복구입니다. 쇼핑몰·ERP·구글 시트·카카오 알림톡 사이 API 연동이나 언제부턴가 조용히 멈춘 크롤러, cron 작업, 데이터 파이프라인을 — 누가 어떤 방식으로 만들었든 — 어디서 도는지부터 찾아 되살리고, 정기 수집이 필요하면 자체 크롤러로 받아 매일 갱신합니다. 사이트가 바뀌면 멈추지 않고 실패를 알리고, 규칙을 고친 뒤 빠진 기간을 다시 채웁니다.',
           '셋째는 한국어 검색 개선입니다. 고객이 운영하는 Elasticsearch·OpenSearch에서 형태소 분석·사용자 사전·동의어 때문에 못 찾는 이유를 실패 검색어로 재고, 고친 뒤 전후를 숫자로 넘깁니다.',
           // 12-13 오너: 미리보아는 판매 서비스가 아니라 직접 만들어 운영해 온 시스템(포트폴리오)으로 — 공공조달 투명성 사이트로 전환 중.
           '직접 만들어 운영해 온 시스템으로는 나라장터 공고·개찰 자료를 모아 정리하는 미리보아(miriboa.sizlon.io)가 있습니다. 미리보아는 지금 공공조달 정보를 공개하는 투명성 사이트로 전환하고 있습니다. 요구사항 대조 엔진도 시즐론이 만들어 운영합니다.',
@@ -1823,7 +1824,7 @@ export const content = {
         },
         {
           group: 'maint', h: 'Broken integration & automation repair',
-          p: 'Orders no longer reach your spreadsheet or ERP, stock alerts went quiet, or an automation the previous person built suddenly stopped. I repair integrations between online stores (Cafe24, Naver Smart Store, Coupang, imweb, Godomall), ERPs such as ECOUNT, Google Sheets and KakaoTalk notification messages, as well as scrapers, cron jobs and data pipelines, whoever built them and however: Apps Script, Python, PHP cron, Node, n8n or Make. I find where it runs, whose account holds the keys and why it stopped; fix it; add failure alerts, automatic token refresh and logs; move anything tied to a personal account or PC to company ownership; and hand over a written runbook. New integrations are quoted separately, and outages on the platform itself are outside what I can fix. For recurring collection: API first when one exists; otherwise a crawler that detects page changes and recovers instead of quietly stopping, with reconciliation reports so nothing goes missing silently. Delivered as CSV, JSON, a database or an API.',
+          p: 'Orders no longer reach your spreadsheet or ERP, stock alerts went quiet, or an automation the previous person built suddenly stopped. I repair integrations between online stores (Cafe24, Naver Smart Store, Coupang, imweb, Godomall), ERPs such as ECOUNT, Google Sheets and KakaoTalk notification messages, as well as scrapers, cron jobs and data pipelines, whoever built them and however: Apps Script, Python, PHP cron, Node, n8n or Make. I find where it runs, whose account holds the keys and why it stopped; fix it; add failure alerts, automatic token refresh and logs; move anything tied to a personal account or PC to company ownership; and hand over a written runbook. New integrations are quoted separately, and outages on the platform itself are outside what I can fix. For recurring collection: API first when one exists; otherwise a crawler that detects page changes instead of quietly stopping, isolates the failures and backfills the gap once the rules are fixed, with reconciliation reports so nothing goes missing silently. Delivered as CSV, JSON, a database or an API.',
         },
         {
           group: 'maint', h: 'Document parsing (PDF, HWP, Office)',
@@ -1846,7 +1847,7 @@ export const content = {
       // 이미지는 Upwork 포트폴리오와 같은 그림(1200×900 webp). 뉴스 이미지는 전 회사 연관이라 넣지 않음(2026-12-01 Manny 결정).
       workH: 'Selected work',
       work: [
-        { img: '/work/procurement-feed.webp', alt: 'Public procurement data feed overview', h: 'Public procurement data feed', p: 'Daily feed of tender notices, bid results and their HWP/PDF attachments, from a public API plus a self-healing crawler, running daily since September 2026.' },
+        { img: '/work/procurement-feed.webp', alt: 'Public procurement data feed overview', h: 'Public procurement data feed', p: 'Daily feed of tender notices, bid results and their HWP/PDF attachments, from a public API plus a crawler that detects page changes, isolates failures and backfills after the rules are fixed, running daily since September 2026.' },
         { img: '/work/korean-search.webp', alt: 'Korean search tuning results', h: 'Korean search tuning', p: 'nori tokenizer and a custom user dictionary on a 183,240-document index. P@10 0.906 → 0.986 on 50 frozen queries; method and limits published.' },
         { img: '/work/requirements-engine.webp', alt: 'Requirements matching engine overview', h: 'Requirements matching engine', p: 'Extracts every requirement from a tender and checks a submission against it, with the source quote attached. 87.4% recall / 96.5% precision on confident judgments (2,013-item golden set, 3 tenders).' },
       ],
