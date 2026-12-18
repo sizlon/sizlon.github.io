@@ -107,7 +107,7 @@ Pairs that are merely close in meaning (유지보수↔유지관리, 리모델�
 
 The first place Korean search goes wrong is the tokenizer, and that failure leaves no trace in logs. The order of repair: collect failing queries and freeze a golden set, extract a dictionary from the corpus, have a person fix the lossy entries, separate the index and search analyzers, then re-measure on the same golden set. On this corpus that order took P@10 from 0.906 to 0.986 (loose judging).
 
-The [search-quality diagnostic](/services/search/) on the Korean site is this procedure applied to your corpus and your failing queries in two weeks — English is fine, email works.
+The [Korean search tuning](/services/search/) service on the Korean site is this procedure applied to your corpus and your failing queries in two weeks — English is fine, email works.
 
 ## Files
 
