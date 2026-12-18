@@ -16,6 +16,8 @@ const SITEMAP_EXCLUDE = [
   /\/(web-crawling|how-it-works|security|editions)(\/|$)/,
   /\/products(\/|$)/,
   /\/ko(\/|$)/,
+  // 12-18 D2: 감리 사전 검토 페이지는 남기되 숨김(noindex) — 스텁이 아니라 실제 페이지라 noindex 가 맞다.
+  /^\/services\/rtm\/$/,
 ];
 
 export default defineConfig({
