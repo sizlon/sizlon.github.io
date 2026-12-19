@@ -43,6 +43,7 @@ const article = {
 <Base title={d.metaTitle ?? d.title} description={d.description} lang={lang} schema={[article]} hreflang={hreflang} article={{ published: d.date, modified }} ogImageAlt={d.title}>
   <section class="hero band-ink section">
     <div class="wrap head">
+      {d.back && <a class="back" href={d.back.href}>&larr; {d.back.label}</a>}
       <span class="eyebrow">{d.eyebrow} · {tr.nav[d.service]}</span>
       <h1>{d.title}</h1>
       <p class="meta">{d.date} · {tr.notes.byline}</p>
@@ -78,6 +79,17 @@ const article = {
   .prose :global(td) { white-space: normal; min-width: 6rem; }
   .prose :global(th) { font-weight: 600; border-bottom-color: var(--color-ink); }
   .prose :global(a) { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
+  .back { align-self: flex-start; color: var(--color-mist); text-decoration: none; border-bottom: 1px solid var(--color-recovered); font-size: var(--step--1); }
+  /* 12-19 네 칸 흐름도(사례 글 ai-accuracy) — 데스크톱 가로 4칸·화살표, 좁은 화면 세로. 외부 리소스 없음. */
+  .prose :global(ol.flow) { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; }
+  .prose :global(ol.flow li) { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 0.9rem 1rem; background: var(--color-mist); border: 1px solid var(--hairline); border-top: 3px solid var(--color-recovered); border-radius: var(--radius); line-height: 1.45; }
+  .prose :global(ol.flow li strong) { color: var(--color-ink); font-size: var(--step--1); font-weight: 600; }
+  .prose :global(.flow-n) { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-slate); }
+  .prose :global(ol.flow li:not(:last-child)::after) { content: '→'; position: absolute; right: -1.25rem; top: 50%; transform: translateY(-50%); color: var(--color-slate); font-size: 1rem; }
+  @media (max-width: 720px) {
+    .prose :global(ol.flow) { grid-template-columns: 1fr; gap: 1.4rem; }
+    .prose :global(ol.flow li:not(:last-child)::after) { content: '↓'; right: auto; left: 1rem; top: auto; bottom: -1.35rem; transform: none; }
+  }
   .tail { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; padding-top: 0; }
   .tail a:not(.btn) { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
 </style>

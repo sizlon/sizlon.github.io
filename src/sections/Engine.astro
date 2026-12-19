@@ -38,11 +38,19 @@ const c = content.ko.engine;
     <h2>{c.servicesH}</h2>
     <div class="cards">
       {c.services.map((s) => (
-        <a class="card" href={s.href} {...ext(s.href)}>
-          <span class="name">{s.name}</span>
-          <p>{s.what}</p>
-          <p class="measured">{s.measured}</p>
-        </a>
+        s.href ? (
+          <a class="card" href={s.href} {...ext(s.href)}>
+            <span class="name">{s.name}</span>
+            <p>{s.what}</p>
+            <p class="measured">{s.measured}</p>
+          </a>
+        ) : (
+          <div class="card">
+            <span class="name">{s.name}</span>
+            <p>{s.what}</p>
+            <p class="measured">{s.measured}</p>
+          </div>
+        )
       ))}
     </div>
   </section>
