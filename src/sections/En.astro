@@ -97,7 +97,7 @@ const primaryLabel = site.upworkUrl ? c.upworkLabel : site.contactEmail;
       </div>
     )}
     <div class="block">
-      <p>{c.miriboaLine} <a href={c.miriboaHref} {...ext(c.miriboaHref)}>miriboa.sizlon.io &rarr;</a></p>
+      <p>{c.miriboaLine}{c.miriboaHref && <> <a href={c.miriboaHref} {...ext(c.miriboaHref)}>miriboa.sizlon.io &rarr;</a></>}</p>
     </div>
   </section>
 

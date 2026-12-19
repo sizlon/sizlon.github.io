@@ -379,10 +379,10 @@ export const content = {
       company: '회사',
       legal: '법적 고지',
       principles: '데이터 수집 원칙',
-      // 12-13 오너: '연동·자동화 복구'(/#pipeline)는 서비스 열과 겹쳐 뺌. 순서 = PHP 국내 현황 리포트 → 미리보아 → 엔진 → 공개 작업 → 블로그.
+      // 12-13 오너: '연동·자동화 복구'(/#pipeline)는 서비스 열과 겹쳐 뺌. 순서 = PHP 국내 현황 리포트 → 엔진 → 공개 작업 → 블로그.
+      // 12-19: 미리보아 링크 삭제 — 서비스 종료, 옛 주소는 410 종료 안내만 보여 줌(대표 결정).
       workItems: [
         { href: '/reports/php-kr-2026-12/', label: 'PHP 국내 현황 리포트' },
-        { href: 'https://miriboa.sizlon.io/', label: '미리보아' },
         { href: '/engine/', label: '요구사항 대조 엔진' },
         { href: '/work/', label: '공개 작업' },
         { href: '/notes/', label: '블로그' },
@@ -558,7 +558,7 @@ export const content = {
         methodLink: howWeWorkLink,
         warrantyLine,
         how: [
-          { name: '1 — 질문 세트 확정', text: '실패한 검색어·질문 100개와 잘 되는 대조 질문 30개를 모아, 질문마다 나와야 하는 문서를 고객이 지정한 뒤 고정합니다. 실패 질문이 100개까지 모이지 않으면 모인 수로 고정합니다.', note: '같은 방식(질문 세트 고정 → 재측정)으로 요구사항 대조 엔진을 개선해 왔습니다.', link: { label: '벤치마크 보기', href: 'https://miriboa.sizlon.io/benchmark/' } },
+          { name: '1 — 질문 세트 확정', text: '실패한 검색어·질문 100개와 잘 되는 대조 질문 30개를 모아, 질문마다 나와야 하는 문서를 고객이 지정한 뒤 고정합니다. 실패 질문이 100개까지 모이지 않으면 모인 수로 고정합니다.', note: '같은 방식(질문 세트 고정 → 재측정)으로 요구사항 대조 엔진을 개선해 왔습니다.' },   // 12-19 미리보아 벤치마크 링크 삭제(서비스 종료·410)
           { name: '2 — 진단', text: '로그·설정을 분석하고, 질문마다 검색이 그 문서를 가져오는지 재서 실패를 유형별로 나눕니다 — 형태소 분절·미등록어, 정확히 일치해야 하는 말, 표기 흔들림, 동의어, 랭킹, 그리고 RAG에서는 청크 경계·조건과 숫자·검색 밖(답 생성)의 문제.' },
           { name: '3 — 개선', text: 'analyzer·형태소 분석기·사용자 사전·동의어·랭킹을 다시 설정합니다. RAG는 문서 나누기(청크)와 키워드·벡터 하이브리드 검색까지 함께 고칩니다.' },
           { name: '4 — 전후 측정', text: '같은 질문 세트로 개선 전후를 다시 재고, 질문별 결과표로 드립니다.', note: '기간 — 사이트·쇼핑몰 검색: 1주차에 1~2, 2주차에 3~4(2주). 사내 문서 AI 검색(RAG): 1주 진단(1~2), 2주 개선·재측정(3~4)(3주).' },
@@ -877,7 +877,6 @@ export const content = {
           '나라장터 개찰 데이터를 이 방식으로 수집·파싱·집계합니다 — 6개월분 집계에서 협상에 의한 계약 응찰 73,373건·업체 13,220곳, 2026-09-11 부터는 매일 어제까지 받습니다. HWP·PDF 첨부 표 보존율 99.4% (2026-09-08 하루치 첨부 500건, 선호 형식·파싱 오류 제외).',
           proof.careerShort + ' — 그 엔지니어가 이 시스템을 만들고 직접 운영합니다.',
         ],
-        heroProofLink: { label: '2026 상반기 탈락 리포트', href: 'https://miriboa.sizlon.io/reports/2026-h1-disqualification/' },
         engineLink: { label: '요구사항 대조 엔진 보기', href: '/engine/' },
         // 10-07 오너: 실측 노트 절 삭제(표 추출 노트·개찰 관측 리포트 링크).
         principlesH: '데이터 수집 원칙',
@@ -1292,7 +1291,7 @@ export const content = {
       ],
       steps: [
         { name: '파싱', text: 'HWP·HWPX·PDF·DOCX·XLSX를 표를 표째 읽습니다. 한국 공공 문서의 요구조건은 표 안에 있는 일이 많아, 표를 잃는 추출은 조용히 틀립니다.', measure: 'HWP·PDF 첨부 표 보존율 99.4% — 2026-09-08 나라장터 하루치 첨부 500건, 선호 형식·파싱 오류 제외. 범용 HWP 추출(hwp5txt)은 같은 종류 문서에서 표 셀의 85%를 잃었습니다(공고 첨부 213건).', link: { href: '/notes/korean-tables/', label: '표 추출 실험' } },
-        { name: '추출', text: '요구 문서에서 요구조건을 문장 하나가 조건 하나인 원자로 뽑습니다. 중복은 병합하고 의무·권고와 중요도를 나눕니다. 규칙으로 센 지시어 문장 수가 추출의 하한선이 되어, 그보다 적게 뽑히면 확인 후보를 남깁니다.', measure: '요구조건 추출 recall 87.4% — 나라장터 공고 3건 골든셋 2,013항목 전수 기준.', link: { href: 'https://miriboa.sizlon.io/benchmark/', label: '측정 방법' } },
+        { name: '추출', text: '요구 문서에서 요구조건을 문장 하나가 조건 하나인 원자로 뽑습니다. 중복은 병합하고 의무·권고와 중요도를 나눕니다. 규칙으로 센 지시어 문장 수가 추출의 하한선이 되어, 그보다 적게 뽑히면 확인 후보를 남깁니다.', measure: '요구조건 추출 recall 87.4% — 나라장터 공고 3건 골든셋 2,013항목 전수 기준.' },   // 12-19 미리보아 벤치마크 링크 삭제(서비스 종료·410)
         { name: '대조', text: '원자마다 응답 문서에 반영됐는지 반영·부분·미반영으로 판정하고 근거 문장을 원문 그대로 붙입니다. 규칙으로 닫히는 것은 규칙으로 잽니다 — 서류 존재, 서류 간 식별 정보 일치, 금액 정합, 응찰 구조 선언. 날짜 순서와 발급 기한, 표 합계, 금액 상한·하한, 단위와 부가세 기준, 조건부 서류 검사는 2026년 9월에 넣어 그림자 실측 중입니다.', measure: '"확실" 판정 precision 96.5% — 같은 골든셋. 같은 질문을 세 번 따로 물어 답이 모두 같고 인용이 원문에 접지된 판정만 확실로 셉니다.' },
         { name: '검증·납품', text: '판정이 나가기 전에 규칙 게이트를 다시 통과합니다. 인용이 원문에 실재하는가, 요약의 숫자가 본문과 같은가, 본 서류가 접수 서류와 같은가, 내부 흔적이 없는가. 원문에서 확인되지 않는 판정은 확정하지 않고 "확인 필요"로 둡니다.', measure: '미리보아에서 이 엔진을 운영할 때는 자동 게이트 7종을 두어, 걸린 건은 운영자에게 넘기고 통과 건은 운영 설정에 따라 사람 검수를 거치거나 바로 내보냈습니다. 요구사항 반영 검토: 사람 검수 없이 엔진 출력 그대로. 리포트 렌더러에는 언어 모델이 없어 같은 판정 자료에서 언제나 같은 리포트가 나옵니다.' },
       ],
@@ -1301,7 +1300,7 @@ export const content = {
       servicesH: '이 엔진으로 하는 일 — 둘',
       services: [
         // 12-13 오너: 판매 서비스가 아니라 직접 만들어 운영해 온 시스템으로 — 공공조달 투명성 사이트로 전환 중(/about 문장과 같은 틀).
-        { name: '미리보아 — 직접 만들어 운영해 온 시스템', href: 'https://miriboa.sizlon.io/', what: '나라장터 공고·개찰 자료를 모아 정리해 온 시스템입니다. 이 엔진으로 공고의 요구조건을 대조해 왔고, 지금은 공공조달 정보를 공개하는 투명성 사이트로 전환하고 있습니다.', measured: '위 recall·precision은 이 시스템에서 나라장터 공고로 잰 값입니다.' },
+        { name: '미리보아 — 직접 만들어 운영해 온 시스템', href: '', what: '나라장터 공고·개찰 자료를 모아 정리해 온 시스템입니다. 이 엔진으로 공고의 요구조건을 대조해 왔고, 지금은 공공조달 정보를 공개하는 투명성 사이트로 전환하고 있습니다.', measured: '위 recall·precision은 이 시스템에서 나라장터 공고로 잰 값입니다.' },
         // 12-13 오너: 판매 서비스처럼 읽히지 않게 — 엔진의 다른 쓰임새로만 적는다. 12-18 D2: /services/rtm/ 숨김 — 링크는 아래 문서 검증 의뢰로.
         { name: 'RFP 요구사항과 설계 산출물 대조', href: '/engine/#intake', what: '같은 엔진으로 RFP 요구사항을 설계 산출물과 대조하고, 요구사항 추적표의 행과 ID를 규칙으로 맞춰 볼 수 있습니다.', measured: '감리 산출물 기준 측정치는 아직 없습니다.' },
       ],
@@ -1313,7 +1312,6 @@ export const content = {
       intakeNote: '문의 폼에서 주제는 "그 밖의 문의"를 고르고, 조건 문서와 응답 문서의 종류를 한 줄씩 적어 주세요.',
       sourcesH: '출처',
       sources: [
-        { label: '미리보아 벤치마크 — 골든셋·측정 방법·범용 도구 비교', href: 'https://miriboa.sizlon.io/benchmark/' },
         { label: 'HWP·PDF 표 추출 실험', href: '/notes/korean-tables/' },
         { label: '정보시스템 감리에서 무엇이 지적되나', href: '/notes/audit-findings/' },
         { label: 'pyhwp 포크 — HWP 파서(공개 작업)', href: '/work/#pyhwp' },
@@ -1733,7 +1731,6 @@ export const content = {
       legal: 'Legal',
       principles: 'Data collection principles',
       workItems: [
-        { href: 'https://miriboa.sizlon.io/en/', label: 'Miriboa' },
         { href: '/en/notes/', label: 'Blog' },
         { href: '/work/', label: 'Open work' },
       ],
@@ -1870,7 +1867,7 @@ export const content = {
         { title: 'Upgrading an old PHP site to PHP 8: what breaks and a safe order', href: '/en/notes/php-8-upgrade/' },
       ],
       miriboaLine: 'Miriboa — a bid-document verification service I build and run: requirement extraction and matching over Korean and U.S. federal tenders, with a published benchmark.',
-      miriboaHref: 'https://miriboa.sizlon.io/en/',
+      miriboaHref: '',   // 12-19 링크 삭제(미리보아 서비스 종료·410) — 문장은 그대로
       contactH: 'Start a project',
       contactLine: 'The fastest way to start is a message on Upwork. Send the error, the URL or the repo, and I’ll reply with a short written diagnosis and a fixed-price quote.',
     },
