@@ -36,6 +36,9 @@ const next = 'next' in c ? c.next : [];
 // 하는 것/하지 않는 것·가격표(2026-09-14, rtm) — content 에 키가 있을 때만.
 const scope = 'scopeH' in c ? c : null;
 const priceTable = 'priceTableH' in c ? c : null;
+// 12-19: 좁은 화면 가격표 표시 수정(캡션이 한 글자 폭으로 눌리고 '포함' 칸이 55% 폭에 묶여 오른쪽이 비던 것).
+// AI 업무 자동화와 PHP 유지보수(12-19 승인). 다른 서비스는 가격표(#price)가 없다.
+const stackFix = (['automation', 'php'] as string[]).includes(service);
 const priceLink = 'priceLink' in c ? c.priceLink : null;
 const nextH = 'nextH' in c ? c.nextH : '';
 // 직접 하면 vs 맡기면(2026-09-15, rtm) — 구입 가치를 히어로 바로 밑에. 수치는 content.ko.proof.rtmEffort(추정).
@@ -320,7 +323,7 @@ const serviceSchema = {
   )}
 
   {!brief && priceTable && (
-    <section class="section wrap block" id="price">
+    <section class:list={['section wrap block', { 'price-stack': stackFix }]} id="price">
       <h2>{priceTable.priceTableH}</h2>
       <div class="table-scroll">
         <table class="price-table">
@@ -484,6 +487,9 @@ const serviceSchema = {
     #price .price-table th[scope="row"] { padding-top: 0.75rem; font-weight: 600; }
     #price .price-table td:last-child { padding-bottom: 0.75rem; }
     #price .price-table td::before { content: attr(data-label) ' · '; color: var(--color-slate); }
+    /* 12-19 (.price-stack): 캡션을 표 머리 띠로 펴고, '포함' 칸의 55% 폭을 풀어 카드 폭을 다 쓰게 한다 */
+    #price.price-stack .price-table caption { display: block; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--color-ink) 5%, var(--color-mist)); }
+    #price.price-stack .price-table td:last-child { width: auto; }
   }
   .price-table tbody tr:last-child > * { border-bottom: 0; }
   .price-table thead th { font-weight: 600; color: var(--color-slate); background: color-mix(in srgb, var(--color-ink) 5%, var(--color-mist)); }
