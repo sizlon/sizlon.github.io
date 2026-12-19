@@ -1233,7 +1233,7 @@ export const content = {
       // 항목마다 상태를 적고, 비공개·공개 전(jeongsan·크롤러 플랫폼·표 추출 실험 10-06 전)과 대표 개인 계정 저장소는 넣지 않는다.
       // 서비스·시스템 소개는 홈·서비스 페이지 몫이라 여기서 반복하지 않는다.
       title: '공개 작업',
-      description: '시즐론 조직이 공개한 저장소 — EOL PHP 보안 패치, HWP 파서 pyhwp 포크, Boundary Protocol, Nori 실측.',
+      description: '시즐론 조직이 공개한 저장소 — EOL PHP 보안 패치, UI/UX 기준, pyhwp 포크, Boundary Protocol, Nori 실측.',
       eyebrow: '공개 작업',
       h1: '누구나 열어 볼 수 있는 시즐론의 공개 작업',
       lede: '시즐론 조직(github.com/sizlon)이 공개한 것만 올립니다. 항목마다 지금 상태를 적고, 비공개이거나 공개 전인 작업은 넣지 않습니다. 서비스와 그 바탕의 시스템은 첫 페이지와 각 서비스 페이지에서 소개합니다.',
@@ -1245,6 +1245,14 @@ export const content = {
           tag: '운영 사용 중 · PHP License 3.01',
           body: '지원이 끝난 PHP 7.0~7.3용 PHP2Shell 취약점(CVE-2026-109618, CVE-2026-109619) 비공식 보안 패치입니다. 회귀 테스트한 패치와 CentOS 7·Debian 10·Ubuntu 18.04용 재빌드 패키지가 들어 있습니다. PHP 프로젝트가 만들거나 검토한 패치가 아닙니다.',
           links: [{ label: 'github.com/sizlon/php-eol-backports', href: 'https://github.com/sizlon/php-eol-backports' }],
+        },
+        {
+          // 12-20: sizlon 조직 공개 저장소(ngenieer → sizlon 이전, v0.3.0 12-19). 문구는 v0.3.0 태그의 README·LICENSE에서만.
+          id: 'ux-baseline',
+          name: 'ux-baseline — 웹 프로젝트용 UI/UX 기준',
+          tag: '0.x 미리보기 v0.3.0 · MIT(코드)·CC BY 4.0(룰·문서)',
+          body: 'WCAG 2.2·KWCAG 2.2·KRDS를 근거로 한 UI/UX 룰을 디자인 토큰·컴포넌트 규격·자동 검사(린트)·AI 에이전트 지침으로 만든 저장소입니다. 테마 파일 하나로 색·글꼴을 바꾸고, 다크 모드는 자동으로 만들며, 빌드 때 대비를 검사합니다. 사람 전문가 검토 전이며, KRDS·WCAG의 공식 해석이 아닙니다.',
+          links: [{ label: 'github.com/sizlon/ux-baseline', href: 'https://github.com/sizlon/ux-baseline' }],
         },
         {
           id: 'pyhwp',
