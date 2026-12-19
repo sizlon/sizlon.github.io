@@ -1251,7 +1251,7 @@ export const content = {
           id: 'ux-baseline',
           name: 'ux-baseline — 웹 프로젝트용 UI/UX 기준',
           tag: '0.x 미리보기 v0.3.0 · MIT(코드)·CC BY 4.0(룰·문서)',
-          body: '어느 웹 프로젝트에도 적용할 수 있는 UI/UX 룰을 WCAG 2.2·KWCAG 2.2·KRDS를 근거로 모아, 디자인 토큰·컴포넌트 규격·자동 검사(린트)·AI 에이전트 지침으로 만든 저장소입니다. 색·모서리·글꼴은 테마 파일 하나로 바꾸고, 다크 모드는 밝은 값에서 자동으로 만들며, 빌드 때 대비 검사가 WCAG 기준에 못 미치는 색을 고치거나 막습니다. v0.3.0 기준 확정 룰 486개, 컴포넌트 규격 59개, 자동 검사 214개 중 159개 반영. 사람 전문가 검토 전이며, KRDS·WCAG의 공식 해석이 아닙니다.',
+          body: 'WCAG 2.2·KWCAG 2.2·KRDS를 근거로 한 UI/UX 룰을 디자인 토큰·컴포넌트 규격·자동 검사(린트)·AI 에이전트 지침으로 만든 저장소입니다. 테마 파일 하나로 색·글꼴을 바꾸고, 다크 모드는 자동으로 만들며, 빌드 때 대비를 검사합니다. 사람 전문가 검토 전이며, KRDS·WCAG의 공식 해석이 아닙니다.',
           links: [{ label: 'github.com/sizlon/ux-baseline', href: 'https://github.com/sizlon/ux-baseline' }],
         },
         {
