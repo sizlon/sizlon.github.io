@@ -1165,6 +1165,11 @@ export const content = {
           { label: '이미 만든 자동화·연동이 멈췄다면', line: '연동·자동화 복구 — 어디서 도는지부터 찾아 고칩니다.', href: '/services/data/' },
           { label: '사내 문서로 만든 AI 챗봇이 엉뚱한 답을 한다면', line: '검색 개선 — 같은 질문 세트로 검색부터 잽니다.', href: '/services/search/#rag' },
         ],
+        // 12-19 사례 글(정확도를 재고 관리하는 법)로 들어가는 링크 한 줄.
+        notesH: '사례',
+        notes: [
+          { label: 'AI 자동화 사례 — 정확도를 재고 관리하는 법', href: '/notes/ai-accuracy/', line: '서류 대조 자동화에서 정답지를 먼저 고정하고 정확도를 재서 공개한 과정.' },
+        ],
         cta: '지금 손으로 하는 업무 흐름과 샘플 몇 건이면 시작할 수 있습니다.',
       },
     },
@@ -1518,9 +1523,9 @@ export const content = {
       tailLine: '이 절차를 고객 코퍼스에 적용하는 서비스:',
       // 서비스별 꼬리 문장(2026-09-10). 없으면 tailLine.
       // 12-18 D2: /services/rtm/ 은 숨김(noindex) — 감리 글 2편의 끝 안내는 /engine/ '문서 검증 의뢰'(무료 접수 후 범위 확인)로.
-      tailLineBy: { rtm: '이 글은 요구사항이 추적표와 설계 산출물에 반영됐는지 대조하는 일을 준비하며 정리한 것입니다. 이런 문서 대조는 요구사항 대조 엔진으로 받습니다 — 무료로 접수한 뒤 범위를 확인해 회신합니다:' } as Partial<Record<'search' | 'rtm' | 'data' | 'aisearch', string>>,
+      tailLineBy: { rtm: '이 글은 요구사항이 추적표와 설계 산출물에 반영됐는지 대조하는 일을 준비하며 정리한 것입니다. 이런 문서 대조는 요구사항 대조 엔진으로 받습니다 — 무료로 접수한 뒤 범위를 확인해 회신합니다:', automation: '이 방식으로 고객 업무를 자동화하는 서비스:' } as Partial<Record<'search' | 'rtm' | 'data' | 'aisearch' | 'automation', string>>,
       // 서비스별 꼬리 링크. 없으면 그 서비스 페이지(servicePages)와 메뉴 이름.
-      tailLinkBy: { rtm: { label: '문서 검증 의뢰', href: '/engine/#intake' } } as Partial<Record<'search' | 'rtm' | 'data' | 'aisearch', { label: string; href: string }>>,
+      tailLinkBy: { rtm: { label: '문서 검증 의뢰', href: '/engine/#intake' } } as Partial<Record<'search' | 'rtm' | 'data' | 'aisearch' | 'automation', { label: string; href: string }>>,
     },
     // ── 블로그 목록 /notes/ (2026-09-07 개선 작업 C; 10-07 오너: '실측 노트'→'블로그', 측정 없는 글도 허용, 주소는 /notes/ 유지) ──
     notesIndex: {
