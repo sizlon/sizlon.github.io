@@ -14,14 +14,14 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 const person = {
   '@type': 'Person',
   '@id': FOUNDER_ID,
-  name: c.h1,
+  name: c.name,
   alternateName: ['Kwangyeon Lee', 'Manny Lee'],
   jobTitle: '대표',
   description: c.description,
   url,
   worksFor: { '@id': ORG_ID },
-  knowsAbout: ['PHP', 'PHP 업그레이드', 'PHP 유지보수', 'JavaScript', 'jQuery', 'Python', 'scrapy', 'playwright', 'API 연동', '데이터 수집 자동화', 'Elasticsearch', 'Nori', '한국어 검색', 'Kubernetes'],
-  alumniOf: { '@type': 'CollegeOrUniversity', name: '고려대학교' },
+  // 12-20: 본문을 줄이며 본문에 있는 것만 남김(학력 alumniOf 삭제).
+  knowsAbout: ['PHP', 'PHP 유지보수', '데이터 수집', 'Elasticsearch', '한국어 검색'],
 };
 const profilePage = { '@type': 'ProfilePage', '@id': `${url}#page`, name: c.title, mainEntity: { '@id': FOUNDER_ID } };
 ---
@@ -31,6 +31,7 @@ const profilePage = { '@type': 'ProfilePage', '@id': `${url}#page`, name: c.titl
     <div class="wrap head">
       <span class="eyebrow">{c.eyebrow}</span>
       <h1>{c.h1}</h1>
+      <p class="sub">{c.sub}</p>
       <p class="lede">{c.lede}</p>
     </div>
   </section>
@@ -40,13 +41,13 @@ const profilePage = { '@type': 'ProfilePage', '@id': `${url}#page`, name: c.titl
       <div class="block">
         <h2>{s.h}</h2>
         {s.p.map((para) => <p>{para}</p>)}
-        {s.list.length > 0 && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+        {s.list.length > 0 && <ul>{s.list.map((li) => <li>{typeof li === 'string' ? li : <><a href={li.link.href}>{li.link.label}</a> — {li.text}</>}</li>)}</ul>}
       </div>
     ))}
   </section>
 
   <section class="section wrap tail">
-    <p>{c.workLine} <a href="/work/">{c.workLink} &rarr;</a></p>
+    <p>{c.workLine} <a href="/work/">{c.workLink}</a>{c.workTail}</p>
   </section>
 </Base>
 
@@ -57,7 +58,9 @@ const profilePage = { '@type': 'ProfilePage', '@id': `${url}#page`, name: c.titl
   .block h2 { font-size: var(--step-1); }
   .block p { color: var(--color-slate); line-height: 1.7; margin: 0; }
   .block ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.45rem; }
+  .sub { font-family: var(--font-mono); font-size: var(--step--1); color: var(--slate-on-dark); }
+  .block li a { color: var(--color-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
   .block li { color: color-mix(in srgb, var(--color-ink) 85%, var(--color-vellum)); line-height: 1.6; }
-  .tail { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; padding-top: 0; }
+  .tail { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; padding-top: 0; max-width: var(--measure); }   /* 12-20: 본문 칸과 왼쪽 맞춤 */
   .tail a:not(.btn) { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-recovered); }
 </style>
