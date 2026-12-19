@@ -37,8 +37,8 @@ const next = 'next' in c ? c.next : [];
 const scope = 'scopeH' in c ? c : null;
 const priceTable = 'priceTableH' in c ? c : null;
 // 12-19: 좁은 화면 가격표 표시 수정(캡션이 한 글자 폭으로 눌리고 '포함' 칸이 55% 폭에 묶여 오른쪽이 비던 것).
-// 이번에는 AI 업무 자동화만 — PHP 유지보수 가격표도 같은 증상이라 승인되면 이 목록에 'php'를 넣는다.
-const stackFix = (['automation'] as string[]).includes(service);
+// AI 업무 자동화와 PHP 유지보수(12-19 승인). 다른 서비스는 가격표(#price)가 없다.
+const stackFix = (['automation', 'php'] as string[]).includes(service);
 const priceLink = 'priceLink' in c ? c.priceLink : null;
 const nextH = 'nextH' in c ? c.nextH : '';
 // 직접 하면 vs 맡기면(2026-09-15, rtm) — 구입 가치를 히어로 바로 밑에. 수치는 content.ko.proof.rtmEffort(추정).
