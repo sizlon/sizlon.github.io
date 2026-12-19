@@ -78,15 +78,21 @@ the `diag` constant in `content.ts`, read by both the PHP price table row and th
 (`/services/rtm/`) and '입찰 서류 검증' (`/services/miriboa/`) left the footer service column (`footer: false` on
 their `servicePages` entries; Footer.astro filters them). **Do not put them back in the footer, header nav or home
 page.** The pages themselves stay — same URLs, no redirects, contact topics `rtm`/`pilot` unchanged. On `/about/`
-Miriboa is described as a system Sizlon built and runs (portfolio), now being turned into a public-procurement
-transparency site — never as a bid-document-check service for sale.
+Miriboa is described as a system Sizlon built and ran (portfolio) — never as a bid-document-check service for sale
+(shut down 2026-12, see the 2026-12-19 note below).
 Same-day follow-up: the contact form's service select no longer offers 감리 대비 (`rtm`) or 입찰 서류 검증 (`pilot`)
 — they are dropped from `contact.serviceOrder` only; the `topics` keys stay because the backend test
 (`tests/test_contact_topics.py`) reads that table, and `?service=rtm|pilot` simply preselects nothing. The `/engine/`
 RTM card is worded as another use of the engine, not a service for sale. `/services/search/` "이 다음에" points to
 `/services/php/` instead of `/services/rtm/`. Footer "만든 것들" column order: PHP 국내 현황 리포트
-(`/reports/php-kr-2026-12/`) → 미리보아 (miriboa.sizlon.io) → 요구사항 대조 엔진 → 공개 작업 → 블로그; the
+(`/reports/php-kr-2026-12/`) → 요구사항 대조 엔진 → 공개 작업 → 블로그 (미리보아 removed 2026-12-19); the
 '연동·자동화 복구' (`/#pipeline`) item was removed there because the service column already lists it — don't re-add it.
+
+**2026-12-19 owner decision (Miriboa shut down):** Miriboa was shut down in 2026-12; miriboa.sizlon.io now only shows a
+410 shutdown notice. Public-procurement transparency metrics are published on a separate site, jodal.sizlon.io. Footer and
+simple links to miriboa.sizlon.io were removed (ko/en footer, /engine/, /services/search/, /en/, 404); past-tense
+descriptions of the system stay. Still pointing there, pending a decision: the redirect stubs (and their Cloudflare rules /
+`scripts/smoke-live.sh`), the `/services/miriboa/` gateway page, and the JSON-LD `subOrganization.url` in Base.astro.
 
 **2026-12-17 owner decision (일하는 방식 page):** `/how-we-work/` (`HowWeWork.astro`, `content.ko.howWeWork`, title
 '일하는 방식') answers the worries about a founder who builds with AI tools — through mechanisms, not promises. Sections: 누가 하나
